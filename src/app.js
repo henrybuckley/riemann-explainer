@@ -52,7 +52,52 @@
     const at = here.getBoundingClientRect(), box = bar.getBoundingClientRect();
     bar.scrollLeft += (at.left + at.right) / 2 - (box.left + box.right) / 2;
   }
-  addEventListener('resize', centreStep);
+  // Mark step n as the current one. It lights up where it is; then the bar slides to
+  // bring it to the middle, while its name opens out and the last one's closes.
+  const BAR_HOLD = 200, BAR_SLIDE = 450; // milliseconds
+  let barFrame = 0;
+  const barNames = () => all('#steps button span');
+  function settleBar() {
+    cancelAnimationFrame(barFrame);
+    barFrame = 0;
+    barNames().forEach((el) => { el.style.cssText = ''; });
+  }
+  function markStep(n) {
+    const bar = $('steps'), names = barNames();
+    const width = (el) => el.getBoundingClientRect().width; // 0 while a name is hidden
+    const moving = bar.querySelector('[aria-current]') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Where things are now, which may be part of the way through an earlier slide.
+    const from = names.map(width), fromFull = names.map((el) => el.scrollWidth), fromScroll = bar.scrollLeft;
+    settleBar();
+    all('#steps button').forEach((b) => {
+      if (Number(b.dataset.step) === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    centreStep();
+    if (!moving) return;
+    const to = names.map(width), toScroll = bar.scrollLeft;
+    const changing = names.map((el, i) => i).filter((i) => Math.abs(to[i] - from[i]) > 0.5);
+    if (!changing.length && Math.abs(toScroll - fromScroll) < 1) return;
+    const gaps = names.map((el) => parseFloat(getComputedStyle(el.parentNode).columnGap) || 0);
+    const place = (p) => {
+      for (const i of changing) {
+        const full = Math.max(from[i], to[i], fromFull[i]), w = from[i] + (to[i] - from[i]) * p;
+        // The negative margin closes the space between number and name along with the name.
+        names[i].style.cssText = `display:block;flex:none;overflow:hidden;width:${w}px;margin-left:${-gaps[i] * (1 - w / full)}px`;
+      }
+      bar.scrollLeft = fromScroll + (toScroll - fromScroll) * p;
+    };
+    let start = null;
+    const step = (now) => {
+      if (start == null) start = now;
+      const t = Math.max(0, Math.min(1, (now - start - BAR_HOLD) / BAR_SLIDE));
+      if (t >= 1) { settleBar(); centreStep(); return; }
+      place(t * t * (3 - 2 * t));
+      barFrame = requestAnimationFrame(step);
+    };
+    place(0);
+    barFrame = requestAnimationFrame(step);
+  }
+  addEventListener('resize', () => { settleBar(); centreStep(); });
   function setStep(n, push = true) {
     n = Math.max(0, Math.min(STEPS, n));
     if (STEP_IDS[n] !== 'zeros') setPlaying(false);
@@ -62,10 +107,7 @@
     state.journey = null;
     state.hover = null;
     showPanels();
-    all('#steps button').forEach((b) => {
-      if (Number(b.dataset.step) === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
-    });
-    centreStep();
+    markStep(n);
     $('prev').disabled = n === 0;
     $('next').disabled = n === STEPS;
     $('next').textContent = n === STEPS ? 'Next →' : `Next: ${document.querySelector(`#steps [data-step="${n + 1}"] span`).textContent} →`;
@@ -138,10 +180,7 @@
     state.step = from;
     state.journey = { id, stop, chain };
     state.hover = null;
-    all('#steps button').forEach((b) => {
-      if (Number(b.dataset.step) === from) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
-    });
-    centreStep();
+    markStep(from);
     showPanels();
     // Where "back" goes: the stop this journey was opened from, or the step.
     const parent = chain.slice(0, -1);
