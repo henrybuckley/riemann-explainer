@@ -931,7 +931,15 @@
         <li><button type="button" data-goto="16"><b>16</b><span><strong>Looking back.</strong> The whole route on one screen, what is proved, and what grew out of it.</span></button></li>
       </ol>
       <h3>What you need</h3>
-      <p>School algebra and graphs are enough for most of the main steps. Steps 5 to 7 are harder, and you can take their results on trust and go on to step 8. Where a step uses something beyond that, such as complex numbers, logarithms, integrals or the Γ function, a green <b>Side journey</b> card next to the text explains it in two to four short parts, most of them with their own pictures, then brings you back.</p>
+      <p>The argument is a real one, and it gets hard. The ideas and the pictures can be followed with school algebra and graphs, but following every line takes more than that:</p>
+      <ul>
+        <li><strong>Steps 1 to 3 and 14</strong> are mostly careful work with whole numbers, fractions and powers. Steps 2 and 3 also use logarithms, the area under a curve and sums that never end.</li>
+        <li><strong>Steps 4, 8, 9 and 11</strong> use complex numbers, slopes and integrals, from the last years of school, and go a little beyond them.</li>
+        <li><strong>Steps 5 to 7, 10, 12 and 13</strong> are university mathematics. They add up functions round loops in the complex plane, and they are the hardest part of the page.</li>
+        <li><strong>Steps 15 and 16</strong> put the results together. You can enjoy the pictures in them without having followed all the working.</li>
+      </ul>
+      <p>Green <b>Side journey</b> cards next to the text explain the tools, such as logarithms, complex numbers, integrals and the Γ function, in up to three short parts, most with their own pictures. They start from the beginning, but they are quick introductions, not a full course. A few theorems are quoted without proof.</p>
+      <p>You don't have to follow everything to reach the end. In a hard step, read the opening, try the picture, take the result on trust and go on. If you skip steps 5 to 7, come back to step 5 before step 10, because steps 10, 12 and 13 use its rule about loops.</p>
       <p>Every picture is live. Drag the sliders, press + and − to nudge the main control, and point at a curve (or tap it) to read off its values. The box under each picture says what to watch for. The number keys jump to a step (1 then 0 for step 10, and so on up to 1 then 6 for step 16), ← and → move between steps, and ? lists all the controls.</p>
       <h3>What is proved</h3>
       <p>Each step opens with a line saying what in it is proved, and by whom. Riemann's formula itself is proved. What is not settled is where the zeros of ζ lie. The Riemann Hypothesis says they all lie on one line; it has been open since 1859. A computer-checked proof was released in November 2026 and is still being examined. Step 16 says what follows from it and where things stand.</p>
@@ -1389,7 +1397,7 @@
       <p>To work this out, put <span class="tex">t = x^\sigma</span>. Then <span class="tex">\log t = \sigma\log x</span>, so <span class="tex">dt = t\log x\,d\sigma</span>, and <span class="tex">\tfrac{x^\sigma}{\sigma}\,d\sigma</span> becomes <span class="tex">\tfrac{dt}{\log t}</span>. As <span class="tex">\sigma</span> goes from <span class="tex">-\infty</span> to 1, <span class="tex">t</span> goes from 0 to <span class="tex">x</span>:</p>
       <div class="tex display">\int_{-\infty}^{1} \frac{x^\sigma}{\sigma}\,d\sigma = \int_0^x \frac{dt}{\log t} = \operatorname{Li}(x).</div>
       <p>So the pole of ζ at 1 gives <span class="tex">\operatorname{Li}(x)</span>, Gauss's estimate from step 2. The cut ends at 1, and that is why the integral ends at <span class="tex">x</span>.</p>
-      <p>One point needs care. At <span class="tex">\sigma = 0</span>, <span class="tex">x^\sigma/\sigma</span> divides by 0. It is huge and positive just to the right of 0, and huge and negative just to the left, and the two sides cancel. The integral for <span class="tex">\operatorname{Li}(x)</span> is defined with the same cancelling at <span class="tex">t = 1</span>, where <span class="tex">\log t = 0</span>. (Part 2 of the side journey below says more.)</p>
+      <p>One point needs care. At <span class="tex">\sigma = 0</span>, <span class="tex">x^\sigma/\sigma</span> divides by 0. It is huge and positive just to the right of 0, and huge and negative just to the left. Each side on its own would add up to something infinite. But close to 0, <span class="tex">x^\sigma/\sigma</span> is about <span class="tex">1/\sigma + \log x</span>, and the <span class="tex">1/\sigma</span> parts on the two sides cancel exactly. What is left is finite. So leave out the same tiny gap on each side of 0, and the total settles down as the gap shrinks. The integral for <span class="tex">\operatorname{Li}(x)</span> is defined in the same way at <span class="tex">t = 1</span>, where <span class="tex">\log t = 0</span>. (Part 2 of the side journey below says more.)</p>
       <p>As a check, take <span class="tex">x = 10</span> and add up <span class="tex">x^\sigma/\sigma</span> along the cut in steps of 0.2, using the middle of each step:</p>
       <table class="forms rowpoles">
         <thead><tr><th>σ</th><th>0.2 × 10<sup>σ</sup>/σ</th></tr></thead>
@@ -1648,7 +1656,7 @@
           <tr><td>0.001</td><td>−5.4988</td><td>11.6598</td><td><b>6.1610</b></td></tr>
         </tbody>
       </table>
-      <p>The total tends to <span class="tex">\operatorname{Li}(10)</span>, which is 6.1656. The integral <span class="tex">\int_0^x dt/\log t</span> has the same trouble at <span class="tex">t = 1</span>, where <span class="tex">\log t = 0</span>, and is defined with the same cancelling. The side journey <a href="#step-12-bend-2-area-2">Li(x) as an area</a>, from step 2, says more about it.</p>
+      <p>The total tends to <span class="tex">\operatorname{Li}(10)</span>, which is 6.1656. The integral <span class="tex">\int_0^x dt/\log t</span> has the same trouble at <span class="tex">t = 1</span>, where <span class="tex">\log t = 0</span>, and is defined in the same way. The side journey <a href="#step-12-bend-2-area-2">Li(x) as an area</a>, from step 2, says more about it.</p>
     </section>
     <section class="stop" data-stop="bend/3">
       <h2>3 · Why 1/log t?</h2>
@@ -1824,7 +1832,7 @@
       <p>Step 2 writes Gauss's estimate as the logarithmic integral <span class="tex">\operatorname{Li}(x) = \int_0^x dt/\log t</span>: the same exact area, but measured from 0 instead of from 2. The extra piece, from 0 to 2, is a fixed 1.045, so <span class="tex">\operatorname{Li}(x)</span> is the exact area from 2 plus 1.045. That makes little difference, since both are off from the true count by far more than 1.</p>
       <p>In the picture each prime is a block of width 1 and height 1, so the total area of the blocks is the number of primes. Gauss's guess is that the blocks and the exact area under the curve keep pace.</p>
       <div class="slot" data-fig="area/2"></div>
-      <p>(The piece from 0 to 2 needs care: at <span class="tex">t = 1</span>, <span class="tex">\log t = 0</span> and the curve shoots off to infinity, upwards on one side and downwards on the other. The two spikes are taken to cancel each other. Making that precise, as a "principal value", is beyond school maths, but it only fixes the constant 1.045.)</p>
+      <p>(The piece from 0 to 2 needs care: at <span class="tex">t = 1</span>, <span class="tex">\log t = 0</span> and the curve shoots off to infinity, upwards on one side and downwards on the other. Each spike on its own has infinite area. But leave out the same tiny gap on each side of 1, and the infinite parts cancel as the gap shrinks, leaving a finite total. Making that precise, as a "principal value", is beyond school maths, but it only fixes the constant 1.045.)</p>
     </section>
     <!-- Side journey: the Gamma function -->
     <section class="stop" data-stop="gamma/1">
