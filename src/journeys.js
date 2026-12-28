@@ -40,7 +40,11 @@
     },
     pieces: {
       title: 'The explicit formula: the details',
-      stops: ['The trivial zeros', 'A constant for each zero', 'Why the huge arcs add nothing', 'Why 1/log t?'],
+      stops: ['The trivial zeros', 'A constant for each zero'],
+    },
+    bend: {
+      title: 'From the pole to Li(x): the details',
+      stops: ['Why the huge arcs add nothing', 'Getting past 0', 'Why 1/log t?'],
     },
     complex: {
       title: 'Complex numbers and the plane',
@@ -842,7 +846,7 @@
       text(ctx, h.signed(row, 3), gx + (M + 0.5) * cw, gy + (n - 0.5) * ch, INK.approx, 'center', 'middle');
     }
     text(ctx, `Sum of row totals = ${total.toFixed(3)} = π(${x}) = ${h.primes.pi(x)}`, gx, gy + M * ch + 22, INK.text, 'left', 'alphabetic', '600 13px system-ui, sans-serif');
-    let msg = `Each row is one term μ(n)/n · J(x${'¹ᐟⁿ'}) of step 13. Cells of one colour share m = nk. Point at a cell to see its group cancel.`;
+    let msg = `Each row is one term μ(n)/n · J(x${'¹ᐟⁿ'}) of step 14. Cells of one colour share m = nk. Point at a cell to see its group cancel.`;
     if (hoverM) {
       const pairs = S.divisors(hoverM).map((d) => `${d}·${hoverM / d}`);
       const weights = S.divisors(hoverM).map((d) => { const mu = h.P.mobius(d); return mu > 0 ? '+1' : mu < 0 ? '−1' : '0'; });
@@ -2135,7 +2139,7 @@
     h.$('rct4').innerHTML = bentWhole(foldCache.whole).replace('along the endless path', 'with the arcs endlessly far out');
   }
   // The details journey: the line cut off, with the arcs that join its ends to those of the bent path.
-  function pieces3() {
+  function bend1() {
     const bend = js.ctB / 100, R = ARC_R[js.ctR];
     setOut('ctBout', bendName(js.ctB));
     setOut('ctRout', String(R));
@@ -2906,7 +2910,7 @@
     'powers/1': powers1, 'layers/1': layers1, 'switch/1': switch1, 'rebuild/1': rebuild1, 'terms/1': terms1, 'fold/1': fold1,
     'turn/1': turn1, 'cut/1': cut1, 'keyhole/1': keyhole1, 'pushout/1': pushout1,
     'integral/1': integral1, 'integral/2': integral2,
-    'contour/1': contour1, 'contour/2': contour2, 'pieces/3': pieces3,
+    'contour/1': contour1, 'contour/2': contour2, 'bend/1': bend1,
     'sizes/1': sizes1, 'sizes/2': sizes2, 'sizes/3': sizes3,
     'gamma/1': gamma1, 'gamma/2': gamma2, 'gamma/3': gamma3, 'reflect/1': reflect1, 'reflect/2': reflect2,
     'area/1': area1, 'area/2': area2,
@@ -3033,14 +3037,14 @@
       case 'contour/1': return js.ctA === 0 ? 'With the loop centred on 0, every orange term dz/z points the same way, straight up, so the running total climbs the imaginary axis to 2πi. Move the centre a little: the terms tilt, but once round the total still ends at 2πi.'
         : Math.abs(js.ctA) < 1 ? 'Off-centre, the terms tilt this way and that and the running total wanders sideways, yet once round (100%) it lands exactly on 2πi, as long as 0 is inside. Slide the centre past ±1 to put 0 outside.'
         : 'With 0 outside, the terms on the near side of the loop point one way and those on the far side the other. The running total wanders off and comes back: once round, it is exactly 0. Move to 100% to see it close.';
-      case 'pieces/3': return js.ctB > 0 && ARC_R[js.ctR] >= 100 ? 'The arcs are now far away, and their share has become small. It still swings from side to side, because 10ˢ is still turning at the ends near the vertical line. In the limit nothing is left of it, and the straight line and the bent path agree.'
+      case 'bend/1': return js.ctB > 0 && ARC_R[js.ctR] >= 100 ? 'The arcs are now far away, and their share has become small. It still swings from side to side, because 10ˢ is still turning at the ends near the vertical line. In the limit nothing is left of it, and the straight line and the bent path agree.'
         : js.ctB === 0 ? 'The line and the bent path are the same so far, so there are no arcs. Bend the line first.'
         : 'The arcs are close in, so they still add a noticeable amount. The line is always the bent path and the arcs together. Move the arcs further away.';
       case 'fold/1': return js.ctF === 0 ? 'This is the original path. Move the slider to push it out to the left, and watch what stays put: the start, the end and the crossing at a.'
         : js.ctF < 100 ? 'This path is part of the way to the left. It has the same start and end as the original, and the cut is outside both shaded loops, so it gives the same integral.'
           : 'Follow the new path from start to end: round the lower arc, in below the cut, round 1, back above the cut, and round the upper arc. The cut is outside both shaded loops, so it gives the same integral as the original path.';
       case 'contour/2': return js.ctT < 30 ? 'A short line gives a gentle S-shaped curve: already 0 on the left and 1 on the right, roughly. Lengthen the line and the S steepens into a step at y = 1.'
-        : 'With a long line the curve is a sharp step at y = 1, passing close to ½ there (exactly ½ in the limit), with ripples and a small overshoot beside it: the Gibbs overshoot, which the journey on building steps from waves (in step 12) explains. In step 10 one such step sits at every prime power.';
+        : 'With a long line the curve is a sharp step at y = 1, passing close to ½ there (exactly ½ in the limit), with ripples and a small overshoot beside it: the Gibbs overshoot, which the journey on building steps from waves (in step 13) explains. In step 10 one such step sits at every prime power.';
       case 'complex/1': return js.cxAdd
         ? 'Adding w = −1 + 2i moves z one step left and two up, whatever z is: the green arrow from z to z + w is always the same as the dashed arrow from 0 to w. Move z and watch the arrow keep its shape.'
         : (js.cxB === 0 ? 'With b = 0 the point sits on the horizontal line: an ordinary number is a complex number with no imaginary part. Now move b.' : 'The real part a moves the point across, the imaginary part b moves it up. Every point of the plane is exactly one complex number. Tick Add w to see adding as a move.');
@@ -3050,7 +3054,7 @@
         if (W === '-1') return 'Multiplying by −1 is a half turn: two quarter turns, which is why i² = −1.';
         if (W === '2') return 'Multiplying by 2 (angle 0°) only stretches: the arrow doubles each time and keeps its direction.';
         if (W === '1+i') return 'Each step turns by 45° and stretches by √2 ≈ 1.414, so after 8 steps the point is back on its first direction, 16 times further out: (1 + i)⁸ = 16.';
-        return 'Size 0.9 and angle 30°: each step turns a twelfth of a circle and shrinks a little, so the points spiral inwards towards 0. The waves journey of step 12 has a point spiralling like this, only outwards.';
+        return 'Size 0.9 and angle 30°: each step turns a twelfth of a circle and shrinks a little, so the points spiral inwards towards 0. The waves journey of step 13 has a point spiralling like this, only outwards.';
       }
       case 'complex/3': return js.cxN === 0 ? 'A constant has the same colour everywhere. Slide n back to 1.'
         : js.cxN > 0 ? `Around 0 every colour appears ${js.cxN === 1 ? 'once' : js.cxN + ' times'}, in the order red, yellow, green, blue anticlockwise, and the centre is black: a zero of order ${js.cxN}. Further out the picture gets paler, because |zⁿ| grows.`
@@ -3104,7 +3108,7 @@
         if (n === 1) return '1 has only itself as a divisor, so the sum is μ(1) = 1. For every other number the sum is 0.';
         return `The outlined cells are the divisors of ${n}. Blue (+1) and pink (−1) always come in equal numbers among them, and grey ones count 0, so they add to zero. Try a prime, a power of 2, and 30.`;
       }
-      case 'mobius/2': return 'Colours repeat along each little diagonal n·k = m. Every group except m = 1 adds to zero, so the row totals (the terms of step 13) add up to exactly π(x).';
+      case 'mobius/2': return 'Colours repeat along each little diagonal n·k = m. Every group except m = 1 adds to zero, so the row totals (the terms of step 14) add up to exactly π(x).';
       case 'geometric/1': return js.geN < 4
         ? 'Each piece is half of the empty space left, so the pieces shrink by half each time. Add more pieces and watch the dashed gap.'
         : `With ${js.geN} pieces the gap is 1/${2 ** js.geN} of the square. It never quite closes, but it gets smaller than any amount you name: that is what "the sum is 1" means.`;
@@ -3174,7 +3178,7 @@
       case 'sizes/3': set('szK3', 'szK3', Math.round((js.szK3 + dir * 0.5 * (big ? 4 : 1)) * 10) / 10, 1, 24); break;
       case 'contour/1': set('ctU', 'ctU', Math.round((js.ctU + dir * 0.05 * k) * 100) / 100, 0, 1); break;
       case 'fold/1': set('ctF', 'ctF', js.ctF + dir * k * 2, 0, 100); break;
-      case 'pieces/3': set('ctB', 'ctB', js.ctB + dir * k * 2, 0, 100); break;
+      case 'bend/1': set('ctB', 'ctB', js.ctB + dir * k * 2, 0, 100); break;
       case 'contour/2': set('ctT', 'ctT', js.ctT + dir * k, 1, 200); break;
       case 'complex/1': set('cxA', 'cxA', js.cxA + dir * 0.5 * (big ? 4 : 1), -3, 3); break;
       case 'complex/2': set('cxK', 'cxK', js.cxK + dir * k, 0, 12); break;

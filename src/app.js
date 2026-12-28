@@ -1,4 +1,4 @@
-// The page: thirteen steps, each a run of text with its live figures placed below
+// The page: an overview and sixteen steps, each a run of text with its live figures placed below
 // the text that introduces them, and side journeys off the main path.
 (function () {
   'use strict';
@@ -15,9 +15,9 @@
   const INK = Object.fromEntries(['ground', 'panel', 'line', 'edge', 'text', 'muted', 'accent', 'exact', 'j', 'smooth', 'approx', 'wave', 'xlog']
     .map((name) => [name, css.getPropertyValue(`--${name}`).trim()]));
 
-  const STEPS = 15;
+  const STEPS = 16;
   // What each step is, for drawing, notes and keys.
-  const STEP_IDS = ['overview', 'primes', 'counting', 'euler', 'complex', 'around', 'loop', 'mirror', 'plane', 'staircase', 'back', 'logzeta', 'explicit', 'jfun', 'zeros', 'gaps'];
+  const STEP_IDS = ['overview', 'primes', 'counting', 'euler', 'complex', 'around', 'loop', 'mirror', 'plane', 'staircase', 'back', 'logzeta', 'pole', 'explicit', 'jfun', 'zeros', 'gaps'];
   const stepId = () => STEP_IDS[state.step];
   const primes = P.createPrimes(10000);
   const fmt = (v, digits = 3) => (Number.isFinite(v) ? v.toFixed(digits) : '—');
@@ -219,18 +219,24 @@
   }
   $('jprev').addEventListener('click', () => moveStop(-1));
   $('jnext').addEventListener('click', () => moveStop(1));
-  // #step-3 is a main step; #step-13-mobius-2 is stop 2 of a journey that left from
-  // step 13; #step-11-product-3-gamma-2 is part 2 of a journey opened from part 3
+  // #step-3 is a main step; #step-14-mobius-2 is stop 2 of a journey that left from
+  // step 14; #step-11-product-3-gamma-2 is part 2 of a journey opened from part 3
   // of another. (Letters, digits and hyphens only, so that the address survives
   // wherever the page is hosted.)
-  // Parts that have moved to a journey of their own, or into step 12, so that old links still work.
+  // Parts that have moved to a journey of their own, or to another step, so that old links still work.
   const MOVED = {
     'gamma-4': { id: 'reflect', stop: 1 }, 'gamma-5': { id: 'reflect', stop: 2 },
-    'geometric-4': { id: 'logseries', stop: 1 }, 'contour-4': { id: 'pieces', stop: 3 },
+    'geometric-4': { id: 'logseries', stop: 1 }, 'contour-4': { id: 'bend', stop: 1 },
+    'pieces-3': { id: 'bend', stop: 1 }, 'pieces-4': { id: 'bend', stop: 3 },
     'contour-3': { id: '' }, 'product-4': { id: '' },
   };
   const IN_STEP_12 = ['contour-3', 'contour-4', 'product-4'];
-  const STEP_WAS = { '11-waves': true, '11-fourier': true, '12-mobius': true, '13-waves': true, '13-fourier': true, '14-sizes': true };
+  // The step each journey now leaves from, for links made when the steps had other numbers: step 11 has
+  // been split in two, and later step 12.
+  const STEP_NOW = {
+    '11-waves': 13, '11-fourier': 13, '12-waves': 13, '12-fourier': 13, '12-pieces': 13,
+    '12-mobius': 14, '13-mobius': 14, '14-waves': 15, '14-fourier': 15, '14-sizes': 16, '15-sizes': 16,
+  };
   function route(push) {
     const m = /^#step-(\d+)((?:-[a-z]+-\d+)*)$/.exec(location.hash);
     if (!m) return setStep(state.step, push);
@@ -238,9 +244,10 @@
     let from = Number(m[1]);
     const chain = [...m[2].matchAll(/-([a-z]+)-(\d+)/g)].map(([, id, stop]) => MOVED[`${id}-${stop}`] || { id, stop: Number(stop) })
       .filter((c) => globalThis.Journeys.JOURNEYS[c.id]);
-    // Old links from before step 11 was split in two: the steps after it have moved up.
+    // Old links whose step has a new number.
     const first = /^-([a-z]+-\d+)/.exec(m[2]);
-    if (first && (STEP_WAS[`${from}-${first[1].split('-')[0]}`] || (from === 11 && IN_STEP_12.includes(first[1])))) from += 1;
+    if (from === 11 && first && IN_STEP_12.includes(first[1])) from = 12;
+    else if (chain.length) from = STEP_NOW[`${from}-${chain[0].id}`] || from;
     if (chain.length) openJourney(from, chain);
     else setStep(from, false);
     if (location.hash !== hashFor(from, chain)) history.replaceState(null, '', hashFor(from, state.journey ? state.journey.chain : []));
@@ -915,7 +922,7 @@
     }
   }
 
-  // ------------------------------------------------------------ step 13: J(x) back to pi(x)
+  // ------------------------------------------------------------ step 14: J(x) back to pi(x)
   radios('range3', () => {
     state.range3 = Number(checkedValue('range3'));
     const max = Math.floor(Math.log2(state.range3));
@@ -1014,7 +1021,7 @@
     return lo;
   }
 
-  // ------------------------------------------------------------ series of zeros (steps 12 and 14)
+  // ------------------------------------------------------------ series of zeros (steps 13 and 15)
   const seriesCache = {};
   function series(kind, X) {
     const key = `${kind}:${X}`;
@@ -1040,7 +1047,7 @@
 
   // ------------------------------------------------------------ step 0: the overview
   // Where the page is going, at a glance: π(x) up to 100 rebuilt from the zeros,
-  // the same sum as step 14 (they share its cached waves).
+  // the same sum as step 15 (they share its cached waves).
   const OVERVIEW_X = 100;
   function setZeros0(k) {
     state.zeros0 = Math.max(0, Math.min(Number($('zeros0').max), k));
@@ -1086,7 +1093,7 @@
     }
   }
 
-  // ------------------------------------------------------------ step 12: the explicit formula
+  // ------------------------------------------------------------ step 13: the explicit formula
   radios('range4', () => { state.range4 = Number(checkedValue('range4')); state.pick4 = null; redraw(); });
   $('zeros4').addEventListener('input', (e) => { state.zeros4 = Number(e.target.value); redraw(); });
   track('c4', () => { const x = hoverX('c4'); if (x != null) state.pick4 = x; });
@@ -1138,7 +1145,7 @@
     $('t4').tBodies[0].innerHTML = rows.map(([a, b, c]) => `<tr class="${c.includes('total') ? 'total' : ''} ${c.includes('dim') ? 'dim' : ''}"><td>${a}</td><td class="${c.replace(/total|dim/g, '').trim()}">${b}</td></tr>`).join('');
   }
 
-  // ------------------------------------------------------------ step 14: zeros make primes
+  // ------------------------------------------------------------ step 15: zeros make primes
   radios('range5', () => { state.range5 = Number(checkedValue('range5')); redraw(); });
   $('zeros5').addEventListener('input', (e) => { state.zeros5 = Number(e.target.value); redraw(); });
   $('smooth5').addEventListener('change', (e) => { state.smooth5 = e.target.checked; redraw(); });
@@ -1258,7 +1265,7 @@
     }
   }
 
-  // ------------------------------------------------------------ step 15: the gaps between zeros
+  // ------------------------------------------------------------ step 16: the gaps between zeros
   const GAPS = globalThis.Side.zeroGaps(ZEROS, Zt.zeroCountSmooth);
   const GAP_BIN = 0.2, GAP_MAX = 3, STRIP = 30;
   // Points placed by chance along the strip, the same on every visit.
@@ -1346,7 +1353,7 @@
         if (K === 0) return 'With no zeros the orange curve is smooth. It follows the staircase on average, as Gauss\'s guess does, but it knows nothing about where each prime is. Add pairs of zeros with the slider or +.';
         if (K < 10) return `${K === 1 ? 'One pair' : K + ' pairs'} of zeros: the first waves make the curve swing above and below the smooth part, with bumps near the first primes.`;
         if (K < 100) return `${K} pairs: the curve is forming steps at the small primes. Further right, where primes are closer together, it is still blurred; more pairs bring finer detail.`;
-        return `With ${K} pairs the curve climbs by one at almost every prime and passes through the middle of each jump: the count of primes, rebuilt from the zeros of ζ. Step 14 goes up to 1000, with 1000 pairs.`;
+        return `With ${K} pairs the curve climbs by one at almost every prime and passes through the middle of each jump: the count of primes, rebuilt from the zeros of ζ. Step 15 goes up to 1000, with 1000 pairs.`;
       }
       case 'primes': {
         const k = state.sieve;
@@ -1382,6 +1389,7 @@
       }
       case 'staircase': return globalThis.Journeys.watch('layers', 1);
       case 'back': return globalThis.Journeys.watch('rebuild', 1);
+      case 'pole': return globalThis.Journeys.watch('fold', 1);
       case 'jfun': {
         const N = state.terms3, maxN = Math.floor(Math.log2(state.range3));
         if (N === 1) return 'With one term the blue staircase is J(x) itself. It climbs 1 at each prime, ½ at prime squares (4, 9, 25 …), ⅓ at cubes (8, 27 …), ¼ at 16 and 81, so it runs above π(x).';
@@ -1428,6 +1436,7 @@
       case 'plane': setSigma(Math.max(0, Math.min(1, Math.round((state.sigma2 + dir * 0.01 * k) * 100) / 100))); break;
       case 'staircase': globalThis.Journeys.nudge('layers', 1, dir, big); break;
       case 'back': globalThis.Journeys.nudge('rebuild', 1, dir, big); break;
+      case 'pole': globalThis.Journeys.nudge('fold', 1, dir, big); break;
       case 'jfun': { const v = Math.max(1, Math.min(Math.floor(Math.log2(state.range3)), state.terms3 + dir)); state.terms3 = v; $('terms3').value = v; break; }
       case 'explicit': { const v = Math.max(0, Math.min(ZEROS.length, state.zeros4 + dir * k)); state.zeros4 = v; $('zeros4').value = v; break; }
       case 'zeros': setZeros5(state.zeros5 + dir * k); break;
@@ -1443,8 +1452,8 @@
     if (typing) return;
     const onSlider = t.matches && t.matches('input[type=range], input[type=radio]');
     if (/^[0-9]$/.test(e.key)) {
-      // 1 then 0 to 5, typed quickly, is step 10 to 15.
-      const two = e.key <= '5' && e.timeStamp - oneAt < 900;
+      // 1 then 0 to 6, typed quickly, is step 10 to 16.
+      const two = e.key <= '6' && e.timeStamp - oneAt < 900;
       oneAt = e.key === '1' && !two ? e.timeStamp : -Infinity;
       setStep(two ? 10 + Number(e.key) : Number(e.key)); e.preventDefault(); return;
     }
@@ -1513,10 +1522,8 @@
       if ($('sw1').textContent !== t) $('sw1').textContent = t;
       globalThis.Journeys.draw('rebuild', 1);
     },
+    pole: () => globalThis.Journeys.draw('fold', 1),
     explicit() {
-      globalThis.Journeys.draw('fold', 1);
-      const t = globalThis.Journeys.watch('fold', 1);
-      if ($('ow1').textContent !== t) $('ow1').textContent = t;
       globalThis.Journeys.draw('terms', 1);
       drawStep4();
     }, jfun: drawStep3, zeros: drawStep5, gaps: drawGaps,

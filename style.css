@@ -327,7 +327,7 @@ table.terms.choose label { white-space: nowrap; cursor: pointer; }
 table.terms.choose button { padding: 1px 8px; font-size: 12px; }
 table.terms.choose tr.off td:not(:last-child) { opacity: 0.5; }
 
-/* --- step 15: the route out and back, and the gaps between zeros ----------- */
+/* --- step 16: the route out and back, and the gaps between zeros ----------- */
 .route { display: grid; grid-template-columns: minmax(0, 1fr) minmax(76px, 0.5fr) minmax(0, 1fr); gap: 6px 10px; max-width: 70ch; margin: 14px 0; font-size: 14px; line-height: 1.35; }
 .route > b { display: grid; place-items: center; padding: 10px 8px; text-align: center; font-weight: 600; color: var(--text); background: var(--panel); border: 1px solid var(--edge); border-radius: 8px; }
 .route .c1 { grid-column: 1; } .route .c2 { grid-column: 2; } .route .c3 { grid-column: 3; }

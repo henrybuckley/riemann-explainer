@@ -314,7 +314,7 @@
     return { path: path / Math.PI, arcs: -round(R, a0, a0 + turn, 0.05 / R) / Math.PI };
   }
 
-  // ------------------------------------------------------------ gaps between zeros (step 15)
+  // ------------------------------------------------------------ gaps between zeros (step 16)
   // The gaps between neighbouring zeros, each measured against the average gap at its
   // height: the smooth count N(T) goes up by 1, on average, from one zero to the next.
   function zeroGaps(zeros, smoothCount) {

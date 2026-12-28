@@ -26,21 +26,22 @@
     <button type="button" data-step="9" title="Riemann's J(x): from the primes to ζ (key 9)"><b>9</b><span>Riemann's J(x)</span></button>
     <button type="button" data-step="10" title="Back from ζ to the staircase J(x) (keys 1 then 0)"><b>10</b><span>Back from ζ to J(x)</span></button>
     <button type="button" data-step="11" title="log ζ(s), written with its zeros (keys 1 then 1)"><b>11</b><span>ζ from its zeros</span></button>
-    <button type="button" data-step="12" title="The explicit formula for J(x) (keys 1 then 2)"><b>12</b><span>Explicit formula</span></button>
-    <button type="button" data-step="13" title="From J(x) to the count of primes, π(x) (keys 1 then 3)"><b>13</b><span>From J(x) to π(x)</span></button>
-    <button type="button" data-step="14" title="Zeros rebuild π(x) (keys 1 then 4)"><b>14</b><span>Zeros make primes</span></button>
-    <button type="button" data-step="15" title="Looking back, and looking on (keys 1 then 5)"><b>15</b><span>Looking back</span></button>
+    <button type="button" data-step="12" title="The pole of ζ gives Li(x) (keys 1 then 2)"><b>12</b><span>The pole gives Li(x)</span></button>
+    <button type="button" data-step="13" title="The explicit formula for J(x) (keys 1 then 3)"><b>13</b><span>Explicit formula</span></button>
+    <button type="button" data-step="14" title="From J(x) to the count of primes, π(x) (keys 1 then 4)"><b>14</b><span>From J(x) to π(x)</span></button>
+    <button type="button" data-step="15" title="Zeros rebuild π(x) (keys 1 then 5)"><b>15</b><span>Zeros make primes</span></button>
+    <button type="button" data-step="16" title="Looking back, and looking on (keys 1 then 6)"><b>16</b><span>Looking back</span></button>
   </nav>
   <button id="helpButton" class="icon help" type="button" popovertarget="help" aria-label="Controls and key" title="Controls and key (?)">?</button>
   <section id="help" class="help-panel" popover aria-labelledby="helpTitle">
     <h2 id="helpTitle">Controls</h2>
     <dl>
-      <div><dt>0 – 9</dt><dd>Go to a step (0 is the overview). For steps 10 to 15, type the two digits quickly</dd></div>
+      <div><dt>0 – 9</dt><dd>Go to a step (0 is the overview). For steps 10 to 16, type the two digits quickly</dd></div>
       <div><dt>← →</dt><dd>Previous and next step (when no slider has focus)</dd></div>
-      <div><dt>+ −</dt><dd>Nudge the step's main control: pairs of zeros in the overview, the sieve in step 1, s in step 3, t in step 4, the way round in step 5, s in step 6, pole pairs in step 7, σ in step 8, prime powers in step 9, the height T in step 10, terms in step 13, pairs of zeros in steps 12 and 14, zeros used in step 15</dd></div>
+      <div><dt>+ −</dt><dd>Nudge the step's main control: pairs of zeros in the overview, the sieve in step 1, s in step 3, t in step 4, the way round in step 5, s in step 6, pole pairs in step 7, σ in step 8, prime powers in step 9, the height T in step 10, the bend in step 12, terms in step 14, pairs of zeros in steps 13 and 15, zeros used in step 16</dd></div>
       <div><dt>] [</dt><dd>The same, ten at a time</dd></div>
-      <div><dt>Space</dt><dd>Step 14: add zeros automatically, and pause</dd></div>
-      <div><dt>Point or tap</dt><dd>Read off the values under the pointer; in steps 12 and 13 a tap also picks the x for the table</dd></div>
+      <div><dt>Space</dt><dd>Step 15: add zeros automatically, and pause</dd></div>
+      <div><dt>Point or tap</dt><dd>Read off the values under the pointer; in steps 13 and 14 a tap also picks the x for the table</dd></div>
       <div><dt>Zoom</dt><dd>On the prime-counting graphs (steps 0, 2, 10, 12 and 13), drag across a stretch to zoom into it, or pinch, or Ctrl / ⌘ with the scroll wheel. Double-click or “Show all” to see it all again.</dd></div>
       <div><dt>?</dt><dd>This panel; Esc closes it</dd></div>
       <div><dt>Side journeys</dt><dd>Links marked “Side journey” open a short detour, in parts, with its own pictures. In a journey ← → move between parts, Esc (or Back) returns to the step, and the number keys jump to a step.</dd></div>
@@ -721,9 +722,8 @@
       </div>
       <canvas id="cct4" class="plot bent" role="img" aria-label="The s-plane, with a cut running left from 1. The original path is a dashed vertical line to the right of 1. The new path has the same start and end. It sweeps round an arc to the left, comes in below the cut, goes round 1, returns to the left above the cut, and sweeps round a second arc to the end. The two regions between the paths, one below the cut and one above it, are shaded"></canvas>
       <p class="readout" id="rct4"></p>
-      <p class="fignote" id="ow1"></p>
     </div>
-    <div class="view" data-stop="pieces/3">
+    <div class="view" data-stop="bend/1">
       <div class="controls">
         <label class="row slider"><span class="label">Bend the line</span>
           <input type="range" id="ctB" min="0" max="100" step="1" value="0"> <output id="ctBout" for="ctB"></output></label>
@@ -924,16 +924,17 @@
         <li><button type="button" data-goto="9"><b>9</b><span><strong>Riemann's J(x).</strong> A staircase that also counts prime powers, and a formula that gives log ζ(s) from it.</span></button></li>
         <li><button type="button" data-goto="10"><b>10</b><span><strong>Back from ζ to J(x).</strong> The other direction: an integral that gets J(x) out of ζ, without knowing any primes.</span></button></li>
         <li><button type="button" data-goto="11"><b>11</b><span><strong>ζ from its zeros.</strong> The same function that step 9 builds from the primes, written with one term for each zero.</span></button></li>
-        <li><button type="button" data-goto="12"><b>12</b><span><strong>The explicit formula.</strong> J(x) as a smooth part plus one wave for each pair of zeros.</span></button></li>
-        <li><button type="button" data-goto="13"><b>13</b><span><strong>From J(x) to π(x).</strong> How to take the prime powers out of J(x), so that only the primes are left.</span></button></li>
-        <li><button type="button" data-goto="14"><b>14</b><span><strong>Zeros make primes.</strong> The waves added together rebuild π(x), one pair of zeros at a time.</span></button></li>
-        <li><button type="button" data-goto="15"><b>15</b><span><strong>Looking back.</strong> The whole route on one screen, what is proved, and what grew out of it.</span></button></li>
+        <li><button type="button" data-goto="12"><b>12</b><span><strong>The pole gives Li(x).</strong> The first piece of J(x): bending a line in the plane turns the pole of ζ at 1 into Gauss's guess.</span></button></li>
+        <li><button type="button" data-goto="13"><b>13</b><span><strong>The explicit formula.</strong> J(x) as a smooth part plus one wave for each pair of zeros.</span></button></li>
+        <li><button type="button" data-goto="14"><b>14</b><span><strong>From J(x) to π(x).</strong> How to take the prime powers out of J(x), so that only the primes are left.</span></button></li>
+        <li><button type="button" data-goto="15"><b>15</b><span><strong>Zeros make primes.</strong> The waves added together rebuild π(x), one pair of zeros at a time.</span></button></li>
+        <li><button type="button" data-goto="16"><b>16</b><span><strong>Looking back.</strong> The whole route on one screen, what is proved, and what grew out of it.</span></button></li>
       </ol>
       <h3>What you need</h3>
       <p>School algebra and graphs are enough for most of the main steps. Steps 5 to 7 are harder, and you can take their results on trust and go on to step 8. Where a step uses something beyond that, such as complex numbers, logarithms, integrals or the Γ function, a green <b>Side journey</b> card next to the text explains it in two to four short parts, most of them with their own pictures, then brings you back.</p>
-      <p>Every picture is live. Drag the sliders, press + and − to nudge the main control, and point at a curve (or tap it) to read off its values. The box under each picture says what to watch for. The number keys jump to a step (1 then 0 for step 10, and so on up to 1 then 5 for step 15), ← and → move between steps, and ? lists all the controls.</p>
+      <p>Every picture is live. Drag the sliders, press + and − to nudge the main control, and point at a curve (or tap it) to read off its values. The box under each picture says what to watch for. The number keys jump to a step (1 then 0 for step 10, and so on up to 1 then 6 for step 16), ← and → move between steps, and ? lists all the controls.</p>
       <h3>What is proved</h3>
-      <p>Each step opens with a line saying what in it is proved, and by whom. Riemann's formula itself is proved. What is not settled is where the zeros of ζ lie. The Riemann Hypothesis says they all lie on one line; it has been open since 1859. A computer-checked proof was released in November 2026 and is still being examined. Step 15 says what follows from it and where things stand.</p>
+      <p>Each step opens with a line saying what in it is proved, and by whom. Riemann's formula itself is proved. What is not settled is where the zeros of ζ lie. The Riemann Hypothesis says they all lie on one line; it has been open since 1859. A computer-checked proof was released in November 2026 and is still being examined. Step 16 says what follows from it and where things stand.</p>
     </section>
 
     <!-- Step 1 -->
@@ -970,7 +971,7 @@
       <div class="tex display">\pi(x) \approx \operatorname{Li}(x) = \int_0^x \frac{dt}{\log t}.</div>
       <a class="detour" href="#step-2-logs-1"><span class="tag">Side journey · 3 parts</span><b>Logarithms and e</b><span>What log x means, why mathematicians use the natural log and the number e, and why primes near x have density about 1/log x.</span></a>
       <a class="detour" href="#step-2-area-1"><span class="tag">Side journey · 2 parts</span><b>Li(x) as an area</b><span>What an integral means, the area under a curve, and why the area under 1/log t counts the primes.</span></a>
-      <a class="detour" href="#step-2-sizes-1"><span class="tag">Side journey · 3 parts</span><b>What “right in the long run” means</b><span>The exact meaning, written with the sign ~; how far off Gauss’s guess can be (which step 15 returns to); and how log x, √x and x compare on a log chart.</span></a>
+      <a class="detour" href="#step-2-sizes-1"><span class="tag">Side journey · 3 parts</span><b>What “right in the long run” means</b><span>The exact meaning, written with the sign ~; how far off Gauss’s guess can be (which step 16 returns to); and how log x, √x and x compare on a log chart.</span></a>
       <p>The figure shows the staircase π(x) in white, with Gauss's guess Li(x) in orange, so that you can see how closely the guess keeps up. Choose how far to look, and tick x / log x to compare a cruder guess.</p>
       <div class="slot" data-fig="counting" data-watch></div>
       <p>Riemann's eight-page paper of 1859 was the first to give an <em>exact</em> formula for π(x), not just an approximation. The rest of this page follows his argument.</p>
@@ -1028,7 +1029,7 @@
       <p class="status proved">Proved: everything in this step. It is standard complex analysis: the alternating series goes back to Euler, and the uniqueness of analytic continuation was known by Riemann's time.</p>
       <p>Step 3 uses ζ(s) only for real numbers <span class="tex">s</span> greater than 1. Riemann's first new move is to let <span class="tex">s</span> be a complex number, <span class="tex">s = \sigma + it</span>: a point in a plane, with real part σ across and imaginary part <span class="tex">t</span> up. This step shows what that does to the series, where the series stops working, and why ζ still makes sense beyond it. Steps 5 and 6 then carry ζ over the whole plane, step 7 finds a mirror symmetry in it, and step 8 shows where its zeros are.</p>
       <a class="detour" href="#step-4-complex-1"><span class="tag">Side journey · 3 parts</span><b>Complex numbers and the plane</b><span>What i is, a + bi as a point, adding as moving, multiplying as turning and stretching, and how to read the colour pictures.</span></a>
-      <p>Why go to the trouble? There are two reasons, and this step shows both. Complex powers <em>turn</em>, and these turns are what become the waves of steps 12 and 14. And functions of a complex number are <em>rigid</em>: once ζ is known in one region, there is only one way to carry it on.</p>
+      <p>Why go to the trouble? There are two reasons, and this step shows both. Complex powers <em>turn</em>, and these turns are what become the waves of steps 13 and 15. And functions of a complex number are <em>rigid</em>: once ζ is known in one region, there is only one way to carry it on.</p>
       <h3>Each term is a turning arrow</h3>
       <p>Split each term of the series in two: <span class="tex">n^{-s} = n^{-\sigma} \cdot n^{-it}</span>. The first part is an ordinary positive number, the term's size. The second has size 1. Since <span class="tex">n = e^{\log n}</span>, it is <span class="tex">e^{-it\log n}</span>, and by Euler's formula that is a turn, clockwise, through the angle <span class="tex">t \log n</span> (in radians).</p>
       <a class="detour" href="#step-4-eitheta-1"><span class="tag">Side journey · 2 parts</span><b>Euler’s formula: e<sup>iθ</sup> = cos θ + i sin θ</b><span>Why e to an imaginary power is a turn round a circle, and what that makes of x<sup>iγ</sup>.</span></a>
@@ -1223,7 +1224,7 @@
     <!-- Step 8 -->
     <section class="note" data-note="8">
       <h2>8 · ζ(s) in the whole plane</h2>
-      <p class="status proved">Proved: everything in this step except Riemann's remark near the end about where the zeros lie. Riemann proved the main results (1859); von Mangoldt completed the count of zeros (1905). The remark is the <strong>Riemann Hypothesis</strong>, unproved from 1859 until a claimed proof in November 2026 that is still being checked (see step 15).</p>
+      <p class="status proved">Proved: everything in this step except Riemann's remark near the end about where the zeros lie. Riemann proved the main results (1859); von Mangoldt completed the count of zeros (1905). The remark is the <strong>Riemann Hypothesis</strong>, unproved from 1859 until a claimed proof in November 2026 that is still being checked (see step 16).</p>
       <p>Steps 5 and 6 carry ζ to the whole plane, apart from the pole at 1, and step 7 finds its mirror symmetry, <span class="tex">\Lambda(s) = \Lambda(1-s)</span>. This step uses the symmetry to say where the zeros of ζ can lie, then draws ζ over the plane in colour to show them.</p>
       <h3>Where the zeros are</h3>
       <p>Euler's product and the functional equation between them decide where ζ can be 0. Take the plane in three parts.</p>
@@ -1292,7 +1293,7 @@
     <section class="note" data-note="10">
       <h2>10 · Back from ζ to J(x)</h2>
       <p class="status proved">Proved: everything in this step (Riemann 1859).</p>
-      <p>Step 9 finds <span class="tex">\log\zeta(s)</span> from <span class="tex">J(x)</span>, the staircase that climbs by <span class="tex">1/k</span> at every prime power <span class="tex">p^k</span> it passes. Riemann needs the other direction: he knows ζ and wants the primes. This step gets <span class="tex">J(x)</span> from ζ. Getting the count of primes, <span class="tex">\pi(x)</span>, from <span class="tex">J(x)</span> is a separate job, left to step 13.</p>
+      <p>Step 9 finds <span class="tex">\log\zeta(s)</span> from <span class="tex">J(x)</span>, the staircase that climbs by <span class="tex">1/k</span> at every prime power <span class="tex">p^k</span> it passes. Riemann needs the other direction: he knows ζ and wants the primes. This step gets <span class="tex">J(x)</span> from ζ. Getting the count of primes, <span class="tex">\pi(x)</span>, from <span class="tex">J(x)</span> is a separate job, left to step 14.</p>
       <h3>An integral that acts as a switch</h3>
       <p>In step 9, <span class="tex">\log\zeta(s)</span> is a sum with one term, <span class="tex">\tfrac1k \cdot 1/q^s</span>, for every prime power <span class="tex">q = p^k</span>. But <span class="tex">J(x)</span> counts only the prime powers up to <span class="tex">x</span>. What Riemann needs is a switch that picks those out and ignores the rest. A contour integral provides one. Take a line straight up the plane at <span class="tex">\operatorname{Re} s = a</span>, with <span class="tex">a &gt; 0</span>. For a positive number <span class="tex">y</span>,</p>
       <div class="tex display">\frac{1}{2\pi i}\int_{a-i\infty}^{a+i\infty} y^s\,\frac{ds}{s} = \begin{cases} 1 &amp; y &gt; 1, \\ \tfrac12 &amp; y = 1, \\ 0 &amp; y &lt; 1. \end{cases}</div>
@@ -1329,14 +1330,14 @@
       <p>When <span class="tex">x</span> is itself a prime power, the switch gives ½, so the formula takes the value halfway up the step. That is why Riemann counts every jump at its halfway value.</p>
       <p>The figure works this integral out numerically, using nothing but values of ζ on the line <span class="tex">\operatorname{Re} s = 1.25</span>. The blue curve is the integral with the line cut off at height <span class="tex">T</span> above and below the real axis, and the green staircase is J(x), counted from the primes. Raise <span class="tex">T</span> to see the steps appear.</p>
       <div class="slot" data-fig="rebuild/1" data-watch></div>
-      <p>So the staircase <span class="tex">J(x)</span> can be recovered from ζ alone. Three things are left to do. Step 11 writes ζ in terms of its zeros. Step 12 uses that to work this integral out exactly. Step 13 gets from <span class="tex">J(x)</span> to the primes themselves.</p>
+      <p>So the staircase <span class="tex">J(x)</span> can be recovered from ζ alone. Three things are left to do. Step 11 writes ζ in terms of its zeros. Steps 12 and 13 use that to work this integral out exactly. Step 14 gets from <span class="tex">J(x)</span> to the primes themselves.</p>
     </section>
 
     <!-- Step 11 -->
     <section class="note" data-note="11">
       <h2>11 · ζ from its zeros</h2>
       <p class="status proved">Proved. The product over zeros is Riemann's (1859), and Hadamard proved it (1893). It does <strong>not</strong> depend on the Riemann Hypothesis.</p>
-      <p>Step 10 gets <span class="tex">J(x)</span> from <span class="tex">\log\zeta(s)</span> by an integral. To work that integral out exactly, we need to write <span class="tex">\log\zeta(s)</span> in a form it can handle. This step finds one: a sum with one term for each zero of ζ. Step 12 then puts it into the integral.</p>
+      <p>Step 10 gets <span class="tex">J(x)</span> from <span class="tex">\log\zeta(s)</span> by an integral. To work that integral out exactly, we need to write <span class="tex">\log\zeta(s)</span> in a form it can handle. This step finds one: a sum with one term for each zero of ζ. Steps 12 and 13 then put it into the integral.</p>
       <h3>ξ(s), a function made of its zeros</h3>
       <p>Riemann combines ζ with its Γ factor into the function</p>
       <div class="tex display">\xi(s) = \tfrac12\, s(s-1)\,\pi^{-s/2}\,\Gamma\!\left(\tfrac{s}{2}\right)\zeta(s),</div>
@@ -1356,38 +1357,39 @@
 
     <!-- Step 12 -->
     <section class="note" data-note="12">
-      <h2>12 · The explicit formula for J(x)</h2>
-      <p class="status proved">Sketched by Riemann (1859), and proved by von Mangoldt (1895). It does <strong>not</strong> depend on the Riemann Hypothesis.</p>
+      <h2>12 · The pole of ζ gives Li(x)</h2>
+      <p class="status proved">Proved: everything in this step (Riemann 1859, by a different route).</p>
       <p>Step 11 splits <span class="tex">\log\zeta(s)</span> into pieces, with one for each zero ρ:</p>
       <div class="tex display">\begin{aligned} \log\zeta(s) = {} &amp; -\log(s-1) + \sum_\rho \log\left(1 - \frac{s}{\rho}\right) \\ &amp; - \log 2 - \log\Gamma\!\left(\tfrac s2 + 1\right) + \tfrac s2 \log\pi. \end{aligned}</div>
       <p>Step 10 turns <span class="tex">\log\zeta(s)</span> into <span class="tex">J(x)</span>, with an integral up a vertical line with <span class="tex">a &gt; 1</span>:</p>
       <div class="tex display">J(x) = \frac{1}{2\pi i}\int_{a-i\infty}^{a+i\infty} \log\zeta(s)\,x^s\,\frac{ds}{s}.</div>
-      <p>The integral of a sum is the sum of the integrals. So each piece of <span class="tex">\log\zeta(s)</span> can be put through on its own, and the results added up. Take <span class="tex">x &gt; 1</span>. The pieces that matter most are logarithms: <span class="tex">-\log(s-1)</span>, from the pole of ζ at 1, and <span class="tex">\log(1 - s/\rho)</span>, one for each zero ρ. We start with the pole.</p>
+      <p>The integral of a sum is the sum of the integrals. So each piece of <span class="tex">\log\zeta(s)</span> can be put through on its own, and the results added up. This step does the first piece, <span class="tex">-\log(s-1)</span>, which comes from the pole of ζ at 1. Step 13 does the others. Take <span class="tex">x &gt; 1</span> throughout.</p>
       <h3>Bending the line to the left</h3>
       <p>Here is the piece from the pole, put into the integral:</p>
       <div class="tex display">\frac{1}{2\pi i}\int_{a-i\infty}^{a+i\infty} -\log(s-1)\,x^s\,\frac{ds}{s}.</div>
       <p>There is no formula for this integral that we could simply evaluate at the two ends. Adding it up numerically is slow too, because all the way up the line <span class="tex">x^s</span> keeps the same size and only turns round. To the left, <span class="tex">x^s</span> dies away, because <span class="tex">x &gt; 1</span>. So we would like a path that goes to the left instead.</p>
-      <p>Which paths may we use instead? Step 5 gives the rule: a path can be pushed about without changing its total, as long as its two ends stay where they are and it does not cross a place where the function jumps or blows up. So we need to know where this function does either.</p>
-      <p>The jump comes from the logarithm, which has more than one value at each point. Walk <span class="tex">s</span> once round 1, and the angle of <span class="tex">s-1</span> grows by <span class="tex">2\pi</span>, so <span class="tex">\log(s-1)</span> comes back with <span class="tex">2\pi i</span> added. As in step 5, we pick one value at each point by allowing only angles between <span class="tex">-\pi</span> and <span class="tex">\pi</span>, and the price is a <em>cut</em>, a line where the value jumps. Here the cut runs left from 1 along the real axis, and the values of <span class="tex">\log(s-1)</span> just above it and just below it differ by <span class="tex">2\pi i</span>. (Step 10 needed no cut, because <span class="tex">y^s/s</span> comes back to the same value when <span class="tex">s</span> goes once round 0. It is the logarithm that makes the difference.)</p>
-      <p>The function blows up at two points: at 1, where the cut begins, and at 0, where we divide by <span class="tex">s</span>. Both are on the cut, so a path that does not touch the cut avoids them too.</p>
-      <p>Here is a new path that does this, set beside the original one. They start at the same place and end at the same place. Only the route between differs:</p>
+      <p>Step 5 gives the rule: a path can be pushed about without changing its total, as long as its two ends stay where they are and it does not cross a place where the function jumps or blows up. This function does both:</p>
       <ul>
-        <li><strong>The original path</strong> is the vertical line. It starts at a point far below, goes straight up, crosses the real axis at <span class="tex">a</span>, to the right of 1, and ends at a point far above.</li>
-        <li><strong>The new path</strong> starts at the same point far below. It first sweeps round a huge arc to the far left, arriving just below the cut. It runs to the right along the underside of the cut, passes 1, turns up and crosses the real axis at <span class="tex">a</span>. It turns back and runs along the top of the cut to the far left. Then it sweeps round a second huge arc, and ends at the same point far above.</li>
+        <li><strong>It jumps, because of the logarithm.</strong> Walk <span class="tex">s</span> once round 1, and the angle of <span class="tex">s-1</span> grows by <span class="tex">2\pi</span>, so <span class="tex">\log(s-1)</span> comes back with <span class="tex">2\pi i</span> added. As in step 5, we allow only angles between <span class="tex">-\pi</span> and <span class="tex">\pi</span>, and the price is a <em>cut</em>, a line where the value jumps. Here the cut runs left from 1 along the real axis. (Step 10 needed no cut, because <span class="tex">y^s/s</span> comes back to the same value when <span class="tex">s</span> goes once round 0. It is the logarithm that makes the difference.)</li>
+        <li><strong>It blows up at two points:</strong> at 1, where the cut begins, and at 0, where we divide by <span class="tex">s</span>. Both are on the cut.</li>
       </ul>
-      <p>These are two different paths, and neither is a closed loop: each sets off from the start and stops at the end. Step 5's rule is about closed loops, so to use it we have to make some. The two paths meet at <span class="tex">a</span>, so take them half by half.</p>
-      <p><strong>The lower half.</strong> Go up the line from the start to <span class="tex">a</span>, then go backwards along the new path, from <span class="tex">a</span> to the start. That is a closed loop. The cut is not inside it, so inside it the function never jumps or blows up, and the total round it is 0. Going backwards along a path changes the sign of its integral. So the total is what the line gives, minus what the new path gives. As that is 0, the two give the same from the start to <span class="tex">a</span>.</p>
-      <p><strong>The upper half.</strong> The same argument, with the end in place of the start, shows that they give the same from <span class="tex">a</span> to the end. So the whole of the new path gives the same integral as the whole of the line.</p>
-      <p>The integral we want goes up the line for ever, so now let the start move endlessly far down and the end endlessly far up. The arcs grow with them, and what the arcs add shrinks to 0. (A side journey further down shows this.) So only the part of the new path that is wrapped round the cut counts.</p>
-      <p>The figure shows both paths from start to end, for <span class="tex">x = 10</span>. The original path is dashed. The lower half of the new path is blue and the upper half orange, with the arcs drawn thinner. The green shading is the inside of the two loops, and the cut is in neither. Slide back towards 0 to see paths in between: they work too, because the cut stays outside the loops. The number underneath is the integral in the limit, when the arcs are endlessly far out. It is there to show that bending does not change it.</p>
-      <div class="slot" data-fig="fold/1"></div>
+      <p>So a path that keeps off the cut avoids all the trouble. Here is one, set beside the original:</p>
+      <ul>
+        <li><strong>The original path</strong> is the vertical line. It starts far below, crosses the real axis at <span class="tex">a</span>, to the right of 1, and ends far above.</li>
+        <li><strong>The new path</strong> has the same start and the same end. A huge arc takes it to the far left, just below the cut. It runs right along the underside of the cut, turns round 1, crossing the real axis at <span class="tex">a</span>, and runs back along the top. A second huge arc takes it to the end.</li>
+      </ul>
+      <p>Why do they give the same integral? They meet at <span class="tex">a</span>, so take them half by half. Go up the line from the start to <span class="tex">a</span>, then backwards along the new path to the start. That is a closed loop with the cut outside it, so the total round it is 0. Going backwards along a path changes the sign of its integral, so this total is what the line gives minus what the new path gives. As it is 0, the two are equal. The upper halves, from <span class="tex">a</span> to the end, are equal for the same reason.</p>
+      <p>The integral we want goes up the line for ever, so now let the start and the end move endlessly far away. The arcs grow with them, but what the arcs add shrinks to 0. (Part 1 of the side journey below shows why.) So only the part of the new path that is wrapped round the cut counts.</p>
+      <p>The figure shows both paths for <span class="tex">x = 10</span>. The original path is dashed. The lower half of the new path is blue and the upper half orange, with the arcs drawn thinner. The green shading is the inside of the two loops, and the cut is in neither. Slide back towards 0 to see paths in between, which work too. The number underneath is the integral with the arcs endlessly far out. It is there to show that bending does not change it.</p>
+      <div class="slot" data-fig="fold/1" data-watch></div>
       <h3>What is left: a sum along the cut</h3>
-      <p>Round the cut, the new path has the same shape as Riemann's path in step 6, turned to face the other way. The arcs add nothing, and the rest does not depend on how close to the cut it runs, so let the gap shrink to nothing. The turn round 1 shrinks too, and adds nothing in the end. At a pole it would add something, because the function would grow as fast as the turn shrinks. But <span class="tex">\log(s-1)</span> grows much more slowly than that. That leaves two stretches: in along the underside of the cut, from the far left to 1, and back along the top.</p>
+      <p>The total does not depend on how close to the cut the path runs, so let the gap shrink to nothing. The turn round 1 shrinks too, and adds nothing in the end, because near 1 <span class="tex">\log(s-1)</span> grows too slowly to make up for it. That leaves two stretches: in along the underside of the cut, from the far left to 1, and back along the top.</p>
       <p>Write <span class="tex">\sigma</span> for a point on the cut. The angle of <span class="tex">s-1</span> is <span class="tex">-\pi</span> just below the cut and <span class="tex">\pi</span> just above it. So <span class="tex">-\log(s-1)</span> has the same real part on both sides, but its imaginary part is <span class="tex">+\pi</span> below and <span class="tex">-\pi</span> above. The two sides are travelled in opposite directions. So the real parts cancel, and the imaginary parts add up to <span class="tex">2\pi i</span>. That cancels the <span class="tex">1/(2\pi i)</span> in front, and leaves the rest of the function, <span class="tex">x^s/s</span>, added up along the cut:</p>
       <div class="tex display">\int_{-\infty}^{1} \frac{x^\sigma}{\sigma}\,d\sigma.</div>
       <p>To work this out, put <span class="tex">t = x^\sigma</span>. Then <span class="tex">\log t = \sigma\log x</span>, so <span class="tex">dt = t\log x\,d\sigma</span>, and <span class="tex">\tfrac{x^\sigma}{\sigma}\,d\sigma</span> becomes <span class="tex">\tfrac{dt}{\log t}</span>. As <span class="tex">\sigma</span> goes from <span class="tex">-\infty</span> to 1, <span class="tex">t</span> goes from 0 to <span class="tex">x</span>:</p>
       <div class="tex display">\int_{-\infty}^{1} \frac{x^\sigma}{\sigma}\,d\sigma = \int_0^x \frac{dt}{\log t} = \operatorname{Li}(x).</div>
-      <p>So the pole of ζ at 1 gives <span class="tex">\operatorname{Li}(x)</span>. The cut ends at 1, and that is why the integral ends at <span class="tex">x</span>. This is Gauss's estimate from step 2, and that is no accident: the side journey <a href="#step-12-pieces-4">Why 1/log t?</a> shows how the pole and his density of the primes are connected.</p>
+      <p>So the pole of ζ at 1 gives <span class="tex">\operatorname{Li}(x)</span>, Gauss's estimate from step 2. The cut ends at 1, and that is why the integral ends at <span class="tex">x</span>.</p>
+      <p>One point needs care. At <span class="tex">\sigma = 0</span>, <span class="tex">x^\sigma/\sigma</span> divides by 0. It is huge and positive just to the right of 0, and huge and negative just to the left, and the two sides cancel. The integral for <span class="tex">\operatorname{Li}(x)</span> is defined with the same cancelling at <span class="tex">t = 1</span>, where <span class="tex">\log t = 0</span>. (Part 2 of the side journey below says more.)</p>
       <p>As a check, take <span class="tex">x = 10</span> and add up <span class="tex">x^\sigma/\sigma</span> along the cut in steps of 0.2, using the middle of each step:</p>
       <table class="forms rowpoles">
         <thead><tr><th>σ</th><th>0.2 × 10<sup>σ</sup>/σ</th></tr></thead>
@@ -1405,9 +1407,18 @@
         </tbody>
       </table>
       <p><span class="tex">\operatorname{Li}(10)</span> is 6.1656, so even these large steps come close. Steps of 0.02 give 6.1654.</p>
-      <p>One point needs care. At <span class="tex">\sigma = 0</span>, <span class="tex">x^\sigma/\sigma</span> divides by 0, so the path goes round that point in two small half-circles, one below the cut and one above. Both turn the same way round 0, but there <span class="tex">-\log(s-1)</span> is <span class="tex">+\pi i</span> below and <span class="tex">-\pi i</span> above. So what the two half-circles add is equal and opposite, and cancels. That leaves the sum along the cut with the same tiny gap on each side of 0. There <span class="tex">x^\sigma/\sigma</span> is huge and positive just to the right of 0 and huge and negative just to the left, as the rows for 0.1 and −0.1 begin to show, and the two sides cancel too. The integral for <span class="tex">\operatorname{Li}(x)</span> has the same trouble at <span class="tex">t = 1</span>, where <span class="tex">\log t = 0</span>, and is defined with the same cancelling. The side journey <a href="#step-12-area-2">Li(x) as an area</a>, from step 2, says more about this integral.</p>
+      <a class="detour" href="#step-12-bend-1"><span class="tag">Side journey · 3 parts</span><b>From the pole to Li(x): the details</b><span>Why the huge arcs add nothing, how the path gets past 0, and why the pole of ζ gives Gauss's density of the primes.</span></a>
+      <p><span class="tex">\operatorname{Li}(x)</span> climbs smoothly, but <span class="tex">J(x)</span> is a staircase. Its steps have to come from the other pieces, and step 13 turns to those.</p>
+    </section>
+
+    <!-- Step 13 -->
+    <section class="note" data-note="13">
+      <h2>13 · The explicit formula for J(x)</h2>
+      <p class="status proved">Sketched by Riemann (1859), and proved by von Mangoldt (1895). It does <strong>not</strong> depend on the Riemann Hypothesis.</p>
+      <p>Step 12 takes the first piece of <span class="tex">\log\zeta(s)</span>, from the pole at 1, and puts it through step 10's integral. The line is bent until it is wrapped round a cut, and what is left is the sum of <span class="tex">x^\sigma/\sigma</span> along the cut, which is <span class="tex">\operatorname{Li}(x)</span>. This step does the same for the other pieces, then adds everything up. Here again are all the pieces:</p>
+      <div class="tex display">\begin{aligned} \log\zeta(s) = {} &amp; -\log(s-1) + \sum_\rho \log\left(1 - \frac{s}{\rho}\right) \\ &amp; - \log 2 - \log\Gamma\!\left(\tfrac s2 + 1\right) + \tfrac s2 \log\pi. \end{aligned}</div>
       <h3>Each zero gives −Li(x<sup>ρ</sup>)</h3>
-      <p>The piece for a zero, <span class="tex">\log(1 - s/\rho)</span>, works in the same way. It has a cut of its own, running left from ρ, and the line folds round that. This cut does not go through 0, so the line is bent past 0, where we divide by <span class="tex">s</span>. That adds nothing, because at <span class="tex">s = 0</span> the piece is <span class="tex">\log 1 = 0</span>. Its sign is opposite to the pole's, because ζ is 0 at ρ and infinite at 1. So it gives <em>minus</em> the sum of <span class="tex">x^\sigma/\sigma</span> along the cut that ends at ρ.</p>
+      <p>The piece for a zero, <span class="tex">\log(1 - s/\rho)</span>, works in the same way as the pole's. It has a cut of its own, running left from ρ, and the line folds round that. This cut does not go through 0, so the line is bent past 0, where we divide by <span class="tex">s</span>. That adds nothing, because at <span class="tex">s = 0</span> the piece is <span class="tex">\log 1 = 0</span>. Its sign is opposite to the pole's, because ζ is 0 at ρ and infinite at 1. So it gives <em>minus</em> the sum of <span class="tex">x^\sigma/\sigma</span> along the cut that ends at ρ.</p>
       <p>If the cut ended at some other positive number <span class="tex">r</span> instead of 1, the same working would give <span class="tex">\operatorname{Li}(x^r)</span>. Here it ends at ρ, off in the complex plane, and the powers <span class="tex">x^\sigma</span> along it turn as well as fade. Apart from a constant, which cancels (the side journey below shows how), what they add up to is what <span class="tex">\operatorname{Li}(x^\rho)</span> means when <span class="tex">x^\rho</span> is complex. Written with <span class="tex">t</span>, it is</p>
       <div class="tex display">\operatorname{Li}(x^\rho) = \int_0^x \frac{t^{\rho-1}}{\log t}\,dt.</div>
       <p>With <span class="tex">\rho = 1</span> this is <span class="tex">\operatorname{Li}(x)</span> itself. So each zero gives <span class="tex">-\operatorname{Li}(x^\rho)</span>: the integral for <span class="tex">\operatorname{Li}(x)</span>, with an extra factor <span class="tex">t^{\rho-1}</span> that turns as <span class="tex">t</span> grows.</p>
@@ -1418,7 +1429,7 @@
         <li><strong>The constant <span class="tex">-\log 2</span></strong> is multiplied by step 10's switch, with <span class="tex">y = x</span> this time. Since <span class="tex">x &gt; 1</span> the switch is on, and the constant comes through unchanged.</li>
         <li><strong><span class="tex">\tfrac s2 \log\pi</span> gives 0.</strong> Its <span class="tex">s</span> cancels the <span class="tex">s</span> in <span class="tex">ds/s</span>. What is left has no pole anywhere, so there is nothing to pick up.</li>
       </ul>
-      <p>Here are all the pieces together:</p>
+      <p>Here is what each piece gives, with the pole's from step 12:</p>
       <table class="forms">
         <thead><tr><th>Piece of log ζ(s)</th><th>Where it comes from</th><th>What it adds to J(x)</th></tr></thead>
         <tbody>
@@ -1432,7 +1443,7 @@
       <p>Adding up the last column gives the <strong>explicit formula</strong>:</p>
       <div class="tex display">\begin{aligned} J(x) = {} &amp; \operatorname{Li}(x) - \sum_\rho \operatorname{Li}(x^\rho) \\ &amp; - \log 2 + \int_x^\infty \frac{dt}{t\,(t^2 - 1)\log t}. \end{aligned}</div>
       <p>Adding up infinitely many zeros one at a time needs justifying. Riemann passed over that point; von Mangoldt supplied the proof.</p>
-      <a class="detour" href="#step-12-pieces-1"><span class="tag">Side journey · 4 parts</span><b>The explicit formula: the details</b><span>How the trivial zeros add up to the small integral, a constant that each zero leaves, why the huge arcs add nothing, and why the pole of ζ gives the density of the primes.</span></a>
+      <a class="detour" href="#step-13-pieces-1"><span class="tag">Side journey · 2 parts</span><b>The explicit formula: the details</b><span>How the trivial zeros add up to the small integral, and a constant that each zero leaves, which cancels.</span></a>
       <h3>The formula at work</h3>
       <p>The zeros come in pairs <span class="tex">\tfrac12 \pm i\gamma</span>. Together a pair gives a real wave of size about <span class="tex">\frac{2\sqrt{x}}{|\rho|\log x}</span>, oscillating like <span class="tex">\cos(\gamma \log x - \arg \rho)</span>.</p>
       <p>The first figure draws the four terms of the formula separately, with their sum J(x) in green. It is there to show how different their jobs are:</p>
@@ -1447,15 +1458,15 @@
       <p>The second figure adds the terms up, to test the formula. The green staircase is J(x), counted directly from the primes; the orange curve is the formula without the zeros; and the blue curve includes as many pairs of zeros as you choose. Add pairs to see the smooth curve bend into the staircase.</p>
       <div class="slot" data-fig="explicit" data-watch></div>
       <p>The sum over zeros converges, but only just: it has to be taken in pairs, in order of increasing γ. The table shows each piece at the chosen x.</p>
-      <a class="detour" href="#step-12-waves-1"><span class="tag">Side journey · 3 parts</span><b>Why each zero makes a wave</b><span>How x^ρ spirals, why a pair of zeros gives a real wave, and what a zero off the critical line would do.</span></a>
-      <a class="detour" href="#step-12-fourier-1"><span class="tag">Side journey · 2 parts</span><b>Building steps from waves</b><span>How smooth sine waves add up to a square wave with sudden jumps, and why the sum always overshoots at a jump.</span></a>
+      <a class="detour" href="#step-13-waves-1"><span class="tag">Side journey · 3 parts</span><b>Why each zero makes a wave</b><span>How x^ρ spirals, why a pair of zeros gives a real wave, and what a zero off the critical line would do.</span></a>
+      <a class="detour" href="#step-13-fourier-1"><span class="tag">Side journey · 2 parts</span><b>Building steps from waves</b><span>How smooth sine waves add up to a square wave with sudden jumps, and why the sum always overshoots at a jump.</span></a>
     </section>
 
-    <!-- Step 13 -->
-    <section class="note" data-note="13">
-      <h2>13 · From J(x) to π(x)</h2>
+    <!-- Step 14 -->
+    <section class="note" data-note="14">
+      <h2>14 · From J(x) to π(x)</h2>
       <p class="status proved">Proved: everything in this step (Möbius 1832; Riemann used it in 1859).</p>
-      <p>Step 12 gives a formula for <span class="tex">J(x)</span>. But <span class="tex">J(x)</span> counts prime powers as well as primes, and what Riemann wants is <span class="tex">\pi(x)</span>, which counts the primes alone. This step takes the prime powers out. It needs no complex numbers, only careful bookkeeping.</p>
+      <p>Step 13 gives a formula for <span class="tex">J(x)</span>. But <span class="tex">J(x)</span> counts prime powers as well as primes, and what Riemann wants is <span class="tex">\pi(x)</span>, which counts the primes alone. This step takes the prime powers out. It needs no complex numbers, only careful bookkeeping.</p>
       <h3>What has to go</h3>
       <p>Step 9 wrote <span class="tex">J(x)</span> in terms of <span class="tex">\pi(x)</span>:</p>
       <div class="tex display">\begin{aligned} J(x) = {} &amp; \pi(x) + \tfrac12\pi(x^{1/2}) + \tfrac13\pi(x^{1/3}) \\ &amp; + \tfrac14\pi(x^{1/4}) + \tfrac15\pi(x^{1/5}) \\ &amp; + \tfrac16\pi(x^{1/6}) + \cdots \end{aligned}</div>
@@ -1485,38 +1496,38 @@
       <p>The number <span class="tex">\mu(n)</span>, the <em>Möbius function</em>, records this. It is −1 for subtract, +1 for add and 0 for leave out, and <span class="tex">\mu(1) = 1</span> for <span class="tex">J(x)</span> itself. With it, the whole calculation is one formula, called <em>Möbius inversion</em>:</p>
       <div class="tex display">\pi(x) = \sum_{n \ge 1} \frac{\mu(n)}{n}\, J\!\left(x^{1/n}\right).</div>
       <p>The sum is finite. There are no prime powers below 2, so <span class="tex">J(x^{1/n})</span> is 0 once <span class="tex">x^{1/n}</span> is below 2.</p>
-      <a class="detour" href="#step-13-mobius-1"><span class="tag">Side journey · 2 parts</span><b>Why Möbius inversion works</b><span>Why the rule leaves exactly the primes for every x: how μ(n) cancels over divisors, and how that strips J(x) back to π(x).</span></a>
+      <a class="detour" href="#step-14-mobius-1"><span class="tag">Side journey · 2 parts</span><b>Why Möbius inversion works</b><span>Why the rule leaves exactly the primes for every x: how μ(n) cancels over divisors, and how that strips J(x) back to π(x).</span></a>
       <p>The figure shows the inversion for every <span class="tex">x</span> at once. J(x) is the green staircase and π(x) the white one, and the blue staircase is the sum so far. With one term it is J itself. Add terms, and it drops onto π(x). The table lists the terms at one <span class="tex">x</span>, starting with the <span class="tex">x = 100</span> of the example.</p>
       <div class="slot" data-fig="jfun" data-watch></div>
-      <p>So the chain is complete: ζ gives log ζ, log ζ gives J, and J gives π. Everything about the primes is contained in ζ. Step 14 follows the chain to its end, with step 12's formula for J, and builds π(x) out of the zeros.</p>
+      <p>So the chain is complete: ζ gives log ζ, log ζ gives J, and J gives π. Everything about the primes is contained in ζ. Step 15 follows the chain to its end, with step 13's formula for J, and builds π(x) out of the zeros.</p>
     </section>
 
-    <!-- Step 14 -->
-    <section class="note" data-note="14">
-      <h2>14 · Zeros make primes</h2>
-      <p class="status proved">The formula is proved. Where the zeros are is the Riemann Hypothesis: open for 167 years, and perhaps now proved (see step 15).</p>
-      <p>Put step 12's explicit formula for J into step 13's Möbius inversion:</p>
+    <!-- Step 15 -->
+    <section class="note" data-note="15">
+      <h2>15 · Zeros make primes</h2>
+      <p class="status proved">The formula is proved. Where the zeros are is the Riemann Hypothesis: open for 167 years, and perhaps now proved (see step 16).</p>
+      <p>Put step 13's explicit formula for J into step 14's Möbius inversion:</p>
       <div class="tex display">\pi(x) = \sum_{n \ge 1} \frac{\mu(n)}{n}\, J\!\left(x^{1/n}\right),</div>
       <div class="tex display">\begin{aligned} J(y) = {} &amp; \operatorname{Li}(y) - \sum_\rho \operatorname{Li}(y^\rho) \\ &amp; - \log 2 + \int_y^\infty \frac{dt}{t(t^2-1)\log t}, \end{aligned}</div>
       <p>keeping only the terms with <span class="tex">x^{1/n} \ge 2</span>. Without the zeros (the orange curve) this is very close to Riemann's smooth approximation <span class="tex">R(x) = \sum_n \frac{\mu(n)}{n}\operatorname{Li}(x^{1/n})</span>, already better than Gauss's Li(x). All the irregularity of the primes, every individual step, is carried by the zeros. Each pair adds one wave, with frequency γ in <span class="tex">\log x</span>; together they interfere to build the staircase. With <span class="tex">K</span> pairs the picture resolves detail down to a width of about <span class="tex">x / \gamma_K</span>.</p>
       <p>The figure is where the whole page has been heading. The white staircase is π(x), the orange curve is the formula with no zeros, and the blue curve appears as you add pairs. The strip below it shows the wave from the newest pair on its own. Press play to add the zeros automatically.</p>
       <div class="slot" data-fig="zeros" data-watch></div>
-      <a class="detour" href="#step-14-waves-1"><span class="tag">Side journey · 3 parts</span><b>Why each zero makes a wave</b><span>How x^ρ spirals, why a pair of zeros gives a real wave, and what a zero off the critical line would do.</span></a>
-      <a class="detour" href="#step-14-fourier-1"><span class="tag">Side journey · 2 parts</span><b>Building steps from waves</b><span>How smooth sine waves add up to a square wave with sudden jumps, and why the sum always overshoots at a jump.</span></a>
-      <p>That is Riemann's formula at work, and the end of the route. Step 15 looks back over it, says what is proved, and shows some of what grew out of it.</p>
+      <a class="detour" href="#step-15-waves-1"><span class="tag">Side journey · 3 parts</span><b>Why each zero makes a wave</b><span>How x^ρ spirals, why a pair of zeros gives a real wave, and what a zero off the critical line would do.</span></a>
+      <a class="detour" href="#step-15-fourier-1"><span class="tag">Side journey · 2 parts</span><b>Building steps from waves</b><span>How smooth sine waves add up to a square wave with sudden jumps, and why the sum always overshoots at a jump.</span></a>
+      <p>That is Riemann's formula at work, and the end of the route. Step 16 looks back over it, says what is proved, and shows some of what grew out of it.</p>
     </section>
 
-    <!-- Step 15 -->
-    <section class="note" data-note="15">
-      <h2>15 · Looking back, and looking on</h2>
+    <!-- Step 16 -->
+    <section class="note" data-note="16">
+      <h2>16 · Looking back, and looking on</h2>
       <p class="status">This step looks back, so most of it is not new. Each result says whether it is proved.</p>
       <h3>The whole route</h3>
       <p>The page set out from the primes and has come back to them. The left side of the picture goes out, from the primes to a function on the whole complex plane. The right side comes back, from the zeros of that function to the count of primes. Press a label to return to its step.</p>
       <div class="route" role="group" aria-label="The route from the primes to the zeros of zeta and back">
-        <b class="r1 c1">The primes</b><button type="button" class="r1 c2 across" data-goto="14"><b>14</b><span>the same primes</span></button><b class="r1 c3">π(x), the count of primes</b>
-        <button type="button" class="r2 c1 down" data-goto="3"><b>3</b><span>multiply together one factor for each prime</span></button><button type="button" class="r2 c3 up" data-goto="13"><b>13</b><span>take out the prime powers</span></button>
+        <b class="r1 c1">The primes</b><button type="button" class="r1 c2 across" data-goto="15"><b>15</b><span>the same primes</span></button><b class="r1 c3">π(x), the count of primes</b>
+        <button type="button" class="r2 c1 down" data-goto="3"><b>3</b><span>multiply together one factor for each prime</span></button><button type="button" class="r2 c3 up" data-goto="14"><b>14</b><span>take out the prime powers</span></button>
         <b class="r3 c1">ζ(s), where its series works</b><b class="r3 c3">J(x), the count of prime powers</b>
-        <button type="button" class="r4 c1 down" data-goto="4"><b class="many">4–7</b><span>carry ζ to the rest of the plane</span></button><button type="button" class="r4 c3 up" data-goto="9"><b class="many">9–12</b><span>turn each zero into a wave</span></button>
+        <button type="button" class="r4 c1 down" data-goto="4"><b class="many">4–7</b><span>carry ζ to the rest of the plane</span></button><button type="button" class="r4 c3 up" data-goto="9"><b class="many">9–13</b><span>turn each zero into a wave</span></button>
         <b class="r5 c1">ζ(s), on the whole plane</b><button type="button" class="r5 c2 across" data-goto="8"><b>8</b><span>find where it is 0</span></button><b class="r5 c3">The zeros of ζ</b>
       </div>
       <p>That it closes up is Riemann's great discovery. The primes fix ζ, and so its zeros. The zeros fix the count of primes, so they fix the primes. The two lists look nothing alike: one starts 2, 3, 5, 7 and the other 14.13, 21.02, 25.01. Yet each determines the other.</p>
@@ -1527,10 +1538,10 @@
         <li class="proved"><b>Proved.</b> The prime number theorem, π(x) ~ Li(x) (Hadamard and de la Vallée Poussin, 1896). It needs only that no zero lies on the edge Re s = 1, so that every wave grows more slowly than x.</li>
         <li class="proved"><b>Proved.</b> Infinitely many zeros lie on the critical line (Hardy 1914), and more than five twelfths of them do, about 41.7% (Pratt, Robles, Zaharescu and Zeindler 2020). Two preprints from 2026 raise that to more than two thirds, without assuming the Riemann Hypothesis: one with a proof found by Claude (Alpöge and Furman, August), then a simpler proof by Youness Lamzouri (September).</li>
         <li class="checked"><b>Checked by computer.</b> The first 12 trillion zeros, up to height <span class="tex">3\times10^{12}</span>, all lie on the line (Platt and Trudgian 2021). The 1000 used here are on the line by construction: each is a sign change of the real function Z(t), and the count matches the formula for the number of zeros up to height 1419, so none is missing.</li>
-        <li class="open"><b>The Riemann Hypothesis: open for 167 years.</b> Every non-trivial zero has real part ½. Then the wave from each pair of zeros has size about <span class="tex">2\sqrt{x}/(|\rho| \log x)</span>, as in step 12, and the error in Gauss's guess is as small as it could be, <span class="tex">|\pi(x) - \operatorname{Li}(x)| \le C\sqrt{x}\,\log x</span> (von Koch 1901). A single zero with real part <span class="tex">\beta &gt; \tfrac12</span> would add a wave growing like <span class="tex">x^\beta</span>, and the primes would be correspondingly less regular.</li>
+        <li class="open"><b>The Riemann Hypothesis: open for 167 years.</b> Every non-trivial zero has real part ½. Then the wave from each pair of zeros has size about <span class="tex">2\sqrt{x}/(|\rho| \log x)</span>, as in step 13, and the error in Gauss's guess is as small as it could be, <span class="tex">|\pi(x) - \operatorname{Li}(x)| \le C\sqrt{x}\,\log x</span> (von Koch 1901). A single zero with real part <span class="tex">\beta &gt; \tfrac12</span> would add a wave growing like <span class="tex">x^\beta</span>, and the primes would be correspondingly less regular.</li>
         <li class="news"><b>News, late 2026: perhaps proved.</b> On 20 November 2026 Levent Alpöge, a mathematician at Anthropic, released a proof of the Riemann Hypothesis developed with Anthropic's AI model Claude. It is written in Lean, a language in which a computer checks every step, and the teams behind Lean and its library of checked mathematics (Mathlib) have said the check passes. What is still missing is a complete human-readable proof that mathematicians have studied and agreed on: written accounts have begun to appear, but the fullest are still drafts with steps left to fill in. The Clay Mathematics Institute called the announcement "a moment of enormous historic significance", but has not declared the problem solved. Its rules for the million-dollar prize ask for a published proof, at least two years from publication, and general acceptance by mathematicians. On 12 December OpenAI released a proof of its own, also checked in Lean and also awaiting review by mathematicians. It covers a wider family of zeta functions, with the Riemann Hypothesis as a special case. If either proof stands, what this page says follows from the Riemann Hypothesis becomes a theorem. (As of 27 December 2026.)</li>
       </ul>
-      <a class="detour" href="#step-15-sizes-1"><span class="tag">Side journey · 3 parts</span><b>“~” and error bounds</b><span>What f ~ g means, what “at most a constant times √x log x” promises, and how log x, √x and x compare on a log chart.</span></a>
+      <a class="detour" href="#step-16-sizes-1"><span class="tag">Side journey · 3 parts</span><b>“~” and error bounds</b><span>What f ~ g means, what “at most a constant times √x log x” promises, and how log x, √x and x compare on a log chart.</span></a>
 
       <h3>What grew out of it</h3>
       <h4>A pattern that breaks, too far out to see</h4>
@@ -1617,36 +1628,30 @@
       <div class="tex display">\frac{|r|^{n+1}}{(n+1)(1-|r|)},</div>
       <p>which again goes to 0. A complex number has many logarithms; <span class="tex">\log(1-r)</span> here means the one that is 0 at <span class="tex">r = 0</span> and changes smoothly along the line.</p>
     </section>
-    <section class="stop" data-stop="pieces/1">
-      <h2>1 · The trivial zeros</h2>
-      <p>Step 12 says that the piece <span class="tex">-\log\Gamma(\tfrac s2 + 1)</span> gives a single small integral. This part shows why. <span class="tex">\Gamma(\tfrac s2 + 1)</span> has poles at <span class="tex">s = -2, -4, -6, \dots</span>, which are the trivial zeros of ζ. So this piece contains a term <span class="tex">\log(1 - s/\rho)</span> for each of them, with <span class="tex">\rho = -2n</span>. (It also contains multiples of <span class="tex">s</span>, which add nothing, just as <span class="tex">\tfrac s2\log\pi</span> adds nothing in step 12.) Each term works like any other zero's, with a cut running left from <span class="tex">-2n</span>, so it gives</p>
-      <div class="tex display">-\int_{-\infty}^{-2n} \frac{x^\sigma}{\sigma}\,d\sigma.</div>
-      <p>This time put <span class="tex">x^\sigma = t^{-2n}</span>. Then <span class="tex">\sigma\log x = -2n\log t</span>, so <span class="tex">\tfrac{d\sigma}{\sigma} = \tfrac{dt}{t\log t}</span>. At the end of the cut, <span class="tex">\sigma = -2n</span>, we have <span class="tex">t = x</span>, and as <span class="tex">\sigma</span> goes to <span class="tex">-\infty</span>, <span class="tex">t</span> goes to ∞. The limits are now the other way round, and swapping them uses up the minus sign:</p>
-      <div class="tex display">\int_x^\infty t^{-2n}\,\frac{dt}{t\log t}.</div>
-      <p>The limits are the same for every <span class="tex">n</span>, so the integrals can be added up inside. The powers make a geometric series:</p>
-      <div class="tex display">\frac1{t^2} + \frac1{t^4} + \frac1{t^6} + \cdots = \frac{1}{t^2 - 1}.</div>
-      <p>So all the trivial zeros together give</p>
-      <div class="tex display">\int_x^\infty \frac{dt}{t\,(t^2 - 1)\log t},</div>
-      <p>the small integral of step 12. It is small because every power in it is negative. At <span class="tex">x = 2</span> it is only 0.14, and at <span class="tex">x = 10</span> it is 0.0018.</p>
-    </section>
-    <section class="stop" data-stop="pieces/2">
-      <h2>2 · A constant for each zero</h2>
-      <p>Step 12 says that the sum of <span class="tex">x^\sigma/\sigma</span> along the cut from a zero ρ is <span class="tex">\operatorname{Li}(x^\rho)</span>, apart from a constant. This part says what the constant is, and why it cancels.</p>
-      <p><span class="tex">\operatorname{Li}(x)</span> is defined by an integral that passes the bad point at <span class="tex">t = 1</span>, with a spike on each side. That is the point <span class="tex">\sigma = 0</span> on the cut from 1. The cut from ρ runs left at the height of ρ, well away from the real axis, so it never meets 0 and has no spikes to cancel. That makes a difference of half a turn round 0, which is worth <span class="tex">\pi i</span>.</p>
-      <p>Which way round depends on the side. For a zero above the real axis, the sum along the cut is <span class="tex">\operatorname{Li}(x^\rho) - \pi i</span>. For its partner below the axis, it is <span class="tex">\operatorname{Li}(x^{\bar\rho}) + \pi i</span>, where <span class="tex">\bar\rho</span> is the mirror image of ρ. The zeros come in such pairs, so the constants cancel.</p>
-      <p>For example, take the first zero, <span class="tex">\rho = \tfrac12 + 14.13i</span>, and <span class="tex">x = 10</span>. The sum along its cut is <span class="tex">0.088 - 0.041i</span>, while <span class="tex">\operatorname{Li}(10^\rho)</span> is <span class="tex">0.088 + 3.101i</span>. The difference is <span class="tex">3.142i</span>, which is <span class="tex">\pi i</span>.</p>
-      <h3>What goes beyond school maths</h3>
-      <p>There are infinitely many zeros, and adding up their terms one at a time has to be justified. Riemann sketched the argument; von Mangoldt completed the proof in 1895.</p>
-    </section>
-    <section class="stop" data-stop="pieces/3">
-      <h2>3 · Why the huge arcs add nothing</h2>
+    <section class="stop" data-stop="bend/1">
+      <h2>1 · Why the huge arcs add nothing</h2>
       <p>Step 12 replaces the vertical line by a new path with the same start and the same end. The new path begins with a huge arc, runs round the cut, and finishes with another huge arc. This part shows why the arcs can be left out.</p>
       <p>Cut the line off at some distance from 1. It then gives exactly the same as the arcs and the path round the cut together. As the distance grows, the line's share tends to the integral we want. So the arcs can be left out if what they add shrinks to 0, and that depends on the function. Here it does: <span class="tex">\log(s-1)/s</span> shrinks to 0 far out, and <span class="tex">x^s</span> dies away so fast to the left that the great length of the arcs does not matter.</p>
       <p>The figure shows this for <span class="tex">x = 10</span>. The dotted green curves are the two arcs, at some distance from 1. They join the start and end of the vertical line to the bent path. The table gives the integral along each part: the cut-off line is always the bent path and the arcs added together. Small arcs add a lot. Bend the line, then use the second slider to move the arcs further away, and watch their share swing about as it shrinks towards 0. (The figure zooms out as the arcs grow. The gap between the path and the cut is then drawn wider than it really is, so that you can still see it.)</p>
-      <div class="slot" data-fig="pieces/3"></div>
+      <div class="slot" data-fig="bend/1"></div>
     </section>
-    <section class="stop" data-stop="pieces/4">
-      <h2>4 · Why 1/log t?</h2>
+    <section class="stop" data-stop="bend/2">
+      <h2>2 · Getting past 0</h2>
+      <p>Step 12 adds up <span class="tex">x^\sigma/\sigma</span> along the cut, from the far left to 1. On the way it meets <span class="tex">\sigma = 0</span>, where this divides by 0. This part shows what the path does there, and why the sum still has a definite value.</p>
+      <p>The path does not go through 0. It goes round that point in two small half-circles, one below the cut and one above. Both turn the same way round 0, but there <span class="tex">-\log(s-1)</span> is <span class="tex">+\pi i</span> below and <span class="tex">-\pi i</span> above. So what the two half-circles add is equal and opposite, and cancels.</p>
+      <p>That leaves the sum along the cut with the same tiny gap on each side of 0. Just to the right of 0, <span class="tex">x^\sigma/\sigma</span> is huge and positive, and just to the left it is huge and negative. As the gap shrinks, each side grows without limit, but the two together settle down. For <span class="tex">x = 10</span>:</p>
+      <table class="forms">
+        <thead><tr><th>Gap on each side</th><th>Left of 0</th><th>Right of 0, up to 1</th><th>Total</th></tr></thead>
+        <tbody>
+          <tr><td>0.1</td><td>−1.1090</td><td>6.8127</td><td><b>5.7037</b></td></tr>
+          <tr><td>0.01</td><td>−3.2168</td><td>9.3364</td><td><b>6.1195</b></td></tr>
+          <tr><td>0.001</td><td>−5.4988</td><td>11.6598</td><td><b>6.1610</b></td></tr>
+        </tbody>
+      </table>
+      <p>The total tends to <span class="tex">\operatorname{Li}(10)</span>, which is 6.1656. The integral <span class="tex">\int_0^x dt/\log t</span> has the same trouble at <span class="tex">t = 1</span>, where <span class="tex">\log t = 0</span>, and is defined with the same cancelling. The side journey <a href="#step-12-bend-2-area-2">Li(x) as an area</a>, from step 2, says more about it.</p>
+    </section>
+    <section class="stop" data-stop="bend/3">
+      <h2>3 · Why 1/log t?</h2>
       <p>Step 12 shows that the pole of ζ at 1 gives <span class="tex">\operatorname{Li}(x)</span>, the area under <span class="tex">1/\log t</span>. That curve is Gauss's density of the primes, from step 2. Step 12's working does not show why the two should be the same. This part does, by asking a question about the primes themselves. Nothing later depends on it.</p>
       <h3>From a density to log ζ(s)</h3>
       <p>Step 9 writes <span class="tex">\log\zeta(s)</span> as a sum over the prime powers, for <span class="tex">s &gt; 1</span>:</p>
@@ -1672,13 +1677,34 @@
       <div class="tex display">\int_1^\infty t^{-s}\,t^{\rho-1}\,dt = \frac{1}{s-\rho}.</div>
       <p>The area has to change at the same rate. An area with density <span class="tex">f</span> shrinks at the rate <span class="tex">\int t^{-s} \log t\,f(t)\,dt</span>, so it changes at minus that rate. So <span class="tex">-\log t \cdot f(t)</span> has to be <span class="tex">t^{\rho-1}</span>, and the density is</p>
       <div class="tex display">f(t) = -\frac{t^{\rho-1}}{\log t}.</div>
-      <p>Added up as far as <span class="tex">x</span>, this is the <span class="tex">-\operatorname{Li}(x^\rho)</span> of step 12. The factor <span class="tex">t^{\rho-1}</span> turns as <span class="tex">t</span> grows. So each zero, taken with its mirror image below the real axis, is a wave: it makes the primes a little denser in some places and a little sparser in others.</p>
+      <p>Step 13 finds what this adds up to as far as <span class="tex">x</span>, and calls it <span class="tex">-\operatorname{Li}(x^\rho)</span>. The factor <span class="tex">t^{\rho-1}</span> turns as <span class="tex">t</span> grows. So each zero, taken with its mirror image below the real axis, is a wave: it makes the primes a little denser in some places and a little sparser in others.</p>
       <h3>The same density from step 12</h3>
       <p>So far this part has gone from the primes to the pole. Step 12 goes the other way, and the same density is there too. It finds that the pole gives the sum of <span class="tex">x^\sigma/\sigma</span> along the cut. Now ask how fast that sum grows with <span class="tex">x</span>. Each <span class="tex">x^\sigma/\sigma</span> grows at the rate <span class="tex">x^{\sigma-1}</span>, so the whole sum grows at the rate</p>
       <div class="tex display">\int_{-\infty}^{1} x^{\sigma-1}\,d\sigma = \frac{1}{\log x}.</div>
-      <p>The division by <span class="tex">\sigma</span> has gone, so here there is nothing to cancel at <span class="tex">\sigma = 0</span>. Along the cut that ends at a zero ρ, the same working gives <span class="tex">-x^{\rho-1}/\log x</span>, the wave found above.</p>
+      <p>The division by <span class="tex">\sigma</span> has gone, so here there is nothing to cancel at <span class="tex">\sigma = 0</span>. Step 13 does the same with a cut that ends at a zero ρ, and there this working gives <span class="tex">-x^{\rho-1}/\log x</span>, the wave found above.</p>
       <h3>What this leaves open</h3>
-      <p>Two functions of <span class="tex">s</span> that change at the same rate can still differ by a constant. So matching the rates, as this part began by doing, finds the piece only up to a constant. There is a second gap at <span class="tex">t = 1</span>, where <span class="tex">1/\log t</span> is infinite. The rates do not notice, because the extra <span class="tex">\log t</span> cancels it. But the integral we started from, and the area up to <span class="tex">x</span>, are both infinite unless that point is treated with care. So knowing the density is not enough to give the exact total. The folded path in step 12 settles that, with the cancelling described there.</p>
+      <p>Two functions of <span class="tex">s</span> that change at the same rate can still differ by a constant. So matching the rates, as this part began by doing, finds the piece only up to a constant. There is a second gap at <span class="tex">t = 1</span>, where <span class="tex">1/\log t</span> is infinite. The rates do not notice, because the extra <span class="tex">\log t</span> cancels it. But the integral we started from, and the area up to <span class="tex">x</span>, are both infinite unless that point is treated with care. So knowing the density is not enough to give the exact total. The folded path in step 12 settles that, with the cancelling described in part 2 of this journey.</p>
+    </section>
+    <section class="stop" data-stop="pieces/1">
+      <h2>1 · The trivial zeros</h2>
+      <p>Step 13 says that the piece <span class="tex">-\log\Gamma(\tfrac s2 + 1)</span> gives a single small integral. This part shows why. <span class="tex">\Gamma(\tfrac s2 + 1)</span> has poles at <span class="tex">s = -2, -4, -6, \dots</span>, which are the trivial zeros of ζ. So this piece contains a term <span class="tex">\log(1 - s/\rho)</span> for each of them, with <span class="tex">\rho = -2n</span>. (It also contains multiples of <span class="tex">s</span>, which add nothing, just as <span class="tex">\tfrac s2\log\pi</span> adds nothing in step 13.) Each term works like any other zero's, with a cut running left from <span class="tex">-2n</span>, so it gives</p>
+      <div class="tex display">-\int_{-\infty}^{-2n} \frac{x^\sigma}{\sigma}\,d\sigma.</div>
+      <p>This time put <span class="tex">x^\sigma = t^{-2n}</span>. Then <span class="tex">\sigma\log x = -2n\log t</span>, so <span class="tex">\tfrac{d\sigma}{\sigma} = \tfrac{dt}{t\log t}</span>. At the end of the cut, <span class="tex">\sigma = -2n</span>, we have <span class="tex">t = x</span>, and as <span class="tex">\sigma</span> goes to <span class="tex">-\infty</span>, <span class="tex">t</span> goes to ∞. The limits are now the other way round, and swapping them uses up the minus sign:</p>
+      <div class="tex display">\int_x^\infty t^{-2n}\,\frac{dt}{t\log t}.</div>
+      <p>The limits are the same for every <span class="tex">n</span>, so the integrals can be added up inside. The powers make a geometric series:</p>
+      <div class="tex display">\frac1{t^2} + \frac1{t^4} + \frac1{t^6} + \cdots = \frac{1}{t^2 - 1}.</div>
+      <p>So all the trivial zeros together give</p>
+      <div class="tex display">\int_x^\infty \frac{dt}{t\,(t^2 - 1)\log t},</div>
+      <p>the small integral of step 13. It is small because every power in it is negative. At <span class="tex">x = 2</span> it is only 0.14, and at <span class="tex">x = 10</span> it is 0.0018.</p>
+    </section>
+    <section class="stop" data-stop="pieces/2">
+      <h2>2 · A constant for each zero</h2>
+      <p>Step 13 says that the sum of <span class="tex">x^\sigma/\sigma</span> along the cut from a zero ρ is <span class="tex">\operatorname{Li}(x^\rho)</span>, apart from a constant. This part says what the constant is, and why it cancels.</p>
+      <p><span class="tex">\operatorname{Li}(x)</span> is defined by an integral that passes the bad point at <span class="tex">t = 1</span>, with a spike on each side. That is the point <span class="tex">\sigma = 0</span> on the cut from 1. The cut from ρ runs left at the height of ρ, well away from the real axis, so it never meets 0 and has no spikes to cancel. That makes a difference of half a turn round 0, which is worth <span class="tex">\pi i</span>.</p>
+      <p>Which way round depends on the side. For a zero above the real axis, the sum along the cut is <span class="tex">\operatorname{Li}(x^\rho) - \pi i</span>. For its partner below the axis, it is <span class="tex">\operatorname{Li}(x^{\bar\rho}) + \pi i</span>, where <span class="tex">\bar\rho</span> is the mirror image of ρ. The zeros come in such pairs, so the constants cancel.</p>
+      <p>For example, take the first zero, <span class="tex">\rho = \tfrac12 + 14.13i</span>, and <span class="tex">x = 10</span>. The sum along its cut is <span class="tex">0.088 - 0.041i</span>, while <span class="tex">\operatorname{Li}(10^\rho)</span> is <span class="tex">0.088 + 3.101i</span>. The difference is <span class="tex">3.142i</span>, which is <span class="tex">\pi i</span>.</p>
+      <h3>What goes beyond school maths</h3>
+      <p>There are infinitely many zeros, and adding up their terms one at a time has to be justified. Riemann sketched the argument; von Mangoldt completed the proof in 1895.</p>
     </section>
     <section class="stop" data-stop="complex/1">
       <h2>1 · A number called i</h2>
@@ -1766,19 +1792,19 @@
     <!-- Side journey: building steps from waves -->
     <section class="stop" data-stop="fourier/1">
       <h2>1 · A square wave from smooth waves</h2>
-      <p>Step 14 builds the staircase π(x), which jumps at every prime, out of smooth waves, one for each pair of zeros. How can smooth curves add up to something with sudden jumps? The simplest example is the <em>square wave</em>: +1 for a stretch, then −1 for a stretch, over and over.</p>
+      <p>Step 15 builds the staircase π(x), which jumps at every prime, out of smooth waves, one for each pair of zeros. How can smooth curves add up to something with sudden jumps? The simplest example is the <em>square wave</em>: +1 for a stretch, then −1 for a stretch, over and over.</p>
       <p>In 1807 Joseph Fourier claimed that such a wave is a sum of sine waves. For this square wave the recipe is</p>
       <div class="tex display">\text{square}(x) = \frac{4}{\pi}\left(\sin x + \frac{\sin 3x}{3} + \frac{\sin 5x}{5} + \frac{\sin 7x}{7} + \cdots\right).</div>
       <p>Each wave is faster than the last and smaller, in proportion to its speed. Add them one at a time and watch the sum straighten out on the flat parts and steepen at the jumps.</p>
       <div class="slot" data-fig="fourier/1"></div>
-      <p>No finite number of waves makes a true jump: each sine wave is smooth, and so is any finite sum of them. The jump appears only in the limit, with infinitely many. That is why the formula for π(x) needs <em>all</em> the zeros, and why with only some of them the steps of step 14 come out rounded. The sizes shrink slowly, like <span class="tex">1/m</span>, much as the zeros' waves shrink like <span class="tex">1/\gamma</span>, so the sum only just converges in both cases.</p>
+      <p>No finite number of waves makes a true jump: each sine wave is smooth, and so is any finite sum of them. The jump appears only in the limit, with infinitely many. That is why the formula for π(x) needs <em>all</em> the zeros, and why with only some of them the steps of step 15 come out rounded. The sizes shrink slowly, like <span class="tex">1/m</span>, much as the zeros' waves shrink like <span class="tex">1/\gamma</span>, so the sum only just converges in both cases.</p>
     </section>
     <section class="stop" data-stop="fourier/2">
       <h2>2 · The overshoot at a jump</h2>
       <p>Look closely at the jump. Just after it the sum overshoots the flat top, climbing to about 1.179 instead of 1. Add more waves and the overshoot gets narrower and moves closer to the jump, but it does not get any lower.</p>
       <div class="slot" data-fig="fourier/2"></div>
       <p>This is the <em>Gibbs phenomenon</em>, found by Henry Wilbraham in 1848 and again by J. Willard Gibbs in 1899. Near a jump, a sum of waves always overshoots by about 9% of the size of the jump: here the jump is 2 (from −1 to +1) and the overshoot is 0.179. The limit is still exactly the square wave, because at any fixed point the overshoot eventually moves past it; but there is always a narrow spike somewhere near the jump.</p>
-      <p>The same thing happens in steps 12 and 14. With finitely many zeros the curve rings and overshoots near each step of the staircase, and adding zeros narrows the ringing without ever quite removing it.</p>
+      <p>The same thing happens in steps 13 and 15. With finitely many zeros the curve rings and overshoots near each step of the staircase, and adding zeros narrows the ringing without ever quite removing it.</p>
     </section>
     <!-- Side journey: Li(x) as an area -->
     <section class="stop" data-stop="area/1">
@@ -1836,7 +1862,7 @@
     </section>
     <section class="stop" data-stop="sizes/2">
       <h2>2 · "At most a constant times √x log x"</h2>
-      <p>Step 15 says that, if the Riemann Hypothesis (RH) is true, the error in Gauss's guess is at most a constant times <span class="tex">\sqrt x \log x</span>:</p>
+      <p>Step 16 says that, if the Riemann Hypothesis (RH) is true, the error in Gauss's guess is at most a constant times <span class="tex">\sqrt x \log x</span>:</p>
       <div class="tex display">|\pi(x) - \operatorname{Li}(x)| \le C\,\sqrt{x}\,\log x \quad\text{for all large enough } x.</div>
       <p>This kind of statement promises a ceiling for the error that grows in a known way, and leaves the constant <span class="tex">C</span> open: it says the error never grows faster than <span class="tex">\sqrt x\log x</span>, whatever the units. Mathematicians write it <span class="tex">O(\sqrt x \log x)</span>, "big O". Here the constant is known too: Lowell Schoenfeld showed in 1976 that, if RH holds, <span class="tex">C = 1/(8\pi) \approx 0.04</span> works for every <span class="tex">x \ge 2657</span>.</p>
       <div class="slot" data-fig="sizes/2"></div>
@@ -1848,7 +1874,7 @@
       <div class="slot" data-fig="sizes/3"></div>
       <p>So the order, from slowest to fastest, is</p>
       <div class="tex display">\log x \;\ll\; \sqrt x \;\ll\; \sqrt x\log x \;\ll\; \frac{x}{\log x} \;\ll\; x,</div>
-      <p>where <span class="tex">f \ll g</span> here means that <span class="tex">f/g \to 0</span>. The error bound <span class="tex">\sqrt x\log x</span> sits about halfway up the chart, far below the count of primes itself, about <span class="tex">x/\log x</span>: at <span class="tex">10^{24}</span> it is about three billionths of it. That is the sense in which RH says the primes are as regular as they could be (step 14 explains why): a zero of ζ with real part β above ½ would add an error of size about <span class="tex">x^\beta</span>, a steeper line on this chart.</p>
+      <p>where <span class="tex">f \ll g</span> here means that <span class="tex">f/g \to 0</span>. The error bound <span class="tex">\sqrt x\log x</span> sits about halfway up the chart, far below the count of primes itself, about <span class="tex">x/\log x</span>: at <span class="tex">10^{24}</span> it is about three billionths of it. That is the sense in which RH says the primes are as regular as they could be (step 16 explains why): a zero of ζ with real part β above ½ would add an error of size about <span class="tex">x^\beta</span>, a steeper line on this chart.</p>
     </section>
     <!-- Side journey: contour integrals -->
     <section class="stop" data-stop="contour/1">
@@ -2090,7 +2116,7 @@
     </section>
     <section class="stop" data-stop="mobius/2">
       <h2>2 · Undoing the sum over powers</h2>
-      <p>Riemann's <span class="tex">J</span> adds up π at roots: <span class="tex">J(x) = \sum_{k} \frac1k \pi(x^{1/k})</span>. Put that into the inversion formula of step 13:</p>
+      <p>Riemann's <span class="tex">J</span> adds up π at roots: <span class="tex">J(x) = \sum_{k} \frac1k \pi(x^{1/k})</span>. Put that into the inversion formula of step 14:</p>
       <div class="tex display">\sum_n \frac{\mu(n)}{n} J(x^{1/n}) = \sum_n \sum_k \frac{\mu(n)}{nk}\, \pi\big(x^{1/(nk)}\big).</div>
       <p>Group the terms by <span class="tex">m = nk</span>. The term <span class="tex">\pi(x^{1/m})/m</span> appears once for each divisor <span class="tex">n</span> of <span class="tex">m</span>, with weight <span class="tex">\mu(n)</span>. By the previous part of this journey, those weights add to zero unless <span class="tex">m = 1</span>:</p>
       <div class="tex display">\sum_n \frac{\mu(n)}{n} J(x^{1/n}) = \sum_m \frac{\pi(x^{1/m})}{m} \sum_{n \mid m} \mu(n) = \pi(x).</div>
@@ -2101,7 +2127,7 @@
     <section class="stop" data-stop="waves/1">
       <h2>1 · x<sup>ρ</sup> goes round in circles</h2>
       <p>For a zero <span class="tex">\rho = \tfrac12 + i\gamma</span>, use <span class="tex">x^\rho = e^{\rho\log x}</span> and Euler's formula <span class="tex">e^{i\theta} = \cos\theta + i\sin\theta</span>:</p>
-      <a class="detour" href="#step-12-waves-1-eitheta-1" data-into="eitheta-1"><span class="tag">Side journey · 2 parts</span><b>Euler’s formula: e<sup>iθ</sup> = cos θ + i sin θ</b><span>Why raising e to an imaginary power turns a point round a circle, and how that makes waves.</span></a>
+      <a class="detour" href="#step-13-waves-1-eitheta-1" data-into="eitheta-1"><span class="tag">Side journey · 2 parts</span><b>Euler’s formula: e<sup>iθ</sup> = cos θ + i sin θ</b><span>Why raising e to an imaginary power turns a point round a circle, and how that makes waves.</span></a>
       <div class="tex display">x^\rho = x^{1/2}\, e^{i\gamma\log x} = \sqrt{x}\,\big(\cos(\gamma\log x) + i\sin(\gamma\log x)\big).</div>
       <p>As <span class="tex">x</span> grows, <span class="tex">x^\rho</span> spirals out around 0. Its distance from 0 is <span class="tex">\sqrt x</span>, set by the real part ½, and its angle is <span class="tex">\gamma\log x</span>, set by the height γ. Its real part therefore swings between <span class="tex">-\sqrt x</span> and <span class="tex">\sqrt x</span>, faster for higher zeros and evenly spaced in <span class="tex">\log x</span>.</p>
     </section>
