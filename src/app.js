@@ -15,9 +15,9 @@
   const INK = Object.fromEntries(['ground', 'panel', 'line', 'edge', 'text', 'muted', 'accent', 'exact', 'j', 'smooth', 'approx', 'wave', 'xlog']
     .map((name) => [name, css.getPropertyValue(`--${name}`).trim()]));
 
-  const STEPS = 14;
+  const STEPS = 15;
   // What each step is, for drawing, notes and keys.
-  const STEP_IDS = ['overview', 'primes', 'counting', 'euler', 'complex', 'around', 'loop', 'mirror', 'plane', 'staircase', 'back', 'explicit', 'jfun', 'zeros', 'gaps'];
+  const STEP_IDS = ['overview', 'primes', 'counting', 'euler', 'complex', 'around', 'loop', 'mirror', 'plane', 'staircase', 'back', 'logzeta', 'explicit', 'jfun', 'zeros', 'gaps'];
   const stepId = () => STEP_IDS[state.step];
   const primes = P.createPrimes(10000);
   const fmt = (v, digits = 3) => (Number.isFinite(v) ? v.toFixed(digits) : '—');
@@ -219,18 +219,31 @@
   }
   $('jprev').addEventListener('click', () => moveStop(-1));
   $('jnext').addEventListener('click', () => moveStop(1));
-  // #step-3 is a main step; #step-12-mobius-2 is stop 2 of a journey that left from
-  // step 12; #step-11-product-3-gamma-2 is part 2 of a journey opened from part 3
+  // #step-3 is a main step; #step-13-mobius-2 is stop 2 of a journey that left from
+  // step 13; #step-11-product-3-gamma-2 is part 2 of a journey opened from part 3
   // of another. (Letters, digits and hyphens only, so that the address survives
   // wherever the page is hosted.)
+  // Parts that have moved to a journey of their own, or into step 12, so that old links still work.
+  const MOVED = {
+    'gamma-4': { id: 'reflect', stop: 1 }, 'gamma-5': { id: 'reflect', stop: 2 },
+    'geometric-4': { id: 'logseries', stop: 1 }, 'contour-4': { id: 'pieces', stop: 3 },
+    'contour-3': { id: '' }, 'product-4': { id: '' },
+  };
+  const IN_STEP_12 = ['contour-3', 'contour-4', 'product-4'];
+  const STEP_WAS = { '11-waves': true, '11-fourier': true, '12-mobius': true, '13-waves': true, '13-fourier': true, '14-sizes': true };
   function route(push) {
     const m = /^#step-(\d+)((?:-[a-z]+-\d+)*)$/.exec(location.hash);
     if (!m) return setStep(state.step, push);
     // Old links to a journey that no longer exists (such as the Euler one, now in step 3) open the step.
-    const chain = [...m[2].matchAll(/-([a-z]+)-(\d+)/g)].map(([, id, stop]) => ({ id, stop: Number(stop) }))
+    let from = Number(m[1]);
+    const chain = [...m[2].matchAll(/-([a-z]+)-(\d+)/g)].map(([, id, stop]) => MOVED[`${id}-${stop}`] || { id, stop: Number(stop) })
       .filter((c) => globalThis.Journeys.JOURNEYS[c.id]);
-    if (chain.length) openJourney(Number(m[1]), chain);
-    else setStep(Number(m[1]), false);
+    // Old links from before step 11 was split in two: the steps after it have moved up.
+    const first = /^-([a-z]+-\d+)/.exec(m[2]);
+    if (first && (STEP_WAS[`${from}-${first[1].split('-')[0]}`] || (from === 11 && IN_STEP_12.includes(first[1])))) from += 1;
+    if (chain.length) openJourney(from, chain);
+    else setStep(from, false);
+    if (location.hash !== hashFor(from, chain)) history.replaceState(null, '', hashFor(from, state.journey ? state.journey.chain : []));
   }
   all('#steps button').forEach((b) => b.addEventListener('click', () => setStep(Number(b.dataset.step))));
   $('prev').addEventListener('click', () => setStep(state.step - 1));
@@ -902,7 +915,7 @@
     }
   }
 
-  // ------------------------------------------------------------ step 12: J(x) back to pi(x)
+  // ------------------------------------------------------------ step 13: J(x) back to pi(x)
   radios('range3', () => {
     state.range3 = Number(checkedValue('range3'));
     const max = Math.floor(Math.log2(state.range3));
@@ -1001,7 +1014,7 @@
     return lo;
   }
 
-  // ------------------------------------------------------------ series of zeros (steps 11 and 13)
+  // ------------------------------------------------------------ series of zeros (steps 12 and 14)
   const seriesCache = {};
   function series(kind, X) {
     const key = `${kind}:${X}`;
@@ -1027,7 +1040,7 @@
 
   // ------------------------------------------------------------ step 0: the overview
   // Where the page is going, at a glance: π(x) up to 100 rebuilt from the zeros,
-  // the same sum as step 13 (they share its cached waves).
+  // the same sum as step 14 (they share its cached waves).
   const OVERVIEW_X = 100;
   function setZeros0(k) {
     state.zeros0 = Math.max(0, Math.min(Number($('zeros0').max), k));
@@ -1073,7 +1086,7 @@
     }
   }
 
-  // ------------------------------------------------------------ step 11: the explicit formula
+  // ------------------------------------------------------------ step 12: the explicit formula
   radios('range4', () => { state.range4 = Number(checkedValue('range4')); state.pick4 = null; redraw(); });
   $('zeros4').addEventListener('input', (e) => { state.zeros4 = Number(e.target.value); redraw(); });
   track('c4', () => { const x = hoverX('c4'); if (x != null) state.pick4 = x; });
@@ -1125,7 +1138,7 @@
     $('t4').tBodies[0].innerHTML = rows.map(([a, b, c]) => `<tr class="${c.includes('total') ? 'total' : ''} ${c.includes('dim') ? 'dim' : ''}"><td>${a}</td><td class="${c.replace(/total|dim/g, '').trim()}">${b}</td></tr>`).join('');
   }
 
-  // ------------------------------------------------------------ step 13: zeros make primes
+  // ------------------------------------------------------------ step 14: zeros make primes
   radios('range5', () => { state.range5 = Number(checkedValue('range5')); redraw(); });
   $('zeros5').addEventListener('input', (e) => { state.zeros5 = Number(e.target.value); redraw(); });
   $('smooth5').addEventListener('change', (e) => { state.smooth5 = e.target.checked; redraw(); });
@@ -1245,7 +1258,7 @@
     }
   }
 
-  // ------------------------------------------------------------ step 14: the gaps between zeros
+  // ------------------------------------------------------------ step 15: the gaps between zeros
   const GAPS = globalThis.Side.zeroGaps(ZEROS, Zt.zeroCountSmooth);
   const GAP_BIN = 0.2, GAP_MAX = 3, STRIP = 30;
   // Points placed by chance along the strip, the same on every visit.
@@ -1333,7 +1346,7 @@
         if (K === 0) return 'With no zeros the orange curve is smooth. It follows the staircase on average, as Gauss\'s guess does, but it knows nothing about where each prime is. Add pairs of zeros with the slider or +.';
         if (K < 10) return `${K === 1 ? 'One pair' : K + ' pairs'} of zeros: the first waves make the curve swing above and below the smooth part, with bumps near the first primes.`;
         if (K < 100) return `${K} pairs: the curve is forming steps at the small primes. Further right, where primes are closer together, it is still blurred; more pairs bring finer detail.`;
-        return `With ${K} pairs the curve climbs by one at almost every prime and passes through the middle of each jump: the count of primes, rebuilt from the zeros of ζ. Step 13 goes up to 1000, with 1000 pairs.`;
+        return `With ${K} pairs the curve climbs by one at almost every prime and passes through the middle of each jump: the count of primes, rebuilt from the zeros of ζ. Step 14 goes up to 1000, with 1000 pairs.`;
       }
       case 'primes': {
         const k = state.sieve;
@@ -1430,8 +1443,8 @@
     if (typing) return;
     const onSlider = t.matches && t.matches('input[type=range], input[type=radio]');
     if (/^[0-9]$/.test(e.key)) {
-      // 1 then 0, 1, 2, 3 or 4, typed quickly, is step 10, 11, 12, 13 or 14.
-      const two = e.key <= '4' && e.timeStamp - oneAt < 900;
+      // 1 then 0 to 5, typed quickly, is step 10 to 15.
+      const two = e.key <= '5' && e.timeStamp - oneAt < 900;
       oneAt = e.key === '1' && !two ? e.timeStamp : -Infinity;
       setStep(two ? 10 + Number(e.key) : Number(e.key)); e.preventDefault(); return;
     }
@@ -1526,7 +1539,7 @@
         globalThis.Journeys.draw(state.journey.id, state.journey.stop);
         text = globalThis.Journeys.watch(state.journey.id, state.journey.stop);
       } else {
-        DRAW[stepId()]();
+        if (DRAW[stepId()]) DRAW[stepId()](); // step 11 has no figure
         text = watchText();
       }
       text = text || '';

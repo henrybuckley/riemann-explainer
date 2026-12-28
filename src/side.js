@@ -262,7 +262,59 @@
   }
 
   // ---- sizes: pi(10^k), computed by others (OEIS A006880); doubles keep ~16 digits, plenty for ratios
-  // ------------------------------------------------------------ gaps between zeros (step 14)
+  // ------------------------------------------------------------ the line bent round the cut (contour journey, part 3)
+  // (1/2πi) ∫ -log(s-1) x^s ds/s for x > 1 along the line Re s = 1 + r (bend = 0), bent round 1
+  // until its halves lie along the two sides of the cut (bend = 1). The path is symmetric
+  // about the real axis, so the total is Im(upper half)/π. The upper half is an arc of radius r
+  // round 1 and then a ray; beyond R the ray's tail comes from integrating by parts.
+  function bentLine(x, bend, r = 0.35, R = 60, n = 6000) {
+    const L = Math.log(x), turn = bend * Math.PI / 2, u = [-Math.sin(turn), Math.cos(turn)];
+    const P = [1 + r * Math.cos(turn), r * Math.sin(turn)];
+    const log1 = (s) => [Math.log(Math.hypot(s[0] - 1, s[1])), Math.atan2(s[1], s[0] - 1)];
+    const inv = (z) => { const m = z[0] * z[0] + z[1] * z[1]; return [z[0] / m, -z[1] / m]; };
+    const xs = (s) => { const m = Math.exp(s[0] * L); return [m * Math.cos(s[1] * L), m * Math.sin(s[1] * L)]; };
+    const g = (s) => { const v = cMul(log1(s), inv(s)); return [-v[0], -v[1]]; };
+    const simpson = (f, a, b, m) => {
+      let sum = 0;
+      for (let i = 0; i <= m; i++) sum += f(a + (b - a) * i / m) * (i === 0 || i === m ? 1 : i % 2 ? 4 : 2);
+      return sum * (b - a) / m / 3;
+    };
+    const f = (s) => cMul(g(s), xs(s));
+    const arc = turn ? simpson((t) => { const e = [r * Math.cos(t), r * Math.sin(t)]; return cMul(f([1 + e[0], e[1]]), [-e[1], e[0]])[1]; }, 0, turn, 200) : 0;
+    const ray = simpson((q) => cMul(f([P[0] + q * u[0], P[1] + q * u[1]]), u)[1], 0, R, n);
+    const E = [P[0] + R * u[0], P[1] + R * u[1]], i0 = inv(E), i1 = inv([E[0] - 1, E[1]]), l = log1(E);
+    const a = cMul(i0, i1), b = cMul(l, cMul(i0, i0)), g1 = [b[0] - a[0], b[1] - a[1]], g0 = g(E); // g and g'
+    const tail = cMul(xs(E), [-g0[0] / L + g1[0] / (L * L), -g0[1] / L + g1[1] / (L * L)])[1];
+    return (arc + ray + tail) / Math.PI;
+  }
+
+  // The same integral cut off at distance R from 1: along the bent path, and along the two arcs
+  // that lead from the ends of the straight line to the ends of the bent path and back.
+  // Straight line = bent path + arcs. The straight line itself is bentPieces(x, 0, r, R).path.
+  function bentPieces(x, bend, r, R) {
+    const L = Math.log(x), turn = bend * Math.PI / 2, H = Math.sqrt(R * R - r * r), a0 = Math.acos(r / R);
+    // Im of -log(s-1) x^s / s ds, with s = 1 + (c, d) and ds = (p, q)
+    const f = (c, d, p, q) => {
+      const X = 1 + c;
+      if (X * L < -60) return 0; // far to the left x^s is nothing
+      const m = Math.exp(X * L) / (X * X + d * d), l = Math.log(c * c + d * d) / 2, t = Math.atan2(d, c);
+      const re = -(l * X + t * d), im = -(t * X - l * d), C = Math.cos(d * L), S = Math.sin(d * L);
+      return m * ((re * C - im * S) * q + (re * S + im * C) * p);
+    };
+    const simpson = (g, a, b, step) => {
+      const n = 2 * Math.max(20, Math.ceil((b - a) / step / 2));
+      let sum = 0;
+      for (let i = 0; i <= n; i++) sum += g(a + (b - a) * i / n) * (i === 0 || i === n ? 1 : i % 2 ? 4 : 2);
+      return sum * (b - a) / n / 3;
+    };
+    const round = (rad, a, b, step) => (b > a ? simpson((t) => f(rad * Math.cos(t), rad * Math.sin(t), -rad * Math.sin(t), rad * Math.cos(t)), a, b, step) : 0);
+    const co = Math.cos(turn), si = Math.sin(turn), ray = (q) => f(r * co - q * si, r * si + q * co, -si, co);
+    const m = Math.min(H, 10);
+    const path = round(r, 0, turn, 0.01) + simpson(ray, 0, m, 0.01) + (H > m ? simpson(ray, m, H, 0.05) : 0);
+    return { path: path / Math.PI, arcs: -round(R, a0, a0 + turn, 0.05 / R) / Math.PI };
+  }
+
+  // ------------------------------------------------------------ gaps between zeros (step 15)
   // The gaps between neighbouring zeros, each measured against the average gap at its
   // height: the smooth count N(T) goes up by 1, on average, from one zero to the next.
   function zeroGaps(zeros, smoothCount) {
@@ -468,6 +520,7 @@
     harmonic, primeReciprocals, mertensProduct, etaPartial, etaSmoothed, zetaFromEta,
     divisors, mobiusSum, zeroWave, zeroWaveSize,
     xi, Xi, sineProduct, xiProduct, xiTail,
+    bentLine, bentPieces,
     zeroGaps, gapMatrix, gapMatrixUpTo, gapChance,
   };
   if (isNode) module.exports = api;

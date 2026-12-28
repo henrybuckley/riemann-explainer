@@ -52,18 +52,6 @@ h3 { font-size: 14px; margin-top: 18px; }
 main { max-width: 1040px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); }
 .note > :not(.slot), .stop > :not(.slot) { max-width: 72ch; }
 .slot { margin: 16px 0 22px; padding: 12px 14px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
-.drawing { margin: 16px 0; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
-.drawing svg { display: block; width: 100%; max-width: 440px; margin: 0 auto; fill: none; stroke-width: 1.5; }
-.drawing text { font-size: 12.5px; fill: var(--text); }
-.drawing circle { fill: var(--text); }
-.drawing .axis { stroke: var(--edge); }
-.drawing .before { stroke: var(--muted); stroke-dasharray: 5 4; }
-.drawing .tip { stroke: var(--muted); }
-.drawing .cut { stroke: var(--smooth); stroke-width: 3; }
-.drawing .path { stroke: var(--approx); stroke-width: 2; }
-.drawing .t-before { fill: var(--muted); }
-.drawing .t-cut { fill: var(--smooth); }
-.drawing .t-path { fill: var(--approx); }
 .view { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .slot #watch { margin: 12px 0 0; }
 
@@ -219,6 +207,7 @@ canvas.plot.tall { height: clamp(380px, 70vh, 580px); }
 canvas.plot.square { height: clamp(340px, 70vh, 560px); }
 /* Planes drawn to fit their width: no empty band under them on a phone. */
 canvas.plot.loop { height: auto; aspect-ratio: 1 / 0.64; max-height: clamp(220px, 36vh, 340px); }
+canvas.plot.bent { height: auto; aspect-ratio: 9 / 6.4; max-height: clamp(260px, 52vh, 440px); }
 canvas.plot.plane { height: auto; aspect-ratio: 1 / 1.02; max-height: clamp(340px, 70vh, 560px); }
 canvas.plot.plane.keyed { aspect-ratio: 1 / 1.2; }
 .pair { height: clamp(320px, 55vh, 440px); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -299,6 +288,8 @@ canvas.plot.zoomable { touch-action: pan-y; cursor: crosshair; }
 .which b { color: var(--wave); margin-right: 4px; }
 table.forms { border-collapse: collapse; margin: 10px 0 14px; font-size: 14px; max-width: 72ch; }
 table.forms th, table.forms td { padding: 6px 14px 6px 0; text-align: left; vertical-align: top; font-weight: 400; }
+table.rowpoles td:last-child { font-variant-numeric: tabular-nums; }
+table.rowpoles th, table.rowpoles td { padding-top: 3px; padding-bottom: 3px; }
 table.forms thead th { color: var(--muted); }
 table.forms tbody tr { border-top: 1px solid var(--line); }
 div.pieces { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; overflow-x: auto; }
@@ -336,7 +327,7 @@ table.terms.choose label { white-space: nowrap; cursor: pointer; }
 table.terms.choose button { padding: 1px 8px; font-size: 12px; }
 table.terms.choose tr.off td:not(:last-child) { opacity: 0.5; }
 
-/* --- step 14: the route out and back, and the gaps between zeros ----------- */
+/* --- step 15: the route out and back, and the gaps between zeros ----------- */
 .route { display: grid; grid-template-columns: minmax(0, 1fr) minmax(76px, 0.5fr) minmax(0, 1fr); gap: 6px 10px; max-width: 70ch; margin: 14px 0; font-size: 14px; line-height: 1.35; }
 .route > b { display: grid; place-items: center; padding: 10px 8px; text-align: center; font-weight: 600; color: var(--text); background: var(--panel); border: 1px solid var(--edge); border-radius: 8px; }
 .route .c1 { grid-column: 1; } .route .c2 { grid-column: 2; } .route .c3 { grid-column: 3; }

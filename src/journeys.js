@@ -24,7 +24,11 @@
     },
     gamma: {
       title: 'The Γ function',
-      stops: ['Factorials between the whole numbers', 'Going backwards: the poles', 'Γ in the complex plane', 'The reflection formula', 'Proving the reflection formula'],
+      stops: ['Factorials between the whole numbers', 'Going backwards: the poles', 'Γ in the complex plane'],
+    },
+    reflect: {
+      title: 'The reflection formula',
+      stops: ['Γ times its mirror image', 'The proof, round a loop'],
     },
     sizes: {
       title: '“~” and error bounds',
@@ -32,7 +36,11 @@
     },
     contour: {
       title: 'The contour integral, in pictures',
-      stops: ['Adding up round a loop', 'A step from an integral', 'Sliding the line to the left'],
+      stops: ['Adding up round a loop', 'A step from an integral'],
+    },
+    pieces: {
+      title: 'The explicit formula: the details',
+      stops: ['The trivial zeros', 'Where the constants go', 'Another way: bending the line'],
     },
     complex: {
       title: 'Complex numbers and the plane',
@@ -40,7 +48,11 @@
     },
     geometric: {
       title: 'Geometric series: adding up infinitely many terms',
-      stops: ['Halves, quarters, eighths…', 'When it works, and when it doesn’t', 'Each prime’s factor', 'From the geometric series to a logarithm'],
+      stops: ['Halves, quarters, eighths…', 'When it works, and when it doesn’t', 'Each prime’s factor'],
+    },
+    logseries: {
+      title: 'From the geometric series to a logarithm',
+      stops: ['A careful proof'],
     },
     fta: {
       title: 'Why factorisation into primes is unique',
@@ -76,7 +88,7 @@
     },
     product: {
       title: 'Why ξ factors over its zeros',
-      stops: ['Polynomials factor over their roots', 'An infinite product: Euler’s sine', 'ξ rebuilt from its zeros', 'From the product to the explicit formula'],
+      stops: ['Polynomials factor over their roots', 'An infinite product: Euler’s sine', 'ξ rebuilt from its zeros'],
     },
     waves: {
       title: 'Why each zero makes a wave',
@@ -107,9 +119,9 @@
     miZ: 1, miV: 0,
    
     szK: 6, szC: -1, szK3: 12,
-    ctA: 0, ctU: 0.6, ctT: 10,
+    ctA: 0, ctU: 0.6, ctT: 10, ctB: 0, ctR: 0,
     geN: 3, geR: 0.5, geP: 2, geS: 1, geQ: 0.8, geM: 3,
-    roots: [[1.2, 0], [-0.6, 1], [-0.6, -1]], drag: null, prN: 2, prK: 3, prTail: false, prK4: 20,
+    roots: [[1.2, 0], [-0.6, 1], [-0.6, -1]], drag: null, prN: 2, prK: 3, prTail: false,
   };
   const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
   const sup = (n) => String(n).split('').map((c) => SUP[c] || c).join('');
@@ -190,7 +202,7 @@
     document.querySelectorAll('[data-szc]').forEach((b) => b.addEventListener('click', () => { js.szC = Number(b.dataset.szc); $('szC').value = js.szC; h.redraw(); }));
     for (const id of ['cs1', 'cs2', 'cs3']) h.track(id);
     // Contour integrals.
-    num('ctA', 'ctA'); num('ctU', 'ctU'); num('ctT', 'ctT');
+    num('ctA', 'ctA'); num('ctU', 'ctU'); num('ctT', 'ctT'); num('ctB', 'ctB'); num('ctR', 'ctR');
     for (const id of ['cct1', 'cct2']) h.track(id);
     // Geometric series.
     num('geN', 'geN'); num('geR', 'geR'); num('geS', 'geS'); radio('geP', 'geP'); num('geQ', 'geQ'); num('geM', 'geM');
@@ -201,11 +213,10 @@
       js.roots = ROOT_PRESETS[el.value].map((r) => r.slice());
       h.redraw();
     }));
-    num('prN', 'prN'); num('prK', 'prK'); num('prK4', 'prK4');
+    num('prN', 'prN'); num('prK', 'prK');
     js.prTail = $('prTail').checked; // a reload can keep the box ticked
     $('prTail').addEventListener('change', (e) => { js.prTail = e.target.checked; h.redraw(); });
-    for (const id of ['prPole', 'prXi0', 'prGamma', 'prZeros']) $(id).addEventListener('change', h.redraw);
-    for (const id of ['cp2', 'cp3', 'cp4']) h.track(id);
+    for (const id of ['cp2', 'cp3']) h.track(id);
     h.track('cp1');
     const cp1 = $('cp1');
     const local = (e) => { const r = cp1.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
@@ -831,7 +842,7 @@
       text(ctx, h.signed(row, 3), gx + (M + 0.5) * cw, gy + (n - 0.5) * ch, INK.approx, 'center', 'middle');
     }
     text(ctx, `Sum of row totals = ${total.toFixed(3)} = π(${x}) = ${h.primes.pi(x)}`, gx, gy + M * ch + 22, INK.text, 'left', 'alphabetic', '600 13px system-ui, sans-serif');
-    let msg = `Each row is one term μ(n)/n · J(x${'¹ᐟⁿ'}) of step 12. Cells of one colour share m = nk. Point at a cell to see its group cancel.`;
+    let msg = `Each row is one term μ(n)/n · J(x${'¹ᐟⁿ'}) of step 13. Cells of one colour share m = nk. Point at a cell to see its group cancel.`;
     if (hoverM) {
       const pairs = S.divisors(hoverM).map((d) => `${d}·${hoverM / d}`);
       const weights = S.divisors(hoverM).map((d) => { const mu = h.P.mobius(d); return mu > 0 ? '+1' : mu < 0 ? '−1' : '0'; });
@@ -1111,60 +1122,6 @@
       (js.prTail ? `; all 1000 pairs with the estimate beyond = ${e(full)}` : '');
   }
 
-  function product4() {
-    const K = js.prK4;
-    setOut('prK4out', K === 1 ? '1 pair' : `${K} pairs`);
-    const on = { pole: h.$('prPole').checked, xi0: h.$('prXi0').checked, gamma: h.$('prGamma').checked, zeros: h.$('prZeros').checked };
-    const X = 60;
-    const piece = (x) => {
-      const L = Math.log(x);
-      let zs = 0;
-      if (on.zeros) for (let k = 0; k < K; k++) zs += E.pairJ(ZEROS[k], L);
-      return { pole: P.li(x), xi0: -Math.LN2, gamma: P.tail(x), zeros: zs };
-    };
-    const xs = [], ys = [];
-    for (let i = 0; i <= 500; i++) {
-      const x = 2 + (X - 2) * i / 500, p = piece(x);
-      xs.push(x);
-      ys.push((on.pole ? p.pole : 0) + (on.xi0 ? p.xi0 : 0) + (on.gamma ? p.gamma : 0) + (on.zeros ? p.zeros : 0));
-    }
-    const { ctx, w, h: ht } = G.prepare(h.$('cp4'));
-    const box = { left: 46, top: 10, right: w - 12, bottom: ht - 24 };
-    const jx = [], jv = [];
-    let v = 0;
-    for (const q of h.primes.powers) { if (q.x > X) break; v += q.weight; jx.push(q.x); jv.push(v); }
-    const map = G.axes(ctx, box, 0, X, -1, Math.max(v, ...ys) * 1.08, { xLabel: 'x' });
-    h.maps.cp4 = map;
-    ctx.save(); G.clip(ctx, box);
-    G.staircase(ctx, map, jx, jv, 0, INK.j, 1.5);
-    G.curve(ctx, map, xs, ys, INK.approx, 2);
-    const hx = h.hoverX('cp4');
-    const x = hx != null && hx >= 2 ? hx : 30.5;
-    h.cursor(ctx, map, x);
-    ctx.restore();
-    h.legend(ctx, box, [[INK.j, 'J(x)'], [INK.approx, 'Sum of the pieces ticked']]);
-    const p = piece(x);
-    if (!on.zeros) { const L = Math.log(x); p.zeros = 0; for (let k = 0; k < K; k++) p.zeros += E.pairJ(ZEROS[k], L); }
-    const rows = [
-      ['pole', '−log(s − 1), the pole at s = 1', 'Li(x)', p.pole],
-      ['xi0', 'log ξ(0) = log ½', '−log 2', p.xi0],
-      ['gamma', '−log Γ(s/2 + 1), the trivial zeros', '∫ₓ^∞ dt / (t(t² − 1) log t)', p.gamma],
-      ['zeros', `Σ log(1 − s/ρ), ${K} pairs of zeros`, '−Σ Li(x^ρ)', p.zeros],
-      [null, '(s/2) log π', '0', 0],
-    ];
-    let total = 0;
-    const body = rows.map(([k, a, b, val]) => {
-      const use = k === null || on[k];
-      if (use) total += val;
-      return `<tr class="${use ? '' : 'dim'}"><td>${a}</td><td>${b}</td><td>${h.signed(val, 4)}</td></tr>`;
-    });
-    body.push(`<tr class="total"><td colspan="2">Total of the pieces included</td><td class="approx">${total.toFixed(4)}</td></tr>`);
-    body.push(`<tr class="total"><td colspan="2">J(x) exactly</td><td class="j">${h.primes.J(x, true).toFixed(4)}</td></tr>`);
-    h.$('tp4').tBodies[0].innerHTML = body.join('');
-    h.$('tp4').caption.textContent = `At x = ${x.toFixed(2)} (point at the graph to choose x)`;
-    h.$('rp4').innerHTML = `At x = <b>${x.toFixed(2)}</b>: pieces included = <b>${total.toFixed(4)}</b>, J(x) = ${h.primes.J(x, true).toFixed(4)}`;
-  }
-
   // ================================================================ geometric
   const FRACTION = (k) => (k <= 4 ? ['½', '¼', '⅛', '¹⁄₁₆'][k - 1] : `1/${2 ** k}`);
   function geometric1() {
@@ -1239,7 +1196,7 @@
   }
 
   // The area under 1/(1 − t) up to r: n terms of the series, and what is left over.
-  function geometric4() {
+  function logseries1() {
     const r = js.geQ, n = js.geM, { sum, rest, bound } = S.logSeries(r, n);
     setOut('geMout', String(n)); setOut('geQout', r.toFixed(2));
     const { ctx, w, h: ht } = G.prepare(h.$('cg4'));
@@ -1900,7 +1857,7 @@
   }
 
   // Γ(s), its mirror image Γ(1 − s), and their product, which is π / sin(πs).
-  function gamma4() {
+  function reflect1() {
     const s = js.gaR, k = Math.round(s), whole = Math.abs(s - k) < 0.005;
     setOut('gaRout', halfText(s));
     const { ctx, w, h: ht } = G.prepare(h.$('cga4'));
@@ -1926,7 +1883,7 @@
   }
 
   // The loop again, for (−x)^(s−1) / (1 + x): one pole, at −1.
-  function gamma5() {
+  function reflect2() {
     const s = js.gaL, r = Math.pow(10, js.gaC), onPole = Math.abs(js.gaC) < 0.005;
     // whole numbers from 10 up, and powers of ten from 10,000, to keep the labels short
     const short = (n) => { if (Math.abs(n) < 1e4) return h.minus(n.toLocaleString('en-GB')); const p = Math.floor(Math.log10(Math.abs(n)) + 1e-9), m = Number((n / 10 ** p).toFixed(1)); return `${m === 1 ? '' : m === -1 ? '−' : `${h.minus(String(m))}×`}10${sup(p)}`; };
@@ -2161,6 +2118,79 @@
     h.legend(ctx, { left: box.left + 8, top: box.top }, items);
     const x = hx != null ? Math.max(X0, Math.min(X1, hx)) : 2;
     h.$('rct2').innerHTML = `With T = ${T} (and a = 1): at y = ${x.toFixed(2)} the integral is <b>${S.perron(x, T).toFixed(4)}</b>; at y = 1 it is ${S.perron(1, T).toFixed(4)}. The step it approaches is ${x > 1 ? 1 : x < 1 ? 0 : '½'} there.`;
+  }
+
+  // The line up Re s = 1 + r, bent round the point 1 until it lies along the two sides of the cut.
+  const BENT_X = 10, BENT_R = 0.5;
+  const ARC_R = [3, 4, 5, 7, 10, 15, 20, 30, 50, 70, 100, 150, 200, 300, 500, 700, 1000, 1500, 2000, 3000, 5000, 7000, 10000];
+  const bentCache = { key: null, R: 0, line: 0 };
+  function pieces3() {
+    const bend = js.ctB / 100, R = ARC_R[js.ctR];
+    setOut('ctBout', js.ctB === 0 ? 'straight' : js.ctB === 100 ? 'wrapped round the cut' : `${js.ctB}%`);
+    setOut('ctRout', String(R));
+    const key = `${bend}|${R}`;
+    if (bentCache.key !== key) {
+      if (bentCache.R !== R) Object.assign(bentCache, { R, line: S.bentPieces(BENT_X, 0, BENT_R, R).path });
+      Object.assign(bentCache, { key, whole: S.bentLine(BENT_X, bend, BENT_R), ...S.bentPieces(BENT_X, bend, BENT_R, R) });
+    }
+    const { ctx, w, h: ht } = G.prepare(h.$('cct3'));
+    // The circle of radius R round 1 just fits from top to bottom; both axes have the same scale.
+    const bw = Math.min(w - 8, (ht - 12) * 9 / 6.2), left = (w - bw) / 2;
+    const box = { left, top: 6, right: left + bw, bottom: 6 + bw * 6.2 / 9 };
+    const u = (box.bottom - box.top) / (2.12 * R), X = (x) => box.left + bw * 0.42 + (x - 1) * u, Y = (y) => (box.top + box.bottom) / 2 - y * u;
+    const r = Math.max(BENT_R, 10 / u), H = Math.sqrt(R * R - r * r); // r as drawn: never too thin to see
+    const x0 = 1 - 3 * R, x1 = 1 + 3 * R;
+    ctx.save(); G.clip(ctx, box);
+    ctx.lineCap = 'round';
+    const line = (color, width, pts, dash) => {
+      ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash || []);
+      ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)))); ctx.stroke();
+      ctx.setLineDash([]);
+    };
+    line(INK.edge, 1, [[x0, 0], [x1, 0]]);
+    line(INK.edge, 1, [[0, -2 * R], [0, 2 * R]]);
+    line(INK.muted, 5, [[x0, 0], [1, 0]]); // the cut
+    if (bend > 0) line(INK.muted, 1.3, [[1 + r, -H], [1 + r, H]], [5, 5]);
+    // Each half: a quarter turn or less round 1, then straight on along the tangent.
+    const turn = bend * Math.PI / 2, dir = turn + Math.PI / 2, a0 = Math.acos(r / R);
+    const round = (sg, rad, a, b) => Array.from({ length: 61 }, (_, i) => { const t = a + (b - a) * i / 60; return [1 + rad * Math.cos(t), sg * rad * Math.sin(t)]; });
+    const half = (sg) => {
+      const pts = round(sg, r, 0, turn), [x, y] = pts.at(-1), at = (d) => [x + d * Math.cos(dir), y + sg * d * Math.sin(dir)];
+      return { pts: [...pts, at(H)], at };
+    };
+    const lower = half(-1), upper = half(1);
+    const head = ([p0, q0], [p1, q1], color, z = 1) => { // an arrowhead at the first point, pointing to the second
+      ctx.save(); ctx.translate(X(p0), Y(q0)); ctx.rotate(Math.atan2(Y(q1) - Y(q0), X(p1) - X(p0)));
+      ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(8 * z, 0); ctx.lineTo(-6 * z, -7 * z); ctx.lineTo(-6 * z, 7 * z); ctx.fill(); ctx.restore();
+    };
+    if (bend > 0) for (const sg of [1, -1]) {
+      line(INK.j, 2, round(sg, R, a0, a0 + turn), [1, 5]);
+      if (turn < 0.5) continue;
+      const m = a0 + turn / 2, on = (rad, t) => [1 + rad * Math.cos(t), sg * rad * Math.sin(t)];
+      head(on(R, m), on(R, m - sg * 0.05), INK.j, 0.7); // along the lower arc to the left, back along the upper one
+      const [px, py] = on(R - 20 / u, m);
+      text(ctx, 'arc', X(px), Y(py), INK.j, 'center');
+    }
+    line(INK.approx, 2.6, lower.pts);
+    line(INK.smooth, 2.6, upper.pts);
+    head(lower.at(H * 0.55), lower.at(H * 0.4), INK.approx);
+    head(upper.at(H * 0.55), upper.at(H * 0.7), INK.smooth);
+    dot(ctx, X(1), Y(0), '#fff', 4.5);
+    if (u > 14) dot(ctx, X(0), Y(0), '#fff', 3.5);
+    ctx.restore();
+    // Labels sit next to the cut where the two halves leave room, and outside the halves where they do not.
+    const px = 1 + r * Math.cos(turn), depth = (x) => (turn ? (r * Math.sin(turn) + (px - x) / Math.tan(turn)) * u : Infinity);
+    const off = (near, far) => (depth(near) >= 30 ? 17 : depth(far) + 14);
+    text(ctx, '1', X(1) + 3, Y(0) + off(1, 1 - 8 / u), '#fff', 'right');
+    if (u > 14) text(ctx, '0', X(0) - 6, Y(0) + off(0, -14 / u), '#fff', 'right');
+    const cl = 1 - R + 14 / u, up = off(cl + 46 / u, cl), clear = Math.min(R, (up + 9) / u); // start just inside the arc at that height
+    text(ctx, 'the cut', X(1 - Math.sqrt(R * R - clear * clear)) + 12, Y(0) - up, INK.muted);
+    text(ctx, 'upper half', box.right - 6, box.top + 16, INK.smooth, 'right');
+    text(ctx, 'lower half', box.right - 6, box.bottom - 14, INK.approx, 'right');
+    const c = bentCache, num = (v) => cText([v, 0], 4), th = (name, color) => `<th${color ? ` style="color:${color}"` : ''}>${name}</th>`;
+    h.$('rct3').innerHTML = `Integral along the endless path, divided by 2πi: <b>${num(c.whole)}</b>. Li(10) = ${E.ei(Math.log(BENT_X), 0)[0].toFixed(4)}.`
+      + `<table class="forms"><caption>Cut off at distance ${R} from 1</caption><thead><tr>${th('Vertical line')}${th('Bent path')}${th('Two arcs', INK.j)}</tr></thead>`
+      + `<tbody><tr><td><b>${num(c.line)}</b></td><td><b>${num(c.path)}</b></td><td><b>${num(c.arcs)}</b></td></tr></tbody></table>`;
   }
 
   // ============================================================ step 4: the series as a chain of arrows
@@ -2842,9 +2872,9 @@
     'powers/1': powers1, 'layers/1': layers1, 'switch/1': switch1, 'rebuild/1': rebuild1, 'terms/1': terms1,
     'turn/1': turn1, 'cut/1': cut1, 'keyhole/1': keyhole1, 'pushout/1': pushout1,
     'integral/1': integral1, 'integral/2': integral2,
-    'contour/1': contour1, 'contour/2': contour2,
+    'contour/1': contour1, 'contour/2': contour2, 'pieces/3': pieces3,
     'sizes/1': sizes1, 'sizes/2': sizes2, 'sizes/3': sizes3,
-    'gamma/1': gamma1, 'gamma/2': gamma2, 'gamma/3': gamma3, 'gamma/4': gamma4, 'gamma/5': gamma5,
+    'gamma/1': gamma1, 'gamma/2': gamma2, 'gamma/3': gamma3, 'reflect/1': reflect1, 'reflect/2': reflect2,
     'area/1': area1, 'area/2': area2,
     'fourier/1': fourier1, 'fourier/2': fourier2,
     'eitheta/1': eitheta1, 'eitheta/2': eitheta2,
@@ -2856,8 +2886,8 @@
     'continuation/1': continuation1, 'continuation/2': continuation2, 'realline/1': realline1,
     'mobius/1': mobius1, 'mobius/2': mobius2,
     'waves/1': waves1, 'waves/2': waves2, 'waves/3': waves3,
-    'geometric/1': geometric1, 'geometric/2': geometric2, 'geometric/3': geometric3, 'geometric/4': geometric4,
-    'product/1': product1, 'product/2': product2, 'product/3': product3, 'product/4': product4,
+    'geometric/1': geometric1, 'geometric/2': geometric2, 'geometric/3': geometric3, 'logseries/1': logseries1,
+    'product/1': product1, 'product/2': product2, 'product/3': product3,
   };
   // A part that is all working has no figure to draw.
   const draw = (id, stop) => { const f = DRAW[`${id}/${stop}`]; if (f) f(); };
@@ -2951,11 +2981,11 @@
         : 'The orange dots step back from positive s, dividing by s each time. Each step past a whole number flips the sign, and close to 0, −1, −2, … the division by a tiny number sends Γ off to infinity.';
       case 'gamma/3': return js.gaF === 1 ? 'Bright points with all the colours meeting, on the negative real axis: the poles at 0, −1, −2, …. Away from them the colours change smoothly; the picture dims far from the real axis, where Γ is tiny, but no point has all the colours meeting in the dark: Γ has no zeros. Now show Γ(s/2).'
         : 'Γ(s/2) has its poles at 0, −2, −4, …, the even numbers: half as many poles as Γ(s), spread twice as far apart. Step 8 finds a zero of ζ at each of them except 0.';
-      case 'gamma/5':
+      case 'reflect/2':
         if (Math.abs(js.gaC) < 0.005) return 'The circle runs straight through the pole, where f(x) is infinite. Move the radius to either side of 1.';
         return js.gaC < 0 ? 'With the circle inside the pole, the total is −2πi for every s. Shrink the circle: its share falls to 0, slowly when s is small, and the legs take over the whole total. Now grow it past −1.'
           : 'Past the pole the legs and the circle cancel exactly. Keep growing the circle: both fall towards 0, and the total stays at 0. The nearer s is to 1, the slower they fall.';
-      case 'gamma/4': {
+      case 'reflect/1': {
         const k = Math.round(js.gaR);
         if (Math.abs(js.gaR - k) < 0.005) return `At s = ${h.minus(String(k))} one of the two Γ factors has a pole, and the sine is 0. So both sides of the formula are infinite together.`;
         return js.gaR > 0 && js.gaR < 1 ? 'Between 0 and 1 both factors are positive, and the product is smallest in the middle, where it is π. Now slide s past a whole number.'
@@ -2969,8 +2999,13 @@
       case 'contour/1': return js.ctA === 0 ? 'With the loop centred on 0, every orange term dz/z points the same way, straight up, so the running total climbs the imaginary axis to 2πi. Move the centre a little: the terms tilt, but once round the total still ends at 2πi.'
         : Math.abs(js.ctA) < 1 ? 'Off-centre, the terms tilt this way and that and the running total wanders sideways, yet once round (100%) it lands exactly on 2πi, as long as 0 is inside. Slide the centre past ±1 to put 0 outside.'
         : 'With 0 outside, the terms on the near side of the loop point one way and those on the far side the other. The running total wanders off and comes back: once round, it is exactly 0. Move to 100% to see it close.';
+      case 'pieces/3': return js.ctB > 0 && ARC_R[js.ctR] >= 100 ? 'The arcs are now far away, and their share has become small. It still swings from side to side, because 10ˢ is still turning at the ends near the vertical line. In the limit nothing is left of it, and the straight line and the bent path agree.'
+        : js.ctB === 0 ? 'This is the line the integral starts from. Move the slider to pull its two ends round to the left, and follow one colour at a time.'
+        : js.ctB < 60 ? 'The line has caught on the point 1 and is folding round it. The lower half (blue) still comes first and the upper half (orange) second. The integral has not changed.'
+          : js.ctB < 100 ? 'The two halves are closing up on the cut, one from each side. Along both of them 10ˢ now dies away quickly, so almost all of the integral comes from the part near 1. Its value is still the same.'
+            : 'The line is now wrapped round the cut: in from the left below it, round 1, and back to the left above it. It is the same path as the vertical line, only bent, and it gives the same integral.';
       case 'contour/2': return js.ctT < 30 ? 'A short line gives a gentle S-shaped curve: already 0 on the left and 1 on the right, roughly. Lengthen the line and the S steepens into a step at y = 1.'
-        : 'With a long line the curve is a sharp step at y = 1, passing close to ½ there (exactly ½ in the limit), with ripples and a small overshoot beside it: the Gibbs overshoot, which the journey on building steps from waves (in step 11) explains. In step 10 one such step sits at every prime power.';
+        : 'With a long line the curve is a sharp step at y = 1, passing close to ½ there (exactly ½ in the limit), with ripples and a small overshoot beside it: the Gibbs overshoot, which the journey on building steps from waves (in step 12) explains. In step 10 one such step sits at every prime power.';
       case 'complex/1': return js.cxAdd
         ? 'Adding w = −1 + 2i moves z one step left and two up, whatever z is: the green arrow from z to z + w is always the same as the dashed arrow from 0 to w. Move z and watch the arrow keep its shape.'
         : (js.cxB === 0 ? 'With b = 0 the point sits on the horizontal line: an ordinary number is a complex number with no imaginary part. Now move b.' : 'The real part a moves the point across, the imaginary part b moves it up. Every point of the plane is exactly one complex number. Tick Add w to see adding as a move.');
@@ -2980,7 +3015,7 @@
         if (W === '-1') return 'Multiplying by −1 is a half turn: two quarter turns, which is why i² = −1.';
         if (W === '2') return 'Multiplying by 2 (angle 0°) only stretches: the arrow doubles each time and keeps its direction.';
         if (W === '1+i') return 'Each step turns by 45° and stretches by √2 ≈ 1.414, so after 8 steps the point is back on its first direction, 16 times further out: (1 + i)⁸ = 16.';
-        return 'Size 0.9 and angle 30°: each step turns a twelfth of a circle and shrinks a little, so the points spiral inwards towards 0. The waves journey of step 11 has a point spiralling like this, only outwards.';
+        return 'Size 0.9 and angle 30°: each step turns a twelfth of a circle and shrinks a little, so the points spiral inwards towards 0. The waves journey of step 12 has a point spiralling like this, only outwards.';
       }
       case 'complex/3': return js.cxN === 0 ? 'A constant has the same colour everywhere. Slide n back to 1.'
         : js.cxN > 0 ? `Around 0 every colour appears ${js.cxN === 1 ? 'once' : js.cxN + ' times'}, in the order red, yellow, green, blue anticlockwise, and the centre is black: a zero of order ${js.cxN}. Further out the picture gets paler, because |zⁿ| grows.`
@@ -3034,7 +3069,7 @@
         if (n === 1) return '1 has only itself as a divisor, so the sum is μ(1) = 1. For every other number the sum is 0.';
         return `The outlined cells are the divisors of ${n}. Blue (+1) and pink (−1) always come in equal numbers among them, and grey ones count 0, so they add to zero. Try a prime, a power of 2, and 30.`;
       }
-      case 'mobius/2': return 'Colours repeat along each little diagonal n·k = m. Every group except m = 1 adds to zero, so the row totals (the terms of step 12) add up to exactly π(x).';
+      case 'mobius/2': return 'Colours repeat along each little diagonal n·k = m. Every group except m = 1 adds to zero, so the row totals (the terms of step 13) add up to exactly π(x).';
       case 'geometric/1': return js.geN < 4
         ? 'Each piece is half of the empty space left, so the pieces shrink by half each time. Add more pieces and watch the dashed gap.'
         : `With ${js.geN} pieces the gap is 1/${2 ** js.geN} of the square. It never quite closes, but it gets smaller than any amount you name: that is what "the sum is 1" means.`;
@@ -3048,7 +3083,7 @@
       case 'geometric/3': return js.geS <= 1
         ? `At s = ${js.geS.toFixed(2)} the factor for ${js.geP} is finite (top), but the product over all primes keeps climbing (bottom): too many factors, not close enough to 1. Slide s above 1.`
         : `At s = ${js.geS.toFixed(2)} each factor is finite and the product of them all levels off at ζ(s). The nearer s is to 1, the more slowly it gets there.`;
-      case 'geometric/4': return js.geM < 8
+      case 'logseries/1': return js.geM < 8
         ? 'Add terms and the green area climbs towards the blue curve. The pink gap closes quickly on the left, where t is small, and last of all near r.'
         : js.geQ > 0.9 ? 'With r close to 1 the pink part is slow to go: the terms shrink slowly, and the curve is steep there. It still goes to 0.'
         : 'Most of the pink is gone. The first and third numbers in the table now nearly agree, and what is left over is never more than the last number.';
@@ -3065,14 +3100,6 @@
         if (K < 13) return `Each pair puts one zero in place: the dashed product crosses zero at the first ${K} γ and follows Ξ up to about there, then drifts away.`;
         if (!js.prTail) return `All the zeros in view are included, yet the product still sits off the true curve, more so as t grows: the zeros higher up, out of sight, still matter. Add more, or tick "all 1000 pairs".`;
         return 'The dotted curve uses every zero in the table and estimates the rest: it lies on Ξ (within 0.04% up to t = 60). The zeros, and nothing else, determine Ξ: that is what lets Riemann replace ζ by its zeros.';
-      }
-      case 'product/4': {
-        const on = ['prPole', 'prXi0', 'prGamma', 'prZeros'].map((id) => h.$(id).checked);
-        if (on.every((x) => !x)) return 'Nothing ticked: J(x) gets no pieces at all. Tick the pole first.';
-        if (on[0] && !on[1] && !on[2] && !on[3]) return 'The pole at s = 1 alone gives Li(x), Gauss\'s guess: smooth, and running above J(x). Now tick ξ(0) and the Γ factor.';
-        if (!on[3]) return 'The pieces other than the zeros are smooth: −log 2 moves the curve down and the Γ factor adds a small amount, so the curve runs through the middle of the staircase with no steps. Now tick the zeros.';
-        if (!on[0]) return 'Without the pole the main term Li(x) is missing, and the zeros\' waves wobble around nothing. Put it back.';
-        return `With every piece and ${js.prK4} pairs of zeros the sum steps up with J(x). Each row of the table is one term of log ζ(s), turned into one term of the explicit formula.`;
       }
       case 'waves/1': return 'As x grows the point spirals outwards, its distance growing like √x. The real part, on the right, swings between −√x and √x, with swings evenly spaced in log x and so wider apart in x as x grows.';
       case 'waves/2': return js.waK < 5 ? 'The exact wave (pink) and the simple approximation (dashed) agree closely except at small x. Try higher zeros: the waves get faster and smaller.' : `Zero ${js.waK} gives a wave about ${(Math.hypot(0.5, ZEROS[js.waK - 1]) / Math.hypot(0.5, ZEROS[0])).toFixed(1)} times smaller and faster than the first. Many such waves are needed to build sharp steps.`;
@@ -3104,13 +3131,14 @@
       case 'area/2': set('arX', 'arX', Math.round((js.arX + dir * 0.05 * k) * 100) / 100, 1.3, 4); break;
       case 'gamma/1': set('gaS', 'gaS', Math.round((js.gaS + dir * 0.05 * k) * 100) / 100, 0.2, 5); break;
       case 'gamma/2': set('gaS2', 'gaS2', Math.round((js.gaS2 + dir * 0.1 * k) * 100) / 100, -4.5, 4.5); break;
-      case 'gamma/5': set('gaL', 'gaL', Math.round((js.gaL + dir * 0.05 * k) * 100) / 100, 0.05, 0.95); break;
-      case 'gamma/4': set('gaR', 'gaR', Math.round((js.gaR + dir * 0.1 * k) * 100) / 100, -3.5, 4.5); break;
+      case 'reflect/2': set('gaL', 'gaL', Math.round((js.gaL + dir * 0.05 * k) * 100) / 100, 0.05, 0.95); break;
+      case 'reflect/1': set('gaR', 'gaR', Math.round((js.gaR + dir * 0.1 * k) * 100) / 100, -3.5, 4.5); break;
       case 'gamma/3': set('gaP', 'gaP', Math.round((js.gaP + dir * 0.5 * (big ? 4 : 1)) * 10) / 10, -6, 4); break;
       case 'sizes/1': set('szK', 'szK', js.szK + dir * (big ? 5 : 1), 1, 24); break;
       case 'sizes/2': set('szC', 'szC', Math.round((js.szC + dir * 0.05 * k) * 100) / 100, -3, 0); break;
       case 'sizes/3': set('szK3', 'szK3', Math.round((js.szK3 + dir * 0.5 * (big ? 4 : 1)) * 10) / 10, 1, 24); break;
       case 'contour/1': set('ctU', 'ctU', Math.round((js.ctU + dir * 0.05 * k) * 100) / 100, 0, 1); break;
+      case 'pieces/3': set('ctB', 'ctB', js.ctB + dir * k * 2, 0, 100); break;
       case 'contour/2': set('ctT', 'ctT', js.ctT + dir * k, 1, 200); break;
       case 'complex/1': set('cxA', 'cxA', js.cxA + dir * 0.5 * (big ? 4 : 1), -3, 3); break;
       case 'complex/2': set('cxK', 'cxK', js.cxK + dir * k, 0, 12); break;
@@ -3136,11 +3164,10 @@
       case 'mobius/1': js.moPick = Math.max(1, Math.min(36, js.moPick + dir * k)); break;
       case 'geometric/1': set('geN', 'geN', js.geN + dir * k, 1, 12); break;
       case 'geometric/2': set('geR', 'geR', Math.round((js.geR + dir * 0.05 * k) * 100) / 100, -1.5, 1.5); break;
-      case 'geometric/4': set('geM', 'geM', js.geM + dir * k, 1, 40); break;
+      case 'logseries/1': set('geM', 'geM', js.geM + dir * k, 1, 40); break;
       case 'geometric/3': set('geS', 'geS', Math.round((js.geS + dir * 0.05 * k) * 100) / 100, 0.3, 3); break;
       case 'product/2': set('prN', 'prN', js.prN + dir * k, 0, 40); break;
       case 'product/3': set('prK', 'prK', js.prK + dir * k, 0, 1000); break;
-      case 'product/4': set('prK4', 'prK4', js.prK4 + dir * k, 1, 100); break;
       case 'waves/1': set('waX', 'waX', Math.round((js.waX + dir * k) * 10) / 10, 1, 100); break;
       case 'waves/2': set('waK', 'waK', js.waK + dir * k, 1, 100); break;
       case 'waves/3': set('waBeta', 'waBeta', Math.round((js.waBeta + dir * 0.01 * k) * 100) / 100, 0.5, 0.95); break;
