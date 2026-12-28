@@ -40,7 +40,7 @@
     },
     pieces: {
       title: 'The explicit formula: the details',
-      stops: ['The trivial zeros', 'A constant for each zero', 'Why the huge arcs add nothing', 'Another way: a row of poles'],
+      stops: ['The trivial zeros', 'A constant for each zero', 'Why the huge arcs add nothing', 'Why 1/log t?'],
     },
     complex: {
       title: 'Complex numbers and the plane',
