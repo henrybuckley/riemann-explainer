@@ -1513,7 +1513,13 @@
       if ($('sw1').textContent !== t) $('sw1').textContent = t;
       globalThis.Journeys.draw('rebuild', 1);
     },
-    explicit() { globalThis.Journeys.draw('terms', 1); drawStep4(); }, jfun: drawStep3, zeros: drawStep5, gaps: drawGaps,
+    explicit() {
+      globalThis.Journeys.draw('fold', 1);
+      const t = globalThis.Journeys.watch('fold', 1);
+      if ($('ow1').textContent !== t) $('ow1').textContent = t;
+      globalThis.Journeys.draw('terms', 1);
+      drawStep4();
+    }, jfun: drawStep3, zeros: drawStep5, gaps: drawGaps,
   };
 
   // ------------------------------------------------------------ frame loop

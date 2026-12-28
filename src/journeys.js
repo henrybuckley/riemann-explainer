@@ -40,7 +40,7 @@
     },
     pieces: {
       title: 'The explicit formula: the details',
-      stops: ['The trivial zeros', 'Where the constants go', 'Another way: bending the line'],
+      stops: ['The trivial zeros', 'A constant for each zero', 'Why the huge arcs add nothing', 'Another way: a row of poles'],
     },
     complex: {
       title: 'Complex numbers and the plane',
@@ -119,7 +119,7 @@
     miZ: 1, miV: 0,
    
     szK: 6, szC: -1, szK3: 12,
-    ctA: 0, ctU: 0.6, ctT: 10, ctB: 0, ctR: 0,
+    ctA: 0, ctU: 0.6, ctT: 10, ctB: 0, ctR: 0, ctF: 100,
     geN: 3, geR: 0.5, geP: 2, geS: 1, geQ: 0.8, geM: 3,
     roots: [[1.2, 0], [-0.6, 1], [-0.6, -1]], drag: null, prN: 2, prK: 3, prTail: false,
   };
@@ -202,7 +202,7 @@
     document.querySelectorAll('[data-szc]').forEach((b) => b.addEventListener('click', () => { js.szC = Number(b.dataset.szc); $('szC').value = js.szC; h.redraw(); }));
     for (const id of ['cs1', 'cs2', 'cs3']) h.track(id);
     // Contour integrals.
-    num('ctA', 'ctA'); num('ctU', 'ctU'); num('ctT', 'ctT'); num('ctB', 'ctB'); num('ctR', 'ctR');
+    num('ctA', 'ctA'); num('ctU', 'ctU'); num('ctT', 'ctT'); num('ctB', 'ctB'); num('ctR', 'ctR'); num('ctF', 'ctF');
     for (const id of ['cct1', 'cct2']) h.track(id);
     // Geometric series.
     num('geN', 'geN'); num('geR', 'geR'); num('geS', 'geS'); radio('geP', 'geP'); num('geQ', 'geQ'); num('geM', 'geM');
@@ -2123,21 +2123,40 @@
   // The line up Re s = 1 + r, bent round the point 1 until it lies along the two sides of the cut.
   const BENT_X = 10, BENT_R = 0.5;
   const ARC_R = [3, 4, 5, 7, 10, 15, 20, 30, 50, 70, 100, 150, 200, 300, 500, 700, 1000, 1500, 2000, 3000, 5000, 7000, 10000];
-  const bentCache = { key: null, R: 0, line: 0 };
+  const bentCache = { key: null, R: 0, line: 0 }, foldCache = { key: null };
+  const bendName = (b) => (b === 0 ? 'straight' : b === 100 ? 'wrapped round the cut' : `${b}%`);
+  const bentWhole = (v) => `Integral along the endless path, divided by 2πi: <b>${cText([v, 0], 4)}</b>. Li(10) = ${E.ei(Math.log(BENT_X), 0)[0].toFixed(4)}.`;
+  // Step 12: the endless line on its own.
+  function fold1() {
+    const bend = js.ctF / 100;
+    setOut('ctFout', bendName(js.ctF));
+    if (foldCache.key !== bend) Object.assign(foldCache, { key: bend, whole: S.bentLine(BENT_X, bend, BENT_R) });
+    drawBent('cct4', bend, 4, true);
+    h.$('rct4').innerHTML = bentWhole(foldCache.whole).replace('along the endless path', 'with the arcs endlessly far out');
+  }
+  // The details journey: the line cut off, with the arcs that join its ends to those of the bent path.
   function pieces3() {
     const bend = js.ctB / 100, R = ARC_R[js.ctR];
-    setOut('ctBout', js.ctB === 0 ? 'straight' : js.ctB === 100 ? 'wrapped round the cut' : `${js.ctB}%`);
+    setOut('ctBout', bendName(js.ctB));
     setOut('ctRout', String(R));
     const key = `${bend}|${R}`;
     if (bentCache.key !== key) {
       if (bentCache.R !== R) Object.assign(bentCache, { R, line: S.bentPieces(BENT_X, 0, BENT_R, R).path });
       Object.assign(bentCache, { key, whole: S.bentLine(BENT_X, bend, BENT_R), ...S.bentPieces(BENT_X, bend, BENT_R, R) });
     }
-    const { ctx, w, h: ht } = G.prepare(h.$('cct3'));
+    drawBent('cct3', bend, R, false);
+    const c = bentCache, num = (v) => cText([v, 0], 4), th = (name, color) => `<th${color ? ` style="color:${color}"` : ''}>${name}</th>`;
+    h.$('rct3').innerHTML = bentWhole(c.whole)
+      + `<table class="forms"><caption>Cut off at distance ${R} from 1</caption><thead><tr>${th('Vertical line')}${th('Bent path')}${th('Two arcs', INK.j)}</tr></thead>`
+      + `<tbody><tr><td><b>${num(c.line)}</b></td><td><b>${num(c.path)}</b></td><td><b>${num(c.arcs)}</b></td></tr></tbody></table>`;
+  }
+  // whole: leave room round the paths to mark where each one starts and ends.
+  function drawBent(canvas, bend, R, whole) {
+    const { ctx, w, h: ht } = G.prepare(h.$(canvas));
     // The circle of radius R round 1 just fits from top to bottom; both axes have the same scale.
     const bw = Math.min(w - 8, (ht - 12) * 9 / 6.2), left = (w - bw) / 2;
     const box = { left, top: 6, right: left + bw, bottom: 6 + bw * 6.2 / 9 };
-    const u = (box.bottom - box.top) / (2.12 * R), X = (x) => box.left + bw * 0.42 + (x - 1) * u, Y = (y) => (box.top + box.bottom) / 2 - y * u;
+    const u = (box.bottom - box.top) / ((whole ? 2.6 : 2.12) * R), X = (x) => box.left + bw * 0.42 + (x - 1) * u, Y = (y) => (box.top + box.bottom) / 2 - y * u;
     const r = Math.max(BENT_R, 10 / u), H = Math.sqrt(R * R - r * r); // r as drawn: never too thin to see
     const x0 = 1 - 3 * R, x1 = 1 + 3 * R;
     ctx.save(); G.clip(ctx, box);
@@ -2163,13 +2182,20 @@
       ctx.save(); ctx.translate(X(p0), Y(q0)); ctx.rotate(Math.atan2(Y(q1) - Y(q0), X(p1) - X(p0)));
       ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(8 * z, 0); ctx.lineTo(-6 * z, -7 * z); ctx.lineTo(-6 * z, 7 * z); ctx.fill(); ctx.restore();
     };
+    if (whole && bend > 0) for (const side of [lower, upper]) { // the inside of the loop that this half makes with the line
+      const sg = side === lower ? -1 : 1;
+      ctx.save(); ctx.globalAlpha = 0.16; ctx.fillStyle = INK.j; ctx.beginPath();
+      [...side.pts, ...round(sg, R, a0 + turn, a0)].forEach(([x, y], i) => (i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))));
+      ctx.fill(); ctx.restore();
+    }
     if (bend > 0) for (const sg of [1, -1]) {
-      line(INK.j, 2, round(sg, R, a0, a0 + turn), [1, 5]);
+      const color = !whole ? INK.j : sg < 0 ? INK.approx : INK.smooth;
+      if (whole) line(color, 1.5, round(sg, R, a0, a0 + turn)); else line(color, 2, round(sg, R, a0, a0 + turn), [1, 5]);
       if (turn < 0.5) continue;
       const m = a0 + turn / 2, on = (rad, t) => [1 + rad * Math.cos(t), sg * rad * Math.sin(t)];
-      head(on(R, m), on(R, m - sg * 0.05), INK.j, 0.7); // along the lower arc to the left, back along the upper one
+      head(on(R, m), on(R, m - sg * 0.05), color, 0.7); // along the lower arc to the left, back along the upper one
       const [px, py] = on(R - 20 / u, m);
-      text(ctx, 'arc', X(px), Y(py), INK.j, 'center');
+      text(ctx, 'arc', X(px), Y(py), color, 'center');
     }
     line(INK.approx, 2.6, lower.pts);
     line(INK.smooth, 2.6, upper.pts);
@@ -2185,12 +2211,20 @@
     if (u > 14) text(ctx, '0', X(0) - 6, Y(0) + off(0, -14 / u), '#fff', 'right');
     const cl = 1 - R + 14 / u, up = off(cl + 46 / u, cl), clear = Math.min(R, (up + 9) / u); // start just inside the arc at that height
     text(ctx, 'the cut', X(1 - Math.sqrt(R * R - clear * clear)) + 12, Y(0) - up, INK.muted);
+    if (whole) {
+      dot(ctx, X(1 + r), Y(0), INK.text, 3);
+      text(ctx, 'a', X(1 + r) + 7, Y(0) + 17, INK.text);
+      if (bend > 0) {
+        head([1 + r, H * 0.45], [1 + r, H * 0.6], INK.muted, 0.8);
+        text(ctx, 'original path', X(1 + r) + 9, Y(H * 0.72), INK.muted);
+      }
+      for (const [sg, name] of [[-1, 'start'], [1, 'end']]) { // shared by both paths
+        dot(ctx, X(1 + r), Y(sg * H), INK.text, 4);
+        text(ctx, name, X(1 + r) + 9, Y(sg * H) + 4, INK.text);
+      }
+    }
     text(ctx, 'upper half', box.right - 6, box.top + 16, INK.smooth, 'right');
     text(ctx, 'lower half', box.right - 6, box.bottom - 14, INK.approx, 'right');
-    const c = bentCache, num = (v) => cText([v, 0], 4), th = (name, color) => `<th${color ? ` style="color:${color}"` : ''}>${name}</th>`;
-    h.$('rct3').innerHTML = `Integral along the endless path, divided by 2πi: <b>${num(c.whole)}</b>. Li(10) = ${E.ei(Math.log(BENT_X), 0)[0].toFixed(4)}.`
-      + `<table class="forms"><caption>Cut off at distance ${R} from 1</caption><thead><tr>${th('Vertical line')}${th('Bent path')}${th('Two arcs', INK.j)}</tr></thead>`
-      + `<tbody><tr><td><b>${num(c.line)}</b></td><td><b>${num(c.path)}</b></td><td><b>${num(c.arcs)}</b></td></tr></tbody></table>`;
   }
 
   // ============================================================ step 4: the series as a chain of arrows
@@ -2869,7 +2903,7 @@
 
   const DRAW = {
     'arrows/1': arrows1, 'arrows/2': arrows2, 'mirror/1': mirror1,
-    'powers/1': powers1, 'layers/1': layers1, 'switch/1': switch1, 'rebuild/1': rebuild1, 'terms/1': terms1,
+    'powers/1': powers1, 'layers/1': layers1, 'switch/1': switch1, 'rebuild/1': rebuild1, 'terms/1': terms1, 'fold/1': fold1,
     'turn/1': turn1, 'cut/1': cut1, 'keyhole/1': keyhole1, 'pushout/1': pushout1,
     'integral/1': integral1, 'integral/2': integral2,
     'contour/1': contour1, 'contour/2': contour2, 'pieces/3': pieces3,
@@ -3000,10 +3034,11 @@
         : Math.abs(js.ctA) < 1 ? 'Off-centre, the terms tilt this way and that and the running total wanders sideways, yet once round (100%) it lands exactly on 2πi, as long as 0 is inside. Slide the centre past ±1 to put 0 outside.'
         : 'With 0 outside, the terms on the near side of the loop point one way and those on the far side the other. The running total wanders off and comes back: once round, it is exactly 0. Move to 100% to see it close.';
       case 'pieces/3': return js.ctB > 0 && ARC_R[js.ctR] >= 100 ? 'The arcs are now far away, and their share has become small. It still swings from side to side, because 10ˢ is still turning at the ends near the vertical line. In the limit nothing is left of it, and the straight line and the bent path agree.'
-        : js.ctB === 0 ? 'This is the line the integral starts from. Move the slider to pull its two ends round to the left, and follow one colour at a time.'
-        : js.ctB < 60 ? 'The line has caught on the point 1 and is folding round it. The lower half (blue) still comes first and the upper half (orange) second. The integral has not changed.'
-          : js.ctB < 100 ? 'The two halves are closing up on the cut, one from each side. Along both of them 10ˢ now dies away quickly, so almost all of the integral comes from the part near 1. Its value is still the same.'
-            : 'The line is now wrapped round the cut: in from the left below it, round 1, and back to the left above it. It is the same path as the vertical line, only bent, and it gives the same integral.';
+        : js.ctB === 0 ? 'The line and the bent path are the same so far, so there are no arcs. Bend the line first.'
+        : 'The arcs are close in, so they still add a noticeable amount. The line is always the bent path and the arcs together. Move the arcs further away.';
+      case 'fold/1': return js.ctF === 0 ? 'This is the original path. Move the slider to push it out to the left, and watch what stays put: the start, the end and the crossing at a.'
+        : js.ctF < 100 ? 'This path is part of the way to the left. It has the same start and end as the original, and the cut is outside both shaded loops, so it gives the same integral.'
+          : 'Follow the new path from start to end: round the lower arc, in below the cut, round 1, back above the cut, and round the upper arc. The cut is outside both shaded loops, so it gives the same integral as the original path.';
       case 'contour/2': return js.ctT < 30 ? 'A short line gives a gentle S-shaped curve: already 0 on the left and 1 on the right, roughly. Lengthen the line and the S steepens into a step at y = 1.'
         : 'With a long line the curve is a sharp step at y = 1, passing close to ½ there (exactly ½ in the limit), with ripples and a small overshoot beside it: the Gibbs overshoot, which the journey on building steps from waves (in step 12) explains. In step 10 one such step sits at every prime power.';
       case 'complex/1': return js.cxAdd
@@ -3138,6 +3173,7 @@
       case 'sizes/2': set('szC', 'szC', Math.round((js.szC + dir * 0.05 * k) * 100) / 100, -3, 0); break;
       case 'sizes/3': set('szK3', 'szK3', Math.round((js.szK3 + dir * 0.5 * (big ? 4 : 1)) * 10) / 10, 1, 24); break;
       case 'contour/1': set('ctU', 'ctU', Math.round((js.ctU + dir * 0.05 * k) * 100) / 100, 0, 1); break;
+      case 'fold/1': set('ctF', 'ctF', js.ctF + dir * k * 2, 0, 100); break;
       case 'pieces/3': set('ctB', 'ctB', js.ctB + dir * k * 2, 0, 100); break;
       case 'contour/2': set('ctT', 'ctT', js.ctT + dir * k, 1, 200); break;
       case 'complex/1': set('cxA', 'cxA', js.cxA + dir * 0.5 * (big ? 4 : 1), -3, 3); break;
