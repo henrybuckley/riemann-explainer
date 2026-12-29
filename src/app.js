@@ -1291,7 +1291,7 @@
       } else {
         const res = used ? X / ZEROS[used - 1] : Infinity;
         $('r5a').innerHTML = used
-          ? `With ${used} pairs, up to γ = ${fmt(ZEROS[used - 1], 2)}: detail of width about x / γ is resolved, ${fmt(res, 2)} at x = ${X}.`
+          ? `With ${used} pairs, up to γ = ${fmt(ZEROS[used - 1], 2)}: at x = ${X} each step takes a width of about 2.8 x / γ = ${fmt(2.8 * res, 2)} to climb.`
           : 'No zeros yet: the smooth part alone. Press + or Space to add them.';
       }
     }
@@ -1525,7 +1525,7 @@
         if (K === 0) return 'With no zeros the orange curve is smooth and already close to the staircase, much closer than Gauss\'s Li(x) (tick it to compare). Press Space or + to add the zeros, one pair at a time.';
         if (K === 1) return 'One pair of zeros, ½ ± 14.13i, adds a single wave (below), rising and falling evenly in log x. Already the curve bulges up where the first primes are.';
         if (K < 30) return `${K} pairs: the waves are adding up to rough steps at the first primes, while further right the curve is still a blur. Each new wave is faster and slightly smaller.`;
-        if (K < 300) return `${K} pairs resolve detail down to about x / γ = ${fmt(state.range5 / ZEROS[K - 1], 2)} at x = ${state.range5}: primes closer together than that still blur into one step.`;
+        if (K < 300) return `With ${K} pairs each step takes a width of about ${fmt(2.8 * state.range5 / ZEROS[K - 1], 1)} to climb at x = ${state.range5}, and less further left. Primes closer together than that still blur into one step.`;
         return `With ${K} pairs the blue curve climbs by one at each prime and passes through the middle of each jump. The primes have been rebuilt from the zeros of ζ alone.`;
       }
       case 'gaps': {
