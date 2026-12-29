@@ -34,7 +34,7 @@
     region2: 'wide', paint2: 'phase', height2: 0, sigma2: 0.5, marks2: true, hardy2: false,
     range3: 100, terms3: 1, pick3: 100,
     range4: 100, zeros4: 10, pick4: null,
-    range5: 100, zeros5: 1, smooth5: true, li5: false, playing: false,
+    range5: 100, zeros5: 10, smooth5: true, li5: false, playing: false,
     pick5: null, lower5: 'wave', // the pair of zeros whose wave is shown (null: the newest), and what the lower graph shows
     gapsN: 1000,
     hover: null, // { id, px, py } in CSS pixels
@@ -99,6 +99,7 @@
     barFrame = requestAnimationFrame(step);
   }
   addEventListener('resize', () => { settleBar(); centreStep(); });
+  const nameTab = (page) => { document.title = page ? `${page} – Riemann Prime Formula` : 'Riemann Prime Formula'; };
   function setStep(n, push = true) {
     n = Math.max(0, Math.min(STEPS, n));
     if (STEP_IDS[n] !== 'zeros') setPlaying(false);
@@ -118,6 +119,8 @@
       history.replaceState({ y: leftAt }, '');
       history.pushState(null, '', `#step-${n}`);
     }
+    // After the address has changed, so that the history keeps the old name with the old step.
+    nameTab(n === 0 ? '' : `${n} · ${document.querySelector(`#steps [data-step="${n}"] span`).textContent}`);
     // Coming back from a side journey, return to where it was left from;
     // otherwise start the step at the top.
     if (!from || !returnTo(`#step-${n}`, from.chain[0].id, '.note.active')) scrollTo(0, 0);
@@ -204,6 +207,7 @@
       + (parent.length ? back([], `Step ${from}`, `Back to step ${from}: ${stepName}`) : '');
     $('journeyTag').textContent = parent.length ? 'Side journey, within ' + titleOf(parent.at(-1).id) : 'Side journey';
     $('journeyTitle').textContent = journey.title;
+    nameTab(`${journey.title}${journey.stops.length > 1 ? `, part ${stop}` : ''}`);
     $('journeyStops').innerHTML = backs + journey.stops.map((title, i) =>
       `<li><a href="${hashFor(from, [...parent, { id, stop: i + 1 }])}"${i + 1 === stop ? ' aria-current="step"' : ''} title="${title}"><b>${i + 1}</b><span>${title.replace('x^ρ', 'x<sup>ρ</sup>')}</span></a></li>`).join('');
     const last = stop === journey.stops.length;
@@ -251,7 +255,7 @@
   };
   function route(push) {
     const m = /^#step-(\d+)((?:-[a-z]+-\d+)*)$/.exec(location.hash);
-    if (!m) return setStep(state.step, push);
+    if (!m) return setStep(location.hash ? state.step : 0, push); // the plain address is the overview
     // Old links to a journey that no longer exists (such as the Euler one, now in step 3) open the step.
     let from = Number(m[1]);
     const chain = [...m[2].matchAll(/-([a-z]+)-(\d+)/g)].map(([, id, stop]) => MOVED[`${id}-${stop}`] || { id, stop: Number(stop) })
@@ -1533,9 +1537,9 @@
       case 'zeros': {
         const K = state.zeros5;
         if (state.lower5 === 'error' && K > 0) return 'The error jumps up by 1 at each prime and slides back between primes, because the blue curve cannot jump. More pairs of zeros squeeze the slides towards the primes, so the error stays near 0 for longer. It does not fall with every single pair: watch the number under the graph as you add them.';
-        if (state.pick5 != null) return `The lower graph shows the wave of pair ${state.pick5 + 1}, the pink dot. Try dots higher and lower in the strip: the higher the zero, the faster and the smaller its wave. In every wave the swings get wider as x grows, because they are evenly spaced in log x.`;
+        if (state.pick5 != null) return `The lower graph shows the wave of pair ${state.pick5 + 1}, the pink dot. Try dots higher and lower in the strip: the higher the zero, the faster and the smaller its wave. In every case the swings get wider as x grows, because those of the main wave are evenly spaced in log x.`;
         if (K === 0) return 'With no zeros the orange curve has no steps at the primes, but it is already close to the staircase, much closer than Gauss\'s Li(x) (tick it to compare). Press Space or + to add the zeros, one pair at a time.';
-        if (K === 1) return 'One pair of zeros, ½ ± 14.13i, adds a single wave (below), rising and falling evenly in log x. Already the curve bulges up where the first primes are.';
+        if (K === 1) return 'One pair of zeros, ½ ± 14.13i, adds the wave below. It is one main wave, whose swings are evenly spaced in log x, with some slower ones that bend it out of shape. Already the curve bulges up where the first primes are.';
         if (K < 30) return `${K} pairs: the waves are adding up to rough steps at the first primes, while further right the curve is still a blur. Each new wave is faster and slightly smaller.`;
         if (K < 300) return `With ${K} pairs each step takes a width of about ${fmt(2.8 * state.range5 / ZEROS[K - 1], 1)} to climb at x = ${state.range5}, and less further left. Primes closer together than that still blur into one step.`;
         return `With ${K} pairs the blue curve climbs by one at each prime and passes through the middle of each jump. The primes have been rebuilt from the zeros of ζ alone.`;
