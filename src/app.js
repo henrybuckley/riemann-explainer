@@ -1771,6 +1771,21 @@
     }
     slot.append(fig);
   }
+  // Tell screen readers which line or table gives the values of each graph: the
+  // next one in its figure, or failing that the last.
+  all('.view canvas').forEach((c) => {
+    const texts = [...c.closest('.view').querySelectorAll('.readout[id], table[id], [aria-live][id]')];
+    const text = texts.find((el) => c.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) || texts.at(-1);
+    if (text) c.setAttribute('aria-describedby', text.id);
+  });
+  // The first Tab stop passes over the step bar. The address is left alone, because it names the step.
+  $('skip').addEventListener('click', (e) => {
+    e.preventDefault();
+    const heading = state.journey ? $('journeyTitle') : document.querySelector('.note.active h2');
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    scrollTo(0, 0);
+  });
   // Keep the stop list of a journey just under the bar.
   const barHeight = () => document.documentElement.style.setProperty('--bar-h', `${$('bar').offsetHeight}px`);
   new ResizeObserver(barHeight).observe($('bar'));

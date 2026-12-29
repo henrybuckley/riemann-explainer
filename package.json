@@ -1,0 +1,7 @@
+{
+  "name": "riemann-primes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Step-by-step interactive explanation of Riemann's 1859 paper, ending with the explicit formula for the prime-counting function in terms of the zeros of zeta",
+  "scripts": { "test": "node --test" }
+}

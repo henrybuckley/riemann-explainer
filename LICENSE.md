@@ -14,7 +14,8 @@ noncommercial purposes. To sell any of it, or use it commercially, ask for permi
 - **The code** (the scripts, style sheet, tools and tests, and the page's markup): the PolyForm
   Noncommercial License 1.0.0, in full below.
 
-KaTeX, which typesets the formulas, is not part of this project and has its own licence (MIT).
+KaTeX, which typesets the formulas, is not part of this project. The copy in `vendor/katex` has its own licence (MIT),
+in `vendor/katex/LICENSE`.
 
 Required Notice: Copyright 2026 Henry Buckley (https://github.com/henrybuckley/riemann-explainer)
 

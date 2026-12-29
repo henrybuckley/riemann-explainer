@@ -20,11 +20,21 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="An interactive walk through Riemann's 1859 paper on the number of primes, opening with an overview, then step by step: the prime staircase, Euler's product, a colour picture of the zeta function and its zeros, Riemann's J(x), and the explicit formula that rebuilds the count of primes from the zeros, one wave per pair. Side journeys explain complex numbers, logarithms, integrals, the Gamma function and error bounds, and go deeper into each step. Dark page of charts and formulas; also known as the Riemann hypothesis, prime number theorem and zeta zeros explorer.">
 <meta name="description" content="A step-by-step interactive walk through Riemann's 1859 paper On the Number of Primes Less Than a Given Magnitude: the prime staircase, Euler's product, the zeta function in the complex plane and its zeros, Riemann's J(x), and the explicit formula that rebuilds the count of primes from the zeros of zeta.">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" crossorigin="anonymous">
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" crossorigin="anonymous"></script>
+<!-- KaTeX typesets the formulas. The copy beside the page comes first; where the page is hosted without it, cdnjs has the same files. -->
+<script>
+  function katexFromCdn(tag, file, integrity) {
+    const el = document.createElement(tag);
+    if (tag === 'link') el.rel = 'stylesheet';
+    Object.assign(el, { crossOrigin: 'anonymous', integrity, [tag === 'link' ? 'href' : 'src']: 'https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/' + file });
+    document.head.append(el);
+  }
+</script>
+<link rel="stylesheet" href="vendor/katex/katex.min.css" onerror="katexFromCdn('link', 'katex.min.css', 'sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV')">
+<script defer src="vendor/katex/katex.min.js" onerror="katexFromCdn('script', 'katex.min.js', 'sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8')"></script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a id="skip" href="#notes">Skip to the text</a>
 <div id="bar">
   <h1><span class="wide">Riemann Prime Formula: from ζ(s) to the primes</span><span class="narrow">Riemann Prime Formula</span></h1>
   <nav id="steps" aria-label="Steps">

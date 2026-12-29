@@ -48,6 +48,8 @@ h3 { font-size: 17px; margin-top: 22px; }
 
 /* --- main layout: one column of text, each figure below the text that
    introduces it, in a panel a little wider than the text. -------------- */
+#skip { position: fixed; left: 8px; top: -60px; z-index: 3; padding: 8px 14px; border: 1px solid var(--accent); border-radius: 8px; background: var(--panel); color: var(--text); }
+#skip:focus { top: 8px; }
 #bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 2; }
 main { max-width: 1040px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); }
 .note > :not(.slot), .stop > :not(.slot) { max-width: 72ch; }
