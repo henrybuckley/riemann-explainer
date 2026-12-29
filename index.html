@@ -697,7 +697,7 @@
       <canvas id="cs3" class="plot tall" role="img" aria-label="log x, square root of x, square root of x times log x, x over log x and x on a logarithmic chart"></canvas>
       <p class="readout" id="rs3"></p>
     </div>
-    <div class="view" data-stop="contour/1">
+    <div class="view" data-stop="loops/1">
       <div class="controls">
         <label class="row slider"><span class="label">Centre of the loop</span>
           <input type="range" id="ctA" min="-2.5" max="2.5" step="0.1" value="0"> <output id="ctAout" for="ctA"></output></label>
@@ -707,7 +707,43 @@
       <canvas id="cct1" class="plot tall" role="img" aria-label="A loop round the point 0 and the running total of 1 over z times dz along it, which ends at 2 pi i when 0 is inside and at 0 when it is outside"></canvas>
       <p class="readout" id="rct1"></p>
     </div>
-    <div class="view" data-stop="contour/2">
+    <div class="view" data-stop="loops/2">
+      <div class="controls">
+        <fieldset class="seg"><legend class="label">Function</legend>
+          <label><input type="radio" name="loF" value="sq" checked><span>z²</span></label><label><input type="radio" name="loF" value="inv"><span>1/z</span></label><label><input type="radio" name="loF" value="bar"><span>z̄</span></label>
+        </fieldset>
+        <label class="row slider"><span class="label">Size of the steps</span>
+          <input type="range" id="loH" min="0.01" max="0.8" step="0.01" value="0.6"> <output id="loHout" for="loH"></output></label>
+        <label class="row slider"><span class="label">Move a across</span>
+          <input type="range" id="loA" min="-1.5" max="1.5" step="0.1" value="0.5"> <output id="loAout" for="loA"></output></label>
+      </div>
+      <canvas id="clo2" class="plot tall" role="img" aria-label="Eight small steps of equal length from a point a, in different directions, and beside them the steps that the function makes from them"></canvas>
+      <p class="readout" id="rlo2"></p>
+    </div>
+    <div class="view" data-stop="loops/3">
+      <div class="controls">
+        <fieldset class="seg"><legend class="label">Function</legend>
+          <label><input type="radio" name="loG" value="sq" checked><span>z²</span></label><label><input type="radio" name="loG" value="inv"><span>1/z</span></label><label><input type="radio" name="loG" value="bar"><span>z̄</span></label>
+        </fieldset>
+        <label class="row slider"><span class="label">Squares along each side</span>
+          <input type="range" id="loN" min="1" max="6" step="1" value="3"> <output id="loNout" for="loN"></output></label>
+      </div>
+      <canvas id="clo3" class="plot plane" role="img" aria-label="A square loop filled with smaller squares, each with an anticlockwise arrow and its own total. The edges between squares cancel, and the outside edges make the big loop"></canvas>
+      <p class="readout" id="rlo3"></p>
+    </div>
+    <div class="view" data-stop="loops/4">
+      <div class="controls">
+        <label class="row slider"><span class="label">Centre of the loop</span>
+          <input type="range" id="loC" min="-2.5" max="2.5" step="0.1" value="-1"> <output id="loCout" for="loC"></output></label>
+        <label class="row slider"><span class="label">Size</span>
+          <input type="range" id="loR" min="0.3" max="2.5" step="0.1" value="0.8"> <output id="loRout" for="loR"></output></label>
+        <label class="row slider"><span class="label">Out of shape</span>
+          <input type="range" id="loW" min="0" max="100" step="5" value="0"> <output id="loWout" for="loW"></output></label>
+      </div>
+      <canvas id="clo4" class="plot" role="img" aria-label="The complex plane with poles at minus 1 and 1, and a loop that can be moved, resized and bent out of shape"></canvas>
+      <p class="readout" id="rlo4"></p>
+    </div>
+    <div class="view" data-stop="perron/1">
       <div class="controls">
         <label class="row slider"><span class="label">Height T of the line</span>
           <input type="range" id="ctT" min="1" max="200" step="1" value="10"> <output id="ctTout" for="ctT"></output></label>
@@ -938,7 +974,7 @@
         <li><strong>Steps 5 to 7, 10, 12 and 13</strong> are university mathematics. They add up functions round loops in the complex plane, and they are the hardest part of the page.</li>
         <li><strong>Steps 15 and 16</strong> put the results together. You can enjoy the pictures in them without having followed all the working.</li>
       </ul>
-      <p>Green <b>Side journey</b> cards next to the text explain the tools, such as logarithms, complex numbers, integrals and the Γ function, in up to three short parts, most with their own pictures. They start from the beginning, but they are quick introductions, not a full course. A few theorems are quoted without proof.</p>
+      <p>Green <b>Side journey</b> cards next to the text explain the tools, such as logarithms, complex numbers, integrals and the Γ function, in up to four short parts, most with their own pictures. They start from the beginning, but they are quick introductions, not a full course. A few theorems are quoted without proof.</p>
       <p>You don't have to follow everything to reach the end. In a hard step, read the opening, try the picture, take the result on trust and go on. If you skip steps 5 to 7, come back to step 5 before step 10, because steps 10, 12 and 13 use its rule about loops.</p>
       <p>Every picture is live. Drag the sliders, press + and − to nudge the main control, and point at a curve (or tap it) to read off its values. The box under each picture says what to watch for. The number keys jump to a step (1 then 0 for step 10, and so on up to 1 then 6 for step 16), ← and → move between steps, and ? lists all the controls.</p>
       <h3>What is proved</h3>
@@ -1057,6 +1093,7 @@
       <h3>Only one way to carry on</h3>
       <p>The alternating series gives ζ at points where its own series does not add up. Is that a fair way to extend it, or just a trick? It is fair, because of the rigidity mentioned at the start. Complex functions that can be differentiated, called <em>analytic</em> functions, cannot bend freely: two of them that agree on any small patch agree everywhere both are defined.</p>
       <p>Both series give analytic functions. Analytic only means that the function has a derivative at each <span class="tex">s</span>, the same whichever direction <span class="tex">s</span> moves in. Each term <span class="tex">1/n^s = e^{-s\log n}</span> has one, by the usual rule for exponentials: <span class="tex">-\log n \cdot e^{-s\log n}</span>. A finite sum of terms has one too, because the derivatives just add. An infinite sum needs more care, but near any point where one of these series works, it settles <em>evenly</em>: add enough terms and the part left over is as small as you like for all nearby <span class="tex">s</span> at once. A theorem of Weierstrass, quoted here without proof, says that a limit reached evenly like this is analytic too. That covers ζ's own series for <span class="tex">\sigma &gt; 1</span> and η for <span class="tex">\sigma &gt; 0</span>.</p>
+      <a class="detour" href="#step-4-loops-2"><span class="tag">Side journey · part 2 of 4</span><b>What analytic means, in pictures</b><span>A derivative that is the same in every direction: small circles go to small circles, and a smooth function that fails the test.</span></a>
       <p>So ζ has only one analytic extension beyond <span class="tex">\sigma &gt; 1</span>, called its <em>analytic continuation</em>. Every route to it gives the same values, whether by the alternating series or by Riemann's own method in steps 5 and 6.</p>
       <a class="detour" href="#step-4-continuation-1"><span class="tag">Side journey · 2 parts</span><b>How a formula can reach where the series cannot</b><span>Analytic continuation with 1/(1 − z), and why ζ = η/(1 − 2¹⁻ˢ), with ζ(½) worked out.</span></a>
       <h3>So what is ζ?</h3>
@@ -1124,8 +1161,8 @@
       </ul>
       <p>The rest of this step covers the two things he needs: adding up round a loop, and powers of complex numbers.</p>
       <h3>Adding up round a loop</h3>
-      <p>A <em>contour integral</em> adds up <span class="tex">f(z)\,dz</span> along a path in the complex plane, in small steps <span class="tex">dz</span>. The one fact Riemann needs is about loops. Round a loop that encloses the point <span class="tex">a</span>, the total of <span class="tex">dz/(z - a)</span> is <span class="tex">2\pi i</span>; round a loop that misses <span class="tex">a</span>, it is 0. More generally, a loop integral ignores everything about a function except the places inside the loop where it blows up, its <em>poles</em>. A pole that looks like <span class="tex">c/(z - a)</span> adds <span class="tex">2\pi i\,c</span>, and nothing else counts. So a loop can be stretched or shrunk freely, and its total does not change, as long as it does not cross a pole. The first part of the contour journey works out the <span class="tex">2\pi i</span> and shows this in pictures.</p>
-      <a class="detour" href="#step-5-contour-1"><span class="tag">Side journey · part 1 of 2</span><b>The contour integral, in pictures</b><span>Adding up round a loop: the short calculation that gives 2πi, why the loop's shape does not matter, and why a loop that misses gives 0.</span></a>
+      <p>A <em>contour integral</em> adds up <span class="tex">f(z)\,dz</span> along a path in the complex plane, in small steps <span class="tex">dz</span>. The one fact Riemann needs is about loops. Round a loop that encloses the point <span class="tex">a</span>, the total of <span class="tex">dz/(z - a)</span> is <span class="tex">2\pi i</span>; round a loop that misses <span class="tex">a</span>, it is 0. More generally, a loop integral ignores everything about a function except the places inside the loop where it blows up, its <em>poles</em>. A pole that looks like <span class="tex">c/(z - a)</span> adds <span class="tex">2\pi i\,c</span>, and nothing else counts. So a loop can be stretched or shrunk freely, and its total does not change, as long as it does not cross a pole. The side journey below works out the <span class="tex">2\pi i</span>, then shows why a loop can be moved.</p>
+      <a class="detour" href="#step-5-loops-1"><span class="tag">Side journey · 4 parts</span><b>Loops, and why they can be moved</b><span>The short calculation that gives 2πi, what an analytic function is, why a loop with no pole inside gives 0, and why only the poles inside count.</span></a>
       <h3>Powers that turn as you go round</h3>
       <p>Riemann's integral contains the power <span class="tex">x^{s-1}</span>, and he needs it for complex <span class="tex">x</span>. A complex number with size <span class="tex">r</span> and angle <span class="tex">\theta</span> is <span class="tex">x = r\,e^{i\theta}</span> (Euler's formula, from the side journey in step 4). Its power is <span class="tex">x^a = r^a e^{ia\theta}</span>: the size goes to the power <span class="tex">a</span>, and the angle is multiplied by <span class="tex">a</span>. Now walk <span class="tex">x</span> once round 0. It comes back to where it started, but its angle has grown by <span class="tex">2\pi</span>, so <span class="tex">x^a</span> comes back multiplied by <span class="tex">e^{2\pi i a}</span>. Unless <span class="tex">a</span> is a whole number, that is not 1: the power does not return to its starting value. The figure shows a point <span class="tex">z</span> going once round 0 while <span class="tex">z^a</span> follows it.</p>
       <div class="slot" data-fig="turn/1"></div>
@@ -1316,7 +1353,7 @@
       <p>The figure shows this with <span class="tex">a = 1</span>, so the line is <span class="tex">\operatorname{Re} s = 1</span>. The loop is <span class="tex">2R</span> tall and <span class="tex">R</span> wide. The figure is there to show the other three sides of the rectangle fading away as <span class="tex">R</span> grows, which leaves the line with the whole total.</p>
       <p>The table counts the far side separately from the top and bottom, because they fade for different reasons. The blue shading is the size of <span class="tex">y^s</span>. Its direction is not shown, but it matters too: <span class="tex">y^s</span> turns as <span class="tex">y</span> or <span class="tex">R</span> changes, like the arrows in step 4. That is why the numbers for the other three sides can swing between positive and negative as they fade.</p>
       <div class="slot" data-fig="switch/1"></div>
-      <a class="detour" href="#step-10-contour-2"><span class="tag">Side journey · part 2 of 2</span><b>The contour integral, in pictures</b><span>The same integral plotted against y: a smooth curve that sharpens into a sudden step as the line gets longer.</span></a>
+      <a class="detour" href="#step-10-perron-1"><span class="tag">Side journey · 1 part</span><b>A step from an integral</b><span>The same integral plotted against y: a smooth curve that sharpens into a sudden step as the line gets longer.</span></a>
       <h3>From the switch to J(x)</h3>
       <p>Now use the switch to build <span class="tex">J(x)</span>. It should be on for the prime powers <span class="tex">q = p^k</span> below <span class="tex">x</span>, and off for those above. The switch is on when <span class="tex">y &gt; 1</span>, so take <span class="tex">y = x/q</span>, which is above 1 exactly when <span class="tex">q &lt; x</span>. Then <span class="tex">J(x)</span> is a sum over <em>all</em> the prime powers, each one's step height <span class="tex">1/k</span> multiplied by its own switch:</p>
       <div class="tex display">J(x) = \sum_{q = p^k} \frac1k \cdot \frac{1}{2\pi i}\int_{a-i\infty}^{a+i\infty} \left(\frac{x}{q}\right)^{\!s}\,\frac{ds}{s}.</div>
@@ -1884,10 +1921,10 @@
       <div class="tex display">\log x \;\ll\; \sqrt x \;\ll\; \sqrt x\log x \;\ll\; \frac{x}{\log x} \;\ll\; x,</div>
       <p>where <span class="tex">f \ll g</span> here means that <span class="tex">f/g \to 0</span>. The error bound <span class="tex">\sqrt x\log x</span> sits about halfway up the chart, far below the count of primes itself, about <span class="tex">x/\log x</span>: at <span class="tex">10^{24}</span> it is about three billionths of it. That is the sense in which RH says the primes are as regular as they could be (step 16 explains why): a zero of ζ with real part β above ½ would add an error of size about <span class="tex">x^\beta</span>, a steeper line on this chart.</p>
     </section>
-    <!-- Side journey: contour integrals -->
-    <section class="stop" data-stop="contour/1">
+    <!-- Side journey: loops -->
+    <section class="stop" data-stop="loops/1">
       <h2>1 · Adding up round a loop</h2>
-      <p>Steps 5, 6, 7, 10 and 12 use a tool from university mathematics, the <em>contour integral</em>. This journey gives the idea in pictures; the proofs are beyond school maths, and we say where.</p>
+      <p>Steps 5 to 7, 10, 12 and 13 use a tool from university mathematics, the <em>contour integral</em>. They need one rule about it: a loop can be moved without changing its total, as long as it does not cross a pole. This journey explains the rule. Part 1 works out the most important loop, part 2 says which functions the rule is about, and parts 3 and 4 show why it is true.</p>
       <p>A contour integral is a sum along a path in the complex plane. Walk the path in small steps <span class="tex">dz</span> (each a little arrow, a complex number), multiply each step by the value of the function there, and add up the results:</p>
       <div class="tex display">\oint f(z)\,dz \approx f(z_1)\,dz_1 + f(z_2)\,dz_2 + \cdots</div>
       <p>The key example is <span class="tex">f(z) = 1/z</span> on a circle round 0, of any radius <span class="tex">r</span>. Let the arrow from 0 to <span class="tex">z</span> turn through a small angle <span class="tex">d\theta</span>. Its tip moves a distance <span class="tex">r\,d\theta</span> along the circle, at right angles to the arrow. Multiplying by <span class="tex">i</span> is a turn through a right angle, so the step is <span class="tex">dz = i z\,d\theta</span>. Divide by <span class="tex">z</span>:</p>
@@ -1896,16 +1933,59 @@
       <div class="tex display">\oint \frac{dz}{z} = i \oint d\theta = 2\pi i.</div>
       <p>The radius has dropped out, so every circle round 0 gives the same total. For a circle round another point <span class="tex">a</span>, measure from <span class="tex">a</span> instead of from 0: the arrow is now <span class="tex">z - a</span>, the steps are the same, and the total of <span class="tex">dz/(z - a)</span> is <span class="tex">2\pi i</span> in the same way.</p>
       <p>The figure adds up <span class="tex">dz/z</span> round a circle whose centre you can move. It is there to show that 0 need not be at the centre: the total is still <span class="tex">2\pi i</span> while 0 is inside, and becomes 0 when 0 is outside.</p>
-      <div class="slot" data-fig="contour/1"></div>
+      <div class="slot" data-fig="loops/1"></div>
       <p><strong>Why the shape does not matter.</strong> On a loop that is not a circle round 0, each step can change the arrow's length <span class="tex">r</span> as well as its angle. The change in length adds a real part, <span class="tex">dr/r</span>:</p>
       <div class="tex display">\frac{dz}{z} = \frac{dr}{r} + i\,d\theta.</div>
       <p>The <span class="tex">dr/r</span> terms add up to the change in <span class="tex">\log r</span>. Once round, <span class="tex">r</span> is back where it started, so they add up to 0. The <span class="tex">d\theta</span> terms add up to the total turn of the arrow from 0. If the loop goes once round 0, that is a full turn, <span class="tex">2\pi</span>. If the loop misses 0, the arrow swings one way and then back again, and the total turn is 0.</p>
-      <p><strong>Other powers give nothing.</strong> For every whole number <span class="tex">n</span> except −1, <span class="tex">z^n\,dz</span> is the small change in <span class="tex">z^{n+1}/(n+1)</span>. Once round, that is back where it started, so <span class="tex">\oint z^n\,dz = 0</span>. Only <span class="tex">n = -1</span> is different, because there the formula would divide by 0. So a loop integral ignores everything about a function except how it blows up inside the loop, at its poles. This is <em>Cauchy's residue theorem</em> (1825 to 1831): a loop picks out exactly the poles it encloses, each with a weight called its <em>residue</em>. Proving it for every function needs the calculus of complex functions.</p>
+      <p><strong>Other powers give nothing.</strong> For every whole number <span class="tex">n</span> except −1, <span class="tex">z^n\,dz</span> is the small change in <span class="tex">z^{n+1}/(n+1)</span>. Once round, that is back where it started, so <span class="tex">\oint z^n\,dz = 0</span>. Only <span class="tex">n = -1</span> is different, because there the formula would divide by 0. (When <span class="tex">n</span> is negative the loop must keep away from 0, where <span class="tex">z^n</span> blows up.)</p>
+      <p>These are all particular functions, with a formula for the running total. Most functions do not come with one. The rest of this journey shows why the same thing happens for all of them.</p>
     </section>
-    <section class="stop" data-stop="contour/2">
-      <h2>2 · A step from an integral</h2>
+    <section class="stop" data-stop="loops/2">
+      <h2>2 · Analytic functions</h2>
+      <p>Step 4 can carry ζ on in only one way, and step 5 can move a loop without changing its total. Both work because the functions are <em>analytic</em>. A function is analytic in a region if it has a derivative at every point there. That sounds mild, but for complex numbers it asks for a lot.</p>
+      <p><strong>One number for every direction.</strong> For an ordinary function, the derivative says how much the value changes for a small step: a step <span class="tex">h</span> from <span class="tex">a</span> changes <span class="tex">f</span> by about <span class="tex">f'(a)\,h</span>. The same is asked here, but in the plane the step can go in any direction, and one complex number <span class="tex">f'(a)</span> has to work for all of them:</p>
+      <div class="tex display">f(a + h) \approx f(a) + f'(a)\,h.</div>
+      <p>The error must be tiny even compared with <span class="tex">h</span>, once <span class="tex">h</span> is small enough. Multiplying by a complex number stretches and turns (the complex numbers journey of step 4 shows this). So near <span class="tex">a</span> the function stretches every small step by the same amount and turns it by the same angle. A small circle of steps goes to a small circle. It is never squashed or turned over. (If <span class="tex">f'(a)</span> happens to be 0, there is no circle, only the tiny error.)</p>
+      <p><strong>One that passes.</strong> For <span class="tex">f(z) = z^2</span>,</p>
+      <div class="tex display">(a + h)^2 = a^2 + 2a\,h + h^2.</div>
+      <p>The change is <span class="tex">2a\,h</span>, apart from <span class="tex">h^2</span>, which is tiny compared with <span class="tex">h</span>. So the derivative is <span class="tex">2a</span>, the same in every direction.</p>
+      <p><strong>One that fails.</strong> Let <span class="tex">f(z) = \bar z</span>, the mirror image of <span class="tex">z</span> in the real axis. A step to the right stays as it is: it is multiplied by 1. A step up becomes a step down: it is multiplied by −1. No single number does both, so <span class="tex">\bar z</span> has no derivative anywhere, although it is perfectly smooth to look at.</p>
+      <p>The figure tests this. On the left are eight small steps of equal length from a point <span class="tex">a</span>, and on the right are the changes in <span class="tex">f</span> that they make, starting from <span class="tex">f(a)</span>. Both are magnified by the same amount. The dashed circle on the right is a copy of the circle on the left, to show how much the steps have been stretched or shrunk. The left picture is always centred on <span class="tex">a</span>, so when you move <span class="tex">a</span> its arrows keep their directions, and what changes is the picture on the right. (The zoom adjusts so that both fit.) The figure is there to show whether one stretch and one turn fit all eight. Make the steps smaller, and for <span class="tex">z^2</span> and <span class="tex">1/z</span> the shape on the right becomes a circle, with the colours in the same order. For <span class="tex">\bar z</span> the colours go round the other way, however small the steps are.</p>
+      <div class="slot" data-fig="loops/2"></div>
+      <p><strong>Where they come from.</strong> The usual rules for derivatives still work, with the same algebra. So powers, <span class="tex">e^z</span>, and anything made from them by adding, multiplying and dividing are analytic, except where they divide by 0. The function <span class="tex">1/z</span>, for example, is analytic everywhere but at 0, where it has a pole. A power like <span class="tex">z^{1/2}</span>, or <span class="tex">\log z</span>, needs a cut as well (step 5 explains cuts), and is analytic away from it.</p>
+    </section>
+    <section class="stop" data-stop="loops/3">
+      <h2>3 · A loop with no pole inside</h2>
+      <p>Take a loop, and a function that is analytic on it and everywhere inside it. The total of <span class="tex">f(z)\,dz</span> round the loop is 0. This is <em>Cauchy's theorem</em>, and here is why it is true.</p>
+      <p><strong>One tiny square.</strong> Let the loop be a square with sides of length <span class="tex">d</span>, with <span class="tex">a</span> at its centre. By part 2, inside it</p>
+      <div class="tex display">f(z) = f(a) + f'(a)\,(z - a) + \text{an error}.</div>
+      <p>The first two pieces are just a constant and a multiple of <span class="tex">z - a</span>, and part 1 shows that such powers add up to 0 round a loop. Only the error is left. It is tiny compared with <span class="tex">z - a</span>: at most <span class="tex">\varepsilon\,|z - a|</span>, where <span class="tex">\varepsilon</span> can be made as small as we like by taking the square small enough. On the square <span class="tex">|z - a|</span> is less than <span class="tex">d</span>, and the way round has length <span class="tex">4d</span>. So the total is at most <span class="tex">4\varepsilon d^2</span>, which is <span class="tex">4\varepsilon</span> times the area of the square.</p>
+      <p><strong>Many squares make a loop.</strong> Now fill the inside of a big loop with tiny squares, and go round every one of them anticlockwise. Each edge between two neighbours is walked twice, once in each direction, so it cancels. Only the outside edges are left, and together they are the big loop. So the big loop's total is the sum of the small ones, however many there are.</p>
+      <p>Add up the bounds: the big loop's total is at most <span class="tex">4\varepsilon</span> times the whole area. The area stays the same as the squares shrink, but <span class="tex">\varepsilon</span> goes to 0. So the total is smaller than any number you can name, and it must be 0.</p>
+      <p>The figure fills a square loop with smaller squares, and writes in each one its own total. It is there to show that the small totals always add up to the big one, and what each kind of function puts in them. For <span class="tex">z^2</span> they are all 0. For <span class="tex">\bar z</span>, which is not analytic, every square adds <span class="tex">2i</span> times its area, and shrinking the squares does not help. For <span class="tex">1/z</span> every square gives 0 except the one with the pole in it, which gives <span class="tex">2\pi i</span>.</p>
+      <div class="slot" data-fig="loops/3"></div>
+      <p>Two points are passed over here. One <span class="tex">\varepsilon</span> has to serve for all the squares at once, which Édouard Goursat showed how to arrange. And a curved loop cuts through some of the squares at its edge; those pieces need the same argument with a little more care.</p>
+    </section>
+    <section class="stop" data-stop="loops/4">
+      <h2>4 · Moving a loop</h2>
+      <p>Part 3 is about a loop with no pole inside. This part uses it to show what happens when there are some.</p>
+      <p><strong>Two loops, one inside the other.</strong> Suppose that <span class="tex">f</span> is analytic everywhere between them. Fill the space between with tiny squares, as in part 3. All the inner edges cancel, and the total is 0. This time two sets of edges are left: the outer loop, walked anticlockwise, and the inner loop, walked clockwise. Walking a path backwards changes the sign of its total. So</p>
+      <div class="tex display">\oint_{\text{outer}} f(z)\,dz - \oint_{\text{inner}} f(z)\,dz = 0,</div>
+      <p>and the two loops have the same total. It does not matter what the function does inside the inner loop, because no square went there. So a loop can be pushed, stretched or shrunk in any way, as long as it does not cross a point where <span class="tex">f</span> is not analytic: a pole, or a cut.</p>
+      <p><strong>Two paths with the same ends.</strong> The same goes for a path that is not a loop. Go along one path, and back along the other. That is a loop, and if there is no pole or cut inside it, its total is 0. So the two paths have the same total. Step 12 uses this to bend a line.</p>
+      <p><strong>What each pole adds.</strong> Now take a loop with several poles inside. Shrink it until it is a tiny circle round each pole, joined by thin corridors. Each corridor is walked both ways, so it cancels, and the total is the sum over the circles. Close to a pole at <span class="tex">a</span>, a function is <span class="tex">c/(z - a)</span>, perhaps with higher powers of <span class="tex">1/(z - a)</span>, plus something analytic. By part 1 the higher powers give 0, and by part 3 so does the analytic part. What is left is <span class="tex">2\pi i\,c</span>. The number <span class="tex">c</span> is called the <em>residue</em> of the pole, and</p>
+      <div class="tex display">\oint f(z)\,dz = 2\pi i \times (\text{the sum of the residues inside}).</div>
+      <p>This is <em>Cauchy's residue theorem</em> (1825 to 1831), the rule about loops in step 5.</p>
+      <p><strong>Which poles, not how many.</strong> The total stays the same as long as the same poles are inside. Keeping only their number the same is not enough, because different poles can have different residues. The figure has two poles, with</p>
+      <div class="tex display">f(z) = \frac{1}{z + 1} + \frac{2}{z - 1}.</div>
+      <p>The residue is 1 at <span class="tex">z = -1</span> and 2 at <span class="tex">z = 1</span>. Move the loop, change its size and bend it out of shape. The total is added up afresh each time, in small steps, and it changes only when the loop crosses a pole. A loop round −1 alone gives <span class="tex">2\pi i</span>, and one round 1 alone gives <span class="tex">4\pi i</span>, though each has one pole inside.</p>
+      <div class="slot" data-fig="loops/4"></div>
+    </section>
+    <!-- Side journey: step 10's switch, with the line cut off -->
+    <section class="stop" data-stop="perron/1">
+      <h2>1 · The line cut off</h2>
       <p>Step 10 says that the integral of <span class="tex">y^s/s</span> up a line <span class="tex">\operatorname{Re} s = a</span>, divided by <span class="tex">2\pi i</span>, is 1 when <span class="tex">y &gt; 1</span> and 0 when <span class="tex">y &lt; 1</span>. That is for an endless line. This part cuts the line off at <span class="tex">a - iT</span> and <span class="tex">a + iT</span>, and plots the result against <span class="tex">y</span>. The curve is smooth for every <span class="tex">T</span>, and the figure shows it sharpening into a step as <span class="tex">T</span> grows.</p>
-      <div class="slot" data-fig="contour/2"></div>
+      <div class="slot" data-fig="perron/1"></div>
       <p><strong>How Riemann uses it.</strong> <span class="tex">\log\zeta(s)</span> is a sum of terms <span class="tex">\tfrac1k p^{-ks}</span>, and <span class="tex">x^s p^{-ks} = (x/p^k)^s</span>. So each term of <span class="tex">\frac{1}{2\pi i}\int \log\zeta(s)\,x^s\,\frac{ds}{s}</span> is a step of height <span class="tex">1/k</span> at <span class="tex">x = p^k</span>: all of them together make the staircase <span class="tex">J(x)</span>. The halfway value at the step is why Riemann's formulas take the midpoint at each jump.</p>
     </section>
     <!-- Side journey: geometric series -->
@@ -2061,7 +2141,7 @@
       <p>The turns on the legs are the same as in step 6, so together the legs give <span class="tex">-2i\sin(\pi s)\,I_\delta(s)</span>. The circle must make up exactly for the two stretches next to 0 that the legs miss.</p>
       <p><strong>Above σ = 1.</strong> As <span class="tex">\delta</span> shrinks, the circle's share, at most about <span class="tex">2\pi\,\delta^{\sigma-1}</span>, goes to 0, and <span class="tex">I_\delta(s)</span> goes to <span class="tex">I(s)</span>. That is the result of step 6.</p>
       <p><strong>Below σ = 1.</strong> Now the circle's share grows as <span class="tex">\delta</span> shrinks, and so does <span class="tex">I_\delta(s)</span>, which has no finite limit. The two growths cancel.</p>
-      <p><strong>Why the total never moves.</strong> Two loops with different circles differ by a loop round the ring between the circles. That ring contains no pole (the nearest are at <span class="tex">\pm 2\pi i</span>), so by the contour journey it adds 0. This holds for every <span class="tex">s</span>, which is why the loop gives one definite number even where the first integral fails.</p>
+      <p><strong>Why the total never moves.</strong> Two loops with different circles differ by a loop round the ring between the circles. That ring contains no pole (the nearest are at <span class="tex">\pm 2\pi i</span>), so it adds 0 (part 3 of the side journey about loops, in step 5). This holds for every <span class="tex">s</span>, which is why the loop gives one definite number even where the first integral fails.</p>
     </section>
     <section class="stop" data-stop="checks/2">
       <h2>2 · The choice of angle</h2>

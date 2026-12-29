@@ -228,6 +228,7 @@
     'gamma-4': { id: 'reflect', stop: 1 }, 'gamma-5': { id: 'reflect', stop: 2 },
     'geometric-4': { id: 'logseries', stop: 1 }, 'contour-4': { id: 'bend', stop: 1 },
     'pieces-3': { id: 'bend', stop: 1 }, 'pieces-4': { id: 'bend', stop: 3 },
+    'contour-1': { id: 'loops', stop: 1 }, 'contour-2': { id: 'perron', stop: 1 },
     'contour-3': { id: '' }, 'product-4': { id: '' },
   };
   const IN_STEP_12 = ['contour-3', 'contour-4', 'product-4'];

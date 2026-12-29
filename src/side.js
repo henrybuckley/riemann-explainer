@@ -30,6 +30,11 @@
 //   gamma(z), gammaReal(s)  the Gamma function; gammaIntegral(s): Euler's integral, for s > 0
 //   PI_POWERS[k] = pi(10^k) for k <= 24; schoenfeld(x) = sqrt(x) log x / 8 pi, the RH bound
 //   loopTotal(f, centre, r, u)   the integral of f(z) dz round a circle (u = share of the way round)
+//   LOOP_F                 three functions for the loops journey: sq = z^2, inv = 1/z, bar = conj(z)
+//   stepRatio(kind, a, h)  (f(a + h) - f(a)) / h: for an analytic f nearly the same in every direction of h
+//   rectLoop(kind, x0, y0, side)   the integral of f round a square, anticlockwise, exactly
+//   bentLoop(c, r, wobble) a loop round c on the real axis, a circle for wobble = 0: t -> {z, dz/dt}
+//   twoPoles(loop)         the integral of 1/(z + 1) + 2/(z - 1) round such a loop, added up in steps
 //   perron(x, T, c)        (1/2 pi i) integral of x^s/s ds from c - iT to c + iT: a step at x = 1
 //   switchLoop(y, R)      that line closed into a loop: the line, the top and bottom, the far side, and the total
 //   gibbsPeak(N)           its first peak after the jump at 0: {x, y}, y -> 1.17898 (Gibbs)
@@ -351,6 +356,48 @@
     }
     return total;
   }
+  const LOOP_F = {
+    sq: (z) => cMul(z, z),
+    inv: (z) => cPowInt(z, -1),
+    bar: (z) => [z[0], -z[1]],
+  };
+  function stepRatio(kind, a, step) {
+    const f = LOOP_F[kind], p = f(cAdd(a, step)), q = f(a);
+    return cMul([p[0] - q[0], p[1] - q[1]], cPowInt(step, -1));
+  }
+  // One side at a time. For 1/z a side adds the change in log z: the angle turned along a straight
+  // side that misses 0 is always less than half a turn, so it can be read off from the two ends.
+  function rectLoop(kind, x0, y0, side) {
+    const c = [[x0, y0], [x0 + side, y0], [x0 + side, y0 + side], [x0, y0 + side]];
+    let total = [0, 0];
+    for (let k = 0; k < 4; k++) {
+      const p = c[k], q = c[(k + 1) % 4];
+      if (kind === 'inv') {
+        const v = polar(cMul(q, cPowInt(p, -1)));
+        total = cAdd(total, [Math.log(v[0]), v[1]]);
+      } else if (kind === 'bar') { // conj(z) is linear along a side, so its middle value is exact
+        total = cAdd(total, cMul([(p[0] + q[0]) / 2, -(p[1] + q[1]) / 2], [q[0] - p[0], q[1] - p[1]]));
+      } else {
+        const u = cPowInt(p, 3), v = cPowInt(q, 3);
+        total = cAdd(total, [(v[0] - u[0]) / 3, (v[1] - u[1]) / 3]);
+      }
+    }
+    return total;
+  }
+  const bentLoop = (c, r, wobble) => (t) => {
+    const R = r * (1 + 0.35 * wobble * Math.cos(3 * t)), dR = -1.05 * r * wobble * Math.sin(3 * t);
+    return { z: [c + R * Math.cos(t), R * Math.sin(t)], d: [dR * Math.cos(t) - R * Math.sin(t), dR * Math.sin(t) + R * Math.cos(t)] };
+  };
+  function twoPoles(loop, n = 6000) {
+    let total = [0, 0];
+    const dt = 2 * Math.PI / n;
+    for (let k = 0; k < n; k++) {
+      const { z, d } = loop((k + 0.5) * dt);
+      const u = cPowInt([z[0] + 1, z[1]], -1), v = cPowInt([z[0] - 1, z[1]], -1);
+      total = cAdd(total, cMul([u[0] + 2 * v[0], u[1] + 2 * v[1]], [d[0] * dt, d[1] * dt]));
+    }
+    return total;
+  }
   // Perron: (1/2 pi i) times the integral of x^s / s ds up the line Re s = c from c - iT to c + iT.
   // By symmetry it is (1/pi) times the integral over 0..T of Re(x^(c+it) / (c+it)) dt.
   // It tends to 1 for x > 1, 0 for x < 1, and 1/2 at x = 1.
@@ -508,7 +555,7 @@
     rebuildJ,
     negPow, cutAngle, hankelPieces, zetaFromLoop, polePair, reflectionLoop,
     splits, factorTree, treeLeaves, isHilbert, hilbertPrime, hilbertFactorisations, extendedEuclid,
-    loopTotal, perron, switchLoop,
+    LOOP_F, stepRatio, rectLoop, bentLoop, twoPoles, loopTotal, perron, switchLoop,
     PI_POWERS, schoenfeld,
     gamma, gammaReal, gammaIntegral,
     rectangleSum, areaUnderInvLog,

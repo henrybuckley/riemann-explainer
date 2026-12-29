@@ -34,9 +34,13 @@
       title: '“~” and error bounds',
       stops: ['What “~” means', '“At most a constant times √x log x”', 'Comparing growth on a log chart'],
     },
-    contour: {
-      title: 'The contour integral, in pictures',
-      stops: ['Adding up round a loop', 'A step from an integral'],
+    loops: {
+      title: 'Loops, and why they can be moved',
+      stops: ['Adding up round a loop', 'Analytic functions', 'A loop with no pole inside', 'Moving a loop'],
+    },
+    perron: {
+      title: 'A step from an integral',
+      stops: ['The line cut off'],
     },
     pieces: {
       title: 'The explicit formula: the details',
@@ -123,6 +127,7 @@
     miZ: 1, miV: 0,
    
     szK: 6, szC: -1, szK3: 12,
+    loF: 'sq', loH: 0.6, loA: 0.5, loG: 'sq', loN: 3, loC: -1, loR: 0.8, loW: 0,
     ctA: 0, ctU: 0.6, ctT: 10, ctB: 0, ctR: 0, ctF: 100,
     geN: 3, geR: 0.5, geP: 2, geS: 1, geQ: 0.8, geM: 3,
     roots: [[1.2, 0], [-0.6, 1], [-0.6, -1]], drag: null, prN: 2, prK: 3, prTail: false,
@@ -205,7 +210,9 @@
     num('szK', 'szK'); num('szC', 'szC'); num('szK3', 'szK3');
     document.querySelectorAll('[data-szc]').forEach((b) => b.addEventListener('click', () => { js.szC = Number(b.dataset.szc); $('szC').value = js.szC; h.redraw(); }));
     for (const id of ['cs1', 'cs2', 'cs3']) h.track(id);
-    // Contour integrals.
+    // Loops, and the line of step 10 cut off.
+    radio('loF', 'loF', String); num('loH', 'loH'); num('loA', 'loA'); radio('loG', 'loG', String); num('loN', 'loN');
+    num('loC', 'loC'); num('loR', 'loR'); num('loW', 'loW');
     num('ctA', 'ctA'); num('ctU', 'ctU'); num('ctT', 'ctT'); num('ctB', 'ctB'); num('ctR', 'ctR'); num('ctF', 'ctF');
     for (const id of ['cct1', 'cct2']) h.track(id);
     // Geometric series.
@@ -2041,8 +2048,8 @@
     h.$('rs3').innerHTML = `x = 10<sup>${L.toFixed(1)}</sup>: ${vals.join('; ')}. The error bound is <b>${sci(Math.sqrt(x) * Math.log(x) ** 2 / x, 2)}</b> times x / log x.`;
   }
 
-  // =================================================================== contour
-  function contour1() {
+  // =================================================================== loops
+  function loops1() {
     const a = js.ctA, u = js.ctU, inv = (z) => S.cPowInt(z, -1);
     setOut('ctAout', h.minus(a.toFixed(1))); setOut('ctUout', `${Math.round(u * 100)}%`);
     const { ctx, w, h: ht } = G.prepare(h.$('cct1'));
@@ -2093,8 +2100,122 @@
       (u === 1 ? (inside ? `, which is 2πi = ${(2 * Math.PI).toFixed(3)}i.` : Math.abs(Math.abs(a) - 1) < 1e-9 ? '.' : ': everything cancelled.') : '.');
   }
 
+  const LO_NAME = { sq: 'z²', inv: '1/z', bar: 'z̄' };
+  // Part 2: eight steps from a, and what the function makes of them, both in units of one step.
+  function loops2() {
+    const kind = js.loF, a = [js.loA, 1], q = js.loH;
+    setOut('loHout', q.toFixed(2)); setOut('loAout', h.minus(js.loA.toFixed(1)));
+    const { ctx, w, h: ht } = G.prepare(h.$('clo2'));
+    const wide = w >= 620;
+    const side = wide ? Math.min(ht - 34, (w - 100) / 2) : Math.min(w - 50, (ht - 64) / 2);
+    const L = wide ? { left: 32, top: 8 } : { left: (w - side) / 2 + 12, top: 8 };
+    L.right = L.left + side; L.bottom = L.top + side;
+    const B = wide ? { left: w - 12 - side, top: 8 } : { left: L.left, top: L.bottom + 32 };
+    B.right = B.left + side; B.bottom = B.top + side;
+    const image = (t) => S.cMul(S.stepRatio(kind, a, S.fromPolar(q, t)), S.fromPolar(1, t));
+    const curve = Array.from({ length: 181 }, (_, i) => image(i * Math.PI / 90));
+    const W = Math.max(wide ? 1.5 : 2.1, (wide ? 1.2 : 1.6) * Math.max(...curve.map((p) => Math.hypot(...p))));
+    // No axes: the pictures are centred on a and f(a), not on 0, and drawn to the same scale.
+    [[L, (t) => S.fromPolar(1, t), 'eight steps from a', 'a'], [B, image, `what ${LO_NAME[kind]} does to them`, 'f(a)']].forEach(([box, f, name, centre]) => {
+      const m = { X: (x) => box.left + side * (x + W) / (2 * W), Y: (y) => box.bottom - side * (y + W) / (2 * W) };
+      ctx.save(); G.clip(ctx, box);
+      ctx.strokeStyle = INK.edge; ctx.lineWidth = 1; ctx.strokeRect(box.left + 0.5, box.top + 0.5, side - 1, side - 1);
+      if (box === B) { ctx.strokeStyle = INK.muted; ctx.setLineDash([4, 5]); ctx.beginPath(); ctx.arc(m.X(0), m.Y(0), m.X(1) - m.X(0), 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]); }
+      ctx.strokeStyle = INK.muted; ctx.beginPath();
+      for (let i = 0; i <= 180; i++) { const p = f(i * Math.PI / 90); if (i) ctx.lineTo(m.X(p[0]), m.Y(p[1])); else ctx.moveTo(m.X(p[0]), m.Y(p[1])); }
+      ctx.stroke();
+      for (let k = 0; k < 8; k++) {
+        const p = f(k * Math.PI / 4), colour = `hsl(${k * 45} 85% 68%)`;
+        arrow(ctx, m.X(0), m.Y(0), m.X(p[0]), m.Y(p[1]), colour, 2.2);
+        if (k === 0 || k === 2) {
+          const d = Math.hypot(...p) || 1;
+          text(ctx, k ? 'up' : 'right', m.X(p[0]) + 14 * p[0] / d, m.Y(p[1]) - 14 * p[1] / d, colour, p[0] / d > 0.4 ? 'left' : p[0] / d < -0.4 ? 'right' : 'center', 'middle');
+        }
+      }
+      // the centre, named in the gap between two arrows, or, if that is too small, outside the shape on the side away from right and up
+      dot(ctx, m.X(0), m.Y(0), INK.text, 4.5);
+      const g = f(-Math.PI / 8), gl = Math.hypot(...g) || 1, off = box === B ? 46 : 32, small = gl * (m.X(1) - m.X(0)) < off + 22;
+      const e = f(9 * Math.PI / 8), el = Math.hypot(...e) || 1, out = el * (m.X(1) - m.X(0)) + (box === B ? 24 : 16);
+      const gx = m.X(0) + (small ? out * e[0] / el : off * g[0] / gl), gy = m.Y(0) - (small ? out * e[1] / el : off * g[1] / gl);
+      if (small) { ctx.strokeStyle = INK.text; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(m.X(0), m.Y(0)); ctx.lineTo(gx, gy); ctx.stroke(); }
+      ctx.font = '600 14px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.strokeStyle = '#171a23'; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.strokeText(centre, gx, gy);
+      ctx.fillStyle = INK.text; ctx.fillText(centre, gx, gy);
+      ctx.restore();
+      text(ctx, name, box.left + 8, box.top + 16, INK.muted);
+      // the values, in the corner, where no arrow reaches
+      const v = box === B ? S.LOOP_F[kind](a) : a, exact = v.every((x) => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9);
+      text(ctx, `${centre} ${exact ? '=' : '≈'} ${cText(v, 2)}`, box.left + 8, box.bottom - (wide ? 12 : 6), INK.text, 'left', 'alphabetic', '600 14px system-ui, sans-serif');
+    });
+    const right = S.stepRatio(kind, a, [q, 0]), up = S.stepRatio(kind, a, [0, q]);
+    const limit = kind === 'sq' ? [2 * a[0], 2 * a[1]] : S.cMul([-1, 0], S.cPowInt(a, -2));
+    h.$('rlo2').innerHTML = `a = ${cText(a, 1)}, steps of length ${q.toFixed(2)}. The step right is multiplied by <b>${cText(right, 3)}</b>, and the step up by <b>${cText(up, 3)}</b>. ` +
+      (kind === 'bar' ? 'These differ for every size of step, so there is no derivative.' : `As the steps shrink, both tend to the derivative, ${kind === 'sq' ? '2a' : '−1/a²'} = ${cText(limit, 3)}.`);
+  }
+
+  // Part 3: a square loop of side 2 filled with n x n squares. Its corner is chosen so that 0 is never on an edge.
+  const LO_X0 = -0.9, LO_SIDE = 2;
+  const imOnly = (v) => (Math.abs(v) < 5e-10 ? '0' : `${h.minus(String(Number(v.toFixed(2))))}i`);
+  function loops3() {
+    const kind = js.loG, n = js.loN, d = LO_SIDE / n;
+    setOut('loNout', String(n));
+    const { ctx, w, h: ht } = G.prepare(h.$('clo3'));
+    const box = planeBox(w, ht), lo = LO_X0 - 0.3, hi = LO_X0 + LO_SIDE + 0.3;
+    const m = G.axes(ctx, box, lo, hi, lo, hi, { xTicks: [-1, -0.5, 0, 0.5, 1], yTicks: [-1, -0.5, 0, 0.5, 1], yFormat: (v) => (v === 0 ? '0' : `${h.minus(String(v))}i`) });
+    const px = m.X(d) - m.X(0), gap = n > 1 ? Math.min(7, px * 0.09) : 0;
+    let total = [0, 0], notZero = 0;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const x = LO_X0 + i * d, y = LO_X0 + j * d, v = S.rectLoop(kind, x, y, d), some = Math.hypot(...v) > 1e-9;
+      total = S.cAdd(total, v); if (some) notZero++;
+      const X0 = m.X(x) + gap, X1 = m.X(x + d) - gap, Y0 = m.Y(y) - gap, Y1 = m.Y(y + d) + gap;
+      if (some) { ctx.fillStyle = '#f0a35e22'; ctx.fillRect(X0, Y1, X1 - X0, Y0 - Y1); }
+      if (n > 1) [[X0, Y0, X1, Y0], [X1, Y0, X1, Y1], [X1, Y1, X0, Y1], [X0, Y1, X0, Y0]].forEach(([a, b, c, e]) => {
+        const a1 = a + (c - a) * 0.12, b1 = b + (e - b) * 0.12;
+        arrow(ctx, a1, b1, c - (c - a) * 0.12, e - (e - b) * 0.12, '#96a0b2aa', 1.2);
+      });
+      // the total sits above the middle, clear of the pole's cross
+      text(ctx, imOnly(v[1]), (X0 + X1) / 2, (Y0 + Y1) / 2 - (n === 1 ? px * 0.2 : 0), some ? INK.smooth : INK.muted, 'center', 'middle', px > 60 ? '600 14px system-ui, sans-serif' : px > 40 ? '11px system-ui, sans-serif' : '9px system-ui, sans-serif');
+    }
+    const a = m.X(LO_X0), b = m.X(LO_X0 + LO_SIDE), c = m.Y(LO_X0), e = m.Y(LO_X0 + LO_SIDE);
+    [[a, c, b, c], [b, c, b, e], [b, e, a, e], [a, e, a, c]].forEach((q) => arrow(ctx, ...q, INK.accent, 2.6));
+    if (kind === 'inv') crossMark(ctx, m.X(0), m.Y(0));
+    h.$('rlo3').innerHTML = `f(z) = ${LO_NAME[kind]}. ${n === 1 ? 'The big loop on its own' : `The ${n * n} small squares add up to`}${n === 1 ? ': ' : ' '}<b>${imOnly(total[1])}</b>${n === 1 ? '.' : ', the total round the big loop.'} ` +
+      (kind === 'sq' ? 'Every square gives 0.' : kind === 'bar' ? `Each square gives 2i × its area${n > 1 ? `, ${imOnly(2 * d * d)}` : ''}.` : n > 1 ? 'Only the square with the pole in it (the cross) gives anything: 2πi.' : 'The pole (the cross) is inside, so this is 2πi.');
+  }
+
+  // Part 4: a loop to push about, among poles with residues 1 (at −1) and 2 (at 1).
+  function loops4() {
+    const c = js.loC, r = js.loR, wob = js.loW / 100, loop = S.bentLoop(c, r, wob);
+    setOut('loCout', h.minus(c.toFixed(1))); setOut('loRout', r.toFixed(1)); setOut('loWout', `${js.loW}%`);
+    const { ctx, w, h: ht } = G.prepare(h.$('clo4'));
+    const unit = Math.min((w - 50) / 10.4, (ht - 32) / 6.8), cx = (w + 24) / 2, hw = Math.min(5.2, (w - 50) / 2 / unit), hh = (ht - 32) / 2 / unit;
+    const box = { left: cx - hw * unit, right: cx + hw * unit, top: 8, bottom: 8 + 2 * hh * unit };
+    const m = G.axes(ctx, box, -hw, hw, -hh, hh, { xTicks: [-4, -2, -1, 0, 1, 2, 4], yTicks: [-2, 0, 2], yFormat: (v) => (v === 0 ? '0' : `${h.minus(String(v))}i`) });
+    ctx.save(); G.clip(ctx, box);
+    ctx.beginPath();
+    for (let i = 0; i <= 360; i++) { const { z } = loop(i * Math.PI / 180); if (i) ctx.lineTo(m.X(z[0]), m.Y(z[1])); else ctx.moveTo(m.X(z[0]), m.Y(z[1])); }
+    ctx.closePath(); ctx.fillStyle = '#7aa7ff1c'; ctx.fill(); ctx.strokeStyle = INK.accent; ctx.lineWidth = 2.5; ctx.stroke();
+    for (const t of [0.9, 3, 5.1]) { // which way round
+      const p = loop(t).z, q = loop(t + 0.02).z, s = Math.hypot(m.X(q[0]) - m.X(p[0]), m.Y(q[1]) - m.Y(p[1])) || 1;
+      const ux = (m.X(q[0]) - m.X(p[0])) / s, uy = (m.Y(q[1]) - m.Y(p[1])) / s;
+      arrow(ctx, m.X(p[0]) - 12 * ux, m.Y(p[1]) - 12 * uy, m.X(p[0]) + 12 * ux, m.Y(p[1]) + 12 * uy, INK.accent, 2.5);
+    }
+    const where = [[-1, 1], [1, 2]].map(([p, res]) => {
+      const edge = Math.hypot(...loop(p >= c ? 0 : Math.PI).z.map((v, i) => v - (i ? 0 : c))), gap = edge - Math.abs(p - c);
+      return { p, res, on: Math.abs(gap) < 0.005, inside: gap > 0 };
+    });
+    for (const q of where) {
+      crossMark(ctx, m.X(q.p), m.Y(0));
+      text(ctx, `residue ${q.res}`, m.X(q.p), m.Y(0) + 24, q.inside && !q.on ? INK.smooth : INK.muted, 'center');
+    }
+    ctx.restore();
+    const hit = where.find((q) => q.on), sum = where.reduce((s, q) => s + (q.inside ? q.res : 0), 0), names = where.filter((q) => q.inside).map((q) => h.minus(String(q.p)));
+    h.$('rlo4').innerHTML = hit ? `The loop goes through the pole at ${h.minus(String(hit.p))}, where f blows up, so there is no total. Move it a little.`
+      : `Inside the loop: <b>${names.length ? (names.length > 1 ? 'both poles' : `the pole at ${names[0]}`) : 'no pole'}</b>. The total, added up in small steps, is <b>${cText(S.twoPoles(loop), 3)}</b>` + (sum ? `, which is 2πi × ${sum}.` : '.');
+  }
+
   const ctCache = { key: '' };
-  function contour2() {
+  function perron1() {
     const T = js.ctT;
     setOut('ctTout', String(T));
     const { ctx, w, h: ht } = G.prepare(h.$('cct2'));
@@ -2910,7 +3031,7 @@
     'powers/1': powers1, 'layers/1': layers1, 'switch/1': switch1, 'rebuild/1': rebuild1, 'terms/1': terms1, 'fold/1': fold1,
     'turn/1': turn1, 'cut/1': cut1, 'keyhole/1': keyhole1, 'pushout/1': pushout1,
     'integral/1': integral1, 'integral/2': integral2,
-    'contour/1': contour1, 'contour/2': contour2, 'bend/1': bend1,
+    'loops/1': loops1, 'loops/2': loops2, 'loops/3': loops3, 'loops/4': loops4, 'perron/1': perron1, 'bend/1': bend1,
     'sizes/1': sizes1, 'sizes/2': sizes2, 'sizes/3': sizes3,
     'gamma/1': gamma1, 'gamma/2': gamma2, 'gamma/3': gamma3, 'reflect/1': reflect1, 'reflect/2': reflect2,
     'area/1': area1, 'area/2': area2,
@@ -3034,7 +3155,16 @@
       case 'sizes/2': return Math.abs(js.szC + 1.40024) < 0.006 ? 'With Schoenfeld\'s constant 1/(8π) every error from 10⁴ on lies under the pink line. The line and the dots rise together at the same slope: the error grows like √x log x, no faster.'
         : 'Changing C only slides the pink line up or down; its slope, set by √x log x, stays the same. Find the smallest C that keeps the dots from 10⁴ on underneath, or press 1/(8π).';
       case 'sizes/3': return 'Straight lines are powers: x climbs at slope 1, √x at slope ½. The log factors bend them only slightly. The gap between the blue count of primes and the pink error bound keeps widening: the error is a smaller and smaller share of the count.';
-      case 'contour/1': return js.ctA === 0 ? 'With the loop centred on 0, every orange term dz/z points the same way, straight up, so the running total climbs the imaginary axis to 2πi. Move the centre a little: the terms tilt, but once round the total still ends at 2πi.'
+      case 'loops/2': return js.loF === 'bar' ? 'Follow the colours round. On the left they run anticlockwise; on the right, clockwise. A turn and a stretch can never do that. Smaller steps make no difference, so z̄ is not analytic.'
+        : js.loH > 0.15 ? 'With big steps the shape on the right is not a circle, because the error is not yet small. Shrink the steps and watch it become one.'
+        : 'With small steps the shape on the right is very nearly a circle, with the colours in the same order as on the left. One stretch and one turn fit all eight steps. Move a, and the stretch and the turn change, but the circle stays a circle.';
+      case 'loops/3': return js.loN === 1 ? 'This is the big loop alone. Add squares to fill it in.'
+        : js.loG === 'sq' ? 'Look at any edge between two squares: the two arrows beside it point opposite ways, so what they add cancels. Only the blue outside is left. Now switch to z̄ and 1/z.'
+        : js.loG === 'bar' ? 'z̄ is not analytic anywhere, so no square gives 0. More squares are each worth less, but there are more of them, and the total does not change.'
+        : 'Only the square with the pole in it is shaded. Change the number of squares: it is always one square, and it always gives 2πi. All the others give 0.';
+      case 'loops/4': return js.loW === 0 && js.loC === -1 && js.loR < 2 ? 'This loop has only the pole at −1 inside. Change its size a little or bend it, and the total stays at 2πi. Then slide the centre to 1, and see what the other pole gives.'
+        : 'Watch the total as you move the loop. It stays exactly the same until the loop crosses a pole, and then it jumps by 2πi × that pole’s residue.';
+      case 'loops/1': return js.ctA === 0 ? 'With the loop centred on 0, every orange term dz/z points the same way, straight up, so the running total climbs the imaginary axis to 2πi. Move the centre a little: the terms tilt, but once round the total still ends at 2πi.'
         : Math.abs(js.ctA) < 1 ? 'Off-centre, the terms tilt this way and that and the running total wanders sideways, yet once round (100%) it lands exactly on 2πi, as long as 0 is inside. Slide the centre past ±1 to put 0 outside.'
         : 'With 0 outside, the terms on the near side of the loop point one way and those on the far side the other. The running total wanders off and comes back: once round, it is exactly 0. Move to 100% to see it close.';
       case 'bend/1': return js.ctB > 0 && ARC_R[js.ctR] >= 100 ? 'The arcs are now far away, and their share has become small. It still swings from side to side, because 10ˢ is still turning at the ends near the vertical line. In the limit nothing is left of it, and the straight line and the bent path agree.'
@@ -3043,7 +3173,7 @@
       case 'fold/1': return js.ctF === 0 ? 'This is the original path. Move the slider to push it out to the left, and watch what stays put: the start, the end and the crossing at a.'
         : js.ctF < 100 ? 'This path is part of the way to the left. It has the same start and end as the original, and the cut is outside both shaded loops, so it gives the same integral.'
           : 'Follow the new path from start to end: round the lower arc, in below the cut, round 1, back above the cut, and round the upper arc. The cut is outside both shaded loops, so it gives the same integral as the original path.';
-      case 'contour/2': return js.ctT < 30 ? 'A short line gives a gentle S-shaped curve: already 0 on the left and 1 on the right, roughly. Lengthen the line and the S steepens into a step at y = 1.'
+      case 'perron/1': return js.ctT < 30 ? 'A short line gives a gentle S-shaped curve: already 0 on the left and 1 on the right, roughly. Lengthen the line and the S steepens into a step at y = 1.'
         : 'With a long line the curve is a sharp step at y = 1, passing close to ½ there (exactly ½ in the limit), with ripples and a small overshoot beside it: the Gibbs overshoot, which the journey on building steps from waves (in step 13) explains. In step 10 one such step sits at every prime power.';
       case 'complex/1': return js.cxAdd
         ? 'Adding w = −1 + 2i moves z one step left and two up, whatever z is: the green arrow from z to z + w is always the same as the dashed arrow from 0 to w. Move z and watch the arrow keep its shape.'
@@ -3176,10 +3306,13 @@
       case 'sizes/1': set('szK', 'szK', js.szK + dir * (big ? 5 : 1), 1, 24); break;
       case 'sizes/2': set('szC', 'szC', Math.round((js.szC + dir * 0.05 * k) * 100) / 100, -3, 0); break;
       case 'sizes/3': set('szK3', 'szK3', Math.round((js.szK3 + dir * 0.5 * (big ? 4 : 1)) * 10) / 10, 1, 24); break;
-      case 'contour/1': set('ctU', 'ctU', Math.round((js.ctU + dir * 0.05 * k) * 100) / 100, 0, 1); break;
+      case 'loops/2': set('loH', 'loH', Math.round((js.loH + dir * 0.02 * k) * 100) / 100, 0.01, 0.8); break;
+      case 'loops/3': set('loN', 'loN', js.loN + dir, 1, 6); break;
+      case 'loops/4': set('loC', 'loC', Math.round((js.loC + dir * 0.1 * k) * 10) / 10, -2.5, 2.5); break;
+      case 'loops/1': set('ctU', 'ctU', Math.round((js.ctU + dir * 0.05 * k) * 100) / 100, 0, 1); break;
       case 'fold/1': set('ctF', 'ctF', js.ctF + dir * k * 2, 0, 100); break;
       case 'bend/1': set('ctB', 'ctB', js.ctB + dir * k * 2, 0, 100); break;
-      case 'contour/2': set('ctT', 'ctT', js.ctT + dir * k, 1, 200); break;
+      case 'perron/1': set('ctT', 'ctT', js.ctT + dir * k, 1, 200); break;
       case 'complex/1': set('cxA', 'cxA', js.cxA + dir * 0.5 * (big ? 4 : 1), -3, 3); break;
       case 'complex/2': set('cxK', 'cxK', js.cxK + dir * k, 0, 12); break;
       case 'complex/3': set('cxN', 'cxN', js.cxN + dir * (big ? 3 : 1), -3, 3); break;
