@@ -109,7 +109,7 @@
       const n = STEP_IDS.indexOf(localStorage.getItem(LAST_STEP));
       $('carryOn').hidden = n < 1;
       if (n < 1) return;
-      const button = $('carryOn').querySelector('button');
+      const button = $('carryOn').querySelector('.go');
       button.dataset.goto = n;
       button.textContent = `Carry on from step ${n}: ${document.querySelector(`#steps [data-step="${n}"] span`).textContent} →`;
     } catch { $('carryOn').hidden = true; }
@@ -1093,10 +1093,18 @@
   $('zeros0').addEventListener('input', (e) => { state.zeros0 = Number(e.target.value); redraw(); });
   $('less0').addEventListener('click', () => setZeros0(state.zeros0 - 1));
   $('more0').addEventListener('click', () => setZeros0(state.zeros0 + 1));
-  all('.road button[data-goto], .route button[data-goto], #carryOn button').forEach((b) => b.addEventListener('click', () => {
+  all('.road button[data-goto], .route button[data-goto], #carryOn .go').forEach((b) => b.addEventListener('click', () => {
     setStep(Number(b.dataset.goto));
     scrollTo(0, 0);
   }));
+  // Dismissing the offer forgets the step, so it stays away until another step is opened.
+  $('carryOn').querySelector('.forget').addEventListener('click', () => {
+    try { localStorage.removeItem(LAST_STEP); } catch { /* no storage: nothing to forget */ }
+    $('carryOn').hidden = true;
+    const heading = document.querySelector('.note.active h2');
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  });
   function drawOverview() {
     const X = OVERVIEW_X, K = state.zeros0;
     $('zeros0out').textContent = K === 1 ? '1 pair' : `${K} pairs`;

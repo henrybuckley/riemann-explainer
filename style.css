@@ -273,6 +273,10 @@ canvas.plot.plane.keyed { aspect-ratio: 1 / 1.2; }
 .road li { margin: 0 !important; }
 .note h4.part { margin: 16px 0 6px; }
 .note h4.part span { margin-left: 6px; font-weight: 400; color: var(--muted); }
+#carryOn:not([hidden]) { display: flex; align-items: center; gap: 4px; }
+#carryOn .go { text-align: left; }
+#carryOn .forget { flex: none; min-width: 36px; min-height: 36px; padding-left: 0; padding-right: 0; color: var(--muted); background: none; border-color: transparent; }
+#carryOn .forget:hover { color: inherit; background: #364056; }
 .road button { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; padding: 8px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; color: #cfd5df; font: inherit; font-size: 14px; line-height: 1.45; cursor: pointer; }
 .road button:hover, .road button:focus-visible { border-color: var(--accent); }
 .road button b { flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; border: 1px solid var(--edge); font-size: 12px; color: var(--text); }
