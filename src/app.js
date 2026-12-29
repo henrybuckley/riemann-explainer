@@ -158,6 +158,11 @@
     // The "what to watch for" note goes under the section's main figure.
     const section = j ? document.querySelector(`.stop[data-stop="${key}"]`) : document.querySelector(`.note[data-note="${state.step}"]`);
     const slot = section && (section.querySelector('.slot[data-watch]') || section.querySelector('.slot'));
+    // A figure used in two places (x^ρ, in step 13 and its side journey) moves to the one on show.
+    if (section) section.querySelectorAll('.slot[data-fig]').forEach((el) => {
+      const fig = document.querySelector(`.view[data-stop="${el.dataset.fig}"], .view[data-fig="${el.dataset.fig}"]`);
+      if (fig && fig.parentNode !== el) el.prepend(fig);
+    });
     if (slot) slot.append($('watch'));
     $('watch').hidden = !slot; // a journey part may have no figure
     $('journeyPager').hidden = !j;
@@ -1634,6 +1639,9 @@
     },
     pole: () => globalThis.Journeys.draw('fold', 1),
     explicit() {
+      globalThis.Journeys.draw('waves', 1);
+      const t = globalThis.Journeys.watch('waves', 1);
+      if ($('ww1').textContent !== t) $('ww1').textContent = t;
       globalThis.Journeys.draw('terms', 1);
       drawStep4();
     }, jfun: drawStep3, zeros: drawStep5, gaps: drawGaps,
@@ -1659,6 +1667,7 @@
       $('progress').textContent = '';
       let text;
       if (state.journey) {
+        $('ww1').textContent = ''; // on the journey this note is in the "what to watch for" box
         globalThis.Journeys.draw(state.journey.id, state.journey.stop);
         text = globalThis.Journeys.watch(state.journey.id, state.journey.stop);
       } else {

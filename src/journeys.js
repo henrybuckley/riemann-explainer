@@ -117,7 +117,7 @@
     tuA: 0.5, tuU: 1, cuNeg: true, cuU: 0.2, khS: 1.5, khR: 1, poS: -1.5, poN: 0,
     coShow: 'series', coN: 8, coTerms: 0.6, coScale: 1,
     moPick: 12, moX: 100,
-    waZero: 0, waX: 20, waK: 1, waBeta: 0.75,
+    waZero: 0, waX: 22, waK: 1, waBeta: 0.75, waB1: 0.5, waPlay: false,
     cxA: 2, cxB: 1, cxAdd: false, cxW: 'i', cxK: 1, cxN: 1,
     lgM: 2, lgK: 4, lgB: 2, lgX: 3,
     etT: 1.5, etN: 4, etT2: 1,
@@ -177,10 +177,12 @@
     for (const id of ['car1', 'car2', 'cmi1', 'cin1', 'cin2']) h.track(id);
     radio('coShow', 'coShow', String); num('coN', 'coN'); num('coTerms', 'coTerms'); radio('coScale', 'coScale');
     radio('moX', 'moX');
-    radio('waZero', 'waZero'); num('waX', 'waX'); num('waK', 'waK'); num('waBeta', 'waBeta');
+    radio('waZero', 'waZero'); num('waX', 'waX'); num('waB1', 'waB1'); num('waK', 'waK'); num('waBeta', 'waBeta');
     for (const id of ['cex1', 'cex2', 'ce1', 'ce2', 'ce3', 'ce4', 'cc1', 'cc2', 'cc3', 'cm2', 'cw1b', 'cw2', 'cw3']) h.track(id);
     h.track('cm1', (p) => { const n = gridHit('cm1', p); if (n) js.moPick = n; });
     h.track('cw1a');
+    $('waPlay').addEventListener('click', () => playWaves(!js.waPlay));
+    $('waX').addEventListener('input', () => { if (js.waPlay) playWaves(false); });
     // Complex numbers.
     num('cxA', 'cxA'); num('cxB', 'cxB'); num('cxK', 'cxK'); num('cxN', 'cxN'); radio('cxW', 'cxW', String);
     js.cxAdd = $('cxAdd').checked;
@@ -865,52 +867,85 @@
   }
 
   // ===================================================================== waves
+  // The point x^ρ going round, and its real part drawn against x. Shown in step 13 and in part 1 of the waves journey.
   function waves1() {
-    const g = ZEROS[js.waZero], x = js.waX;
+    const g = ZEROS[js.waZero], beta = js.waB1, x = js.waX;
     setOut('waXout', x.toFixed(1));
-    const rho = (t) => { const r = Math.sqrt(t), a = g * Math.log(t); return [r * Math.cos(a), r * Math.sin(a)]; };
+    setOut('waB1out', beta === 0.5 ? '½' : beta.toFixed(2));
+    const rho = (t) => { const r = t ** beta, a = g * Math.log(t); return [r * Math.cos(a), r * Math.sin(a)]; };
+    const R = 1.1 * 100 ** beta, step = R > 40 ? 20 : R > 18 ? 10 : 5;
+    const ticks = []; for (let v = -Math.floor(R / step) * step; v <= R; v += step) ticks.push(v);
+    const [a, b] = rho(x), off = beta > 0.5;
+    const bar = (ctx, x0, y0, x1, y1) => {
+      ctx.strokeStyle = INK.wave; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.lineWidth = 1;
+    };
+    let side;
     {
       const { ctx, w, h: ht } = G.prepare(h.$('cw1a'));
-      const side = Math.min(w - 40, ht - 30);
+      side = Math.min(w - 40, ht - 30);
       const box = { left: (w - side) / 2 + 14, top: 6, right: (w - side) / 2 + 14 + side, bottom: 6 + side };
-      const map = G.axes(ctx, box, -11, 11, -11, 11, { xTicks: [-10, -5, 0, 5, 10], yTicks: [-10, -5, 0, 5, 10] });
+      const map = G.axes(ctx, box, -R, R, -R, R, { xTicks: ticks, yTicks: ticks });
       ctx.save(); G.clip(ctx, box);
       const n = 3000;
       const path = (to, color, width) => {
         ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath();
         for (let i = 0; i <= n; i++) {
-          const t = Math.exp(Math.log(to) * i / n), [a, b] = rho(t);
-          if (i) ctx.lineTo(map.X(a), map.Y(b)); else ctx.moveTo(map.X(a), map.Y(b));
+          const t = Math.exp(Math.log(to) * i / n), [p, q] = rho(t);
+          if (i) ctx.lineTo(map.X(p), map.Y(q)); else ctx.moveTo(map.X(p), map.Y(q));
         }
         ctx.stroke();
       };
       path(100, '#ffffff22', 1);
       if (x > 1) path(x, INK.accent, 1.6);
       ctx.strokeStyle = INK.muted; ctx.setLineDash([4, 4]); ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.arc(map.X(0), map.Y(0), map.X(Math.sqrt(x)) - map.X(0), 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]);
-      const [a, b] = rho(x);
-      ctx.strokeStyle = INK.text; ctx.beginPath(); ctx.moveTo(map.X(0), map.Y(0)); ctx.lineTo(map.X(a), map.Y(b)); ctx.stroke();
+      ctx.beginPath(); ctx.arc(map.X(0), map.Y(0), map.X(x ** beta) - map.X(0), 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = INK.text; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(map.X(0), map.Y(0)); ctx.lineTo(map.X(a), map.Y(b)); ctx.stroke();
+      bar(ctx, map.X(0), map.Y(b), map.X(a), map.Y(b));
       ctx.fillStyle = INK.wave; ctx.beginPath(); ctx.arc(map.X(a), map.Y(b), 5, 0, 2 * Math.PI); ctx.fill();
-      ctx.strokeStyle = INK.wave; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(map.X(a), map.Y(b)); ctx.lineTo(map.X(a), map.Y(0)); ctx.stroke(); ctx.setLineDash([]);
       ctx.restore();
       text(ctx, 'x^ρ in the complex plane', box.left + 6, box.top + 16, INK.muted);
     }
     {
-      const { ctx, w, h: ht } = G.prepare(h.$('cw1b'));
-      const box = { left: 40, top: 10, right: w - 10, bottom: ht - 24 };
-      const map = G.axes(ctx, box, 1, 100, -11, 11, { xLabel: 'x' });
+      const { ctx, w } = G.prepare(h.$('cw1b'));
+      // The same scale up the page as the plane has across it, so that the two pink bars match.
+      const box = { left: 40, top: 6, right: w - 10, bottom: 6 + side };
+      const map = G.axes(ctx, box, 1, 100, -R, R, { xLabel: 'x', yTicks: ticks });
       h.maps.cw1b = map;
       ctx.save(); G.clip(ctx, box);
-      for (const sgn of [1, -1]) G.fn(ctx, map, (t) => sgn * Math.sqrt(t), INK.muted, 1, [4, 4]);
+      for (const sgn of [1, -1]) {
+        G.fn(ctx, map, (t) => sgn * t ** beta, INK.muted, 1, [4, 4]);
+        if (off) G.fn(ctx, map, (t) => sgn * Math.sqrt(t), INK.approx, 1.4, [2, 4]);
+      }
       G.fn(ctx, map, (t) => rho(t)[0], '#ff8fc855', 1.2);
       if (x > 1) G.fn(ctx, map, (t) => rho(t)[0], INK.wave, 1.8, null, 1, x);
-      const [a] = rho(x);
+      bar(ctx, map.X(x), map.Y(0), map.X(x), map.Y(a));
       ctx.fillStyle = INK.wave; ctx.beginPath(); ctx.arc(map.X(x), map.Y(a), 5, 0, 2 * Math.PI); ctx.fill();
       ctx.restore();
-      text(ctx, 'Re x^ρ = √x cos(γ log x)', box.left + 6, box.top + 14, INK.muted);
+      text(ctx, off ? 'Real part of x^ρ, between ±x^β' : 'Real part of x^ρ, between ±√x', box.left + 6, box.top + 14, INK.muted);
+      if (off) text(ctx, 'blue: ±√x, for a zero on the line', box.left + 6, box.top + 30, INK.approx);
     }
-    const [a, b] = rho(x), angle = g * Math.log(x);
-    h.$('rw1').innerHTML = `x = <b>${x.toFixed(1)}</b>, ρ = ½ + ${g.toFixed(2)}i: x^ρ = ${h.minus(a.toFixed(3))} ${b < 0 ? '−' : '+'} ${Math.abs(b).toFixed(3)}i. Distance √x = ${Math.sqrt(x).toFixed(3)}; angle γ log x = ${angle.toFixed(2)} radians, ${(angle / (2 * Math.PI)).toFixed(2)} turns.`;
+    const angle = g * Math.log(x);
+    h.$('rw1').innerHTML = `x = <b>${x.toFixed(1)}</b>, ρ = ${off ? beta.toFixed(2) : '½'} + ${g.toFixed(2)}i: x^ρ = ${h.minus(a.toFixed(3))} ${b < 0 ? '−' : '+'} ${Math.abs(b).toFixed(3)}i. Length ${off ? 'x^β' : '√x'} = ${(x ** beta).toFixed(3)}; angle γ log x = ${angle.toFixed(2)} radians, ${(angle / (2 * Math.PI)).toFixed(2)} turns.`;
+  }
+  // Play: x grows from 1 to 100 evenly in log x, so the arrow turns at a steady rate.
+  let waTimer = 0;
+  function playWaves(on) {
+    cancelAnimationFrame(waTimer);
+    h.$('waPlay').setAttribute('aria-pressed', String(on));
+    h.$('waPlayIcon').setAttribute('d', on ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4l14 8-14 8z');
+    js.waPlay = on;
+    if (!on) return;
+    if (js.waX >= 100) js.waX = 1;
+    let last = performance.now();
+    const tick = (now) => {
+      if (!h.$('cw1a').offsetParent) return playWaves(false); // the reader has gone elsewhere
+      js.waX = Math.min(100, js.waX * 100 ** (Math.max(0, Math.min(now - last, 100)) / 25000));
+      last = now;
+      h.$('waX').value = js.waX;
+      h.redraw();
+      if (js.waX >= 100) playWaves(false); else waTimer = requestAnimationFrame(tick);
+    };
+    waTimer = requestAnimationFrame(tick);
   }
 
   function waves2() {
@@ -3270,7 +3305,8 @@
         if (!js.prTail) return `All the zeros in view are included, yet the product still sits off the true curve, more so as t grows: the zeros higher up, out of sight, still matter. Add more, or tick "all 1000 pairs".`;
         return 'The dotted curve uses every zero in the table and estimates the rest: it lies on Ξ (within 0.04% up to t = 60). The zeros, and nothing else, determine Ξ: that is what lets Riemann replace ζ by its zeros.';
       }
-      case 'waves/1': return 'As x grows the point spirals outwards, its distance growing like √x. The real part, on the right, swings between −√x and √x, with swings evenly spaced in log x and so wider apart in x as x grows.';
+      case 'waves/1': return js.waB1 <= 0.505 ? 'As x grows the arrow lengthens like √x, so the wave swings between −√x and √x. The arrow turns by equal amounts for equal steps in log x, so in x itself the swings get wider apart. Try a higher zero: the arrow turns faster, but its length is the same. Then raise β.'
+        : `This zero is made up: no zero off the line is known. With β = ${js.waB1.toFixed(2)} the arrow turns exactly as before, but it grows faster: at x = 100 its length is ${(100 ** js.waB1).toFixed(1)}, against 10 for a zero on the line. The gap keeps widening as x grows, which is why the real parts of the zeros matter so much.`;
       case 'waves/2': return js.waK < 5 ? 'The exact wave (pink) and the simple approximation (dashed) agree closely except at small x. Try higher zeros: the waves get faster and smaller.' : `Zero ${js.waK} gives a wave about ${(Math.hypot(0.5, ZEROS[js.waK - 1]) / Math.hypot(0.5, ZEROS[0])).toFixed(1)} times smaller and faster than the first. Many such waves are needed to build sharp steps.`;
       case 'waves/3': {
         if (js.waBeta <= 0.505) return 'At β = ½ the two curves coincide: every zero on the line gives a wave of size about √x / log x, well inside the √x log x bound.';

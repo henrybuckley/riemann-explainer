@@ -167,7 +167,7 @@ button:hover { background: #364056; }
 button:disabled { opacity: 0.5; cursor: default; }
 input { accent-color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-#play5[aria-pressed=true] { background: var(--accent); color: var(--ground); border-color: var(--accent); }
+#play5[aria-pressed=true], #waPlay[aria-pressed=true] { background: var(--accent); color: var(--ground); border-color: var(--accent); }
 
 @media (max-width: 640px) {
   #bar { flex-wrap: wrap; padding: 6px 16px; gap: 4px 8px; }

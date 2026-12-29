@@ -878,19 +878,23 @@
     </div>
     <div class="view" data-stop="waves/1">
       <div class="controls">
-        <fieldset class="seg" id="waZero"><legend>Zero</legend>
-          <label><input type="radio" name="waZero" value="0" checked><span>½ + 14.13i</span></label>
-          <label><input type="radio" name="waZero" value="1"><span>½ + 21.02i</span></label>
-          <label><input type="radio" name="waZero" value="9"><span>½ + 49.77i</span></label>
+        <fieldset class="seg" id="waZero"><legend>Height γ</legend>
+          <label><input type="radio" name="waZero" value="0" checked><span>14.13</span></label>
+          <label><input type="radio" name="waZero" value="1"><span>21.02</span></label>
+          <label><input type="radio" name="waZero" value="9"><span>49.77</span></label>
         </fieldset>
-        <label class="row slider"><span class="label">x</span>
-          <input type="range" id="waX" min="1" max="100" step="0.1" value="20"> <output id="waXout" for="waX"></output></label>
+        <label class="row slider"><span class="label">Real part β</span>
+          <input type="range" id="waB1" min="0.5" max="0.9" step="0.01" value="0.5"> <output id="waB1out" for="waB1"></output></label>
+        <div class="row slider"><span class="label"><label for="waX">x</label></span>
+          <button type="button" id="waPlay" class="icon" aria-label="Let x grow" title="Let x grow" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path id="waPlayIcon" fill="currentColor" d="M7 4l14 8-14 8z"/></svg></button>
+          <input type="range" id="waX" min="1" max="100" step="0.1" value="22"> <output id="waXout" for="waX"></output></div>
       </div>
       <div class="pair">
         <canvas id="cw1a" role="img" aria-label="x to the power rho spiralling in the complex plane"></canvas>
         <canvas id="cw1b" role="img" aria-label="The real part of x to the power rho against x"></canvas>
       </div>
       <p class="readout" id="rw1"></p>
+      <p class="fignote" id="ww1"></p>
     </div>
     <div class="view" data-stop="waves/2">
       <div class="controls">
@@ -1545,7 +1549,7 @@
         <p><b>In brief.</b> This step does for the zeros what step 12 does for the pole, then adds up all the pieces.</p>
         <p><b class="proved">Proved:</b> the formula, by von Mangoldt (1895). Riemann sketched it (1859). It does <strong>not</strong> depend on the Riemann Hypothesis.</p>
         <p><b>Carry forward:</b> the <em>explicit formula</em>. <span class="tex">J(x)</span> is <span class="tex">\operatorname{Li}(x)</span>, minus one term for each non-trivial zero, minus <span class="tex">\log 2</span>, plus a small integral. Each pair of zeros gives a wave, and the waves make the steps of the staircase.</p>
-        <p><b>If you accept that:</b> skip to “The formula at work”, where the figures show the formula, and go on to step 14.</p>
+        <p><b>If you accept that:</b> skip to “Each pair of zeros makes a wave”, where the figures start, and go on to step 14.</p>
       </div>
       <p>Step 12 takes the first piece of <span class="tex">\log\zeta(s)</span>, from the pole at 1, and puts it through step 10's integral. The line is bent until it is wrapped round a cut, and what is left is the sum of <span class="tex">x^\sigma/\sigma</span> along the cut, which is <span class="tex">\operatorname{Li}(x)</span>. Here again are all the pieces:</p>
       <div class="tex display">\begin{aligned} \log\zeta(s) = {} &amp; -\log(s-1) + \sum_\rho \log\left(1 - \frac{s}{\rho}\right) \\ &amp; - \log 2 - \log\Gamma\!\left(\tfrac s2 + 1\right) + \tfrac s2 \log\pi. \end{aligned}</div>
@@ -1553,7 +1557,7 @@
       <p>The piece for a zero, <span class="tex">\log(1 - s/\rho)</span>, works in the same way as the pole's. It has a cut of its own, running left from ρ, and the line folds round that. This cut does not go through 0, so the line is bent past 0, where we divide by <span class="tex">s</span>. That adds nothing, because at <span class="tex">s = 0</span> the piece is <span class="tex">\log 1 = 0</span>. Its sign is opposite to the pole's, because ζ is 0 at ρ and infinite at 1. So it gives <em>minus</em> the sum of <span class="tex">x^\sigma/\sigma</span> along the cut that ends at ρ.</p>
       <p>If the cut ended at some other positive number <span class="tex">r</span> instead of 1, the same working would give <span class="tex">\operatorname{Li}(x^r)</span>. Here it ends at ρ, off in the complex plane, and the powers <span class="tex">x^\sigma</span> along it turn as well as fade. Apart from a constant, which cancels (the side journey below shows how), what they add up to is what <span class="tex">\operatorname{Li}(x^\rho)</span> means when <span class="tex">x^\rho</span> is complex. Written with <span class="tex">t</span>, it is</p>
       <div class="tex display">\operatorname{Li}(x^\rho) = \int_0^x \frac{t^{\rho-1}}{\log t}\,dt.</div>
-      <p>With <span class="tex">\rho = 1</span> this is <span class="tex">\operatorname{Li}(x)</span> itself. So each zero gives <span class="tex">-\operatorname{Li}(x^\rho)</span>: the integral for <span class="tex">\operatorname{Li}(x)</span>, with an extra factor <span class="tex">t^{\rho-1}</span> that turns as <span class="tex">t</span> grows.</p>
+      <p>With <span class="tex">\rho = 1</span> this is <span class="tex">\operatorname{Li}(x)</span> itself. So each zero gives <span class="tex">-\operatorname{Li}(x^\rho)</span>: the integral for <span class="tex">\operatorname{Li}(x)</span>, with an extra factor <span class="tex">t^{\rho-1}</span> that turns as <span class="tex">t</span> grows. At <span class="tex">t = 1</span> that factor is 1, so the integral has the same bad point as <span class="tex">\operatorname{Li}(x)</span>, and it is treated in the same way: leave out the same tiny gap on each side, and the infinite parts cancel as the gap shrinks.</p>
       <h3>The other pieces, and the formula</h3>
       <p>Three pieces are left:</p>
       <ul>
@@ -1577,9 +1581,17 @@
       <p>When <span class="tex">x</span> is exactly a prime power, <span class="tex">J(x)</span> here means the value halfway up the step, as in step 10.</p>
       <p>Adding up infinitely many zeros one at a time needs justifying. Riemann passed over that point; von Mangoldt supplied the proof.</p>
       <a class="detour" href="#step-13-pieces-1"><span class="tag">Side journey · 2 parts</span><b>The explicit formula: the details</b><span>How the trivial zeros add up to the small integral, and a constant that each zero leaves, which cancels.</span></a>
+      <h3>Each pair of zeros makes a wave</h3>
+      <p>For large <span class="tex">x</span>, <span class="tex">\operatorname{Li}(x^\rho)</span> is close to <span class="tex">\frac{x^\rho}{\rho\log x}</span>, so its behaviour comes from <span class="tex">x^\rho</span>. Write <span class="tex">\rho = \beta + i\gamma</span>. Then</p>
+      <div class="tex display">x^\rho = x^\beta\, e^{i\gamma\log x}.</div>
+      <p>This is a turning arrow like those in step 4. As <span class="tex">x</span> grows, its length is <span class="tex">x^\beta</span> and its angle is <span class="tex">\gamma\log x</span>. So β sets how fast it grows, and γ sets how fast it turns.</p>
+      <p>The figure draws the arrow on the left, and its real part against <span class="tex">x</span> on the right. It is there to show how a point going round becomes a wave. The pink bar is the same length in both pictures: how far the point is to the right or left of 0 is the height of the wave. Press play to let <span class="tex">x</span> grow.</p>
+      <div class="slot" data-fig="waves/1"></div>
+      <p>The zeros come in pairs <span class="tex">\beta \pm i\gamma</span>, as step 8 shows. The arrow for <span class="tex">\beta - i\gamma</span> is the mirror image of this one in the real line, so the imaginary parts of the two terms cancel and the real parts add. Dividing by <span class="tex">\rho\log x</span> changes the size of the wave and shifts it along, and the minus sign turns it over. Together a pair gives a real wave of size about <span class="tex">\frac{2x^\beta}{|\rho|\log x}</span>, oscillating like <span class="tex">\cos(\gamma \log x - \arg \rho)</span>.</p>
+      <p>All the zeros used in the formula on this page have <span class="tex">\beta = \tfrac12</span>, which makes the size <span class="tex">\frac{2\sqrt{x}}{|\rho|\log x}</span>. The Riemann Hypothesis says that every non-trivial zero has <span class="tex">\beta = \tfrac12</span>, but the formula holds whether or not it is true. A pair off the line would bring a second pair with it, <span class="tex">{(1 - \beta) \pm i\gamma}</span>, by the other symmetry in step 8, and the sum over ρ would include both.</p>
+      <a class="detour" href="#step-13-waves-1"><span class="tag">Side journey · 3 parts</span><b>Why each zero makes a wave</b><span>How x^ρ spirals, why a pair of zeros gives a real wave, and what a zero off the critical line would do.</span></a>
       <h3>The formula at work</h3>
-      <p>The zeros come in pairs <span class="tex">\beta \pm i\gamma</span>, as step 8 shows. Together a pair gives a real wave of size about <span class="tex">\frac{2x^\beta}{|\rho|\log x}</span>, oscillating like <span class="tex">\cos(\gamma \log x - \arg \rho)</span>. So γ sets how fast the wave swings, and β sets how fast it grows. All the zeros used on this page have <span class="tex">\beta = \tfrac12</span>, which makes the size <span class="tex">\frac{2\sqrt{x}}{|\rho|\log x}</span>. The Riemann Hypothesis says that every non-trivial zero has <span class="tex">\beta = \tfrac12</span>, but the formula holds whether or not it is true.</p>
-      <p>The first figure draws the four terms of the formula separately, with their sum J(x) in green. It is there to show how different their jobs are:</p>
+      <p>The next figure draws the four terms of the formula separately, with their sum J(x) in green. It is there to show how different their jobs are:</p>
       <ul>
         <li><strong><span class="tex">\operatorname{Li}(x)</span></strong> does the climbing. It is nearly all of the total, but it is smooth: it has no steps.</li>
         <li><strong>The zeros</strong> make the steps. Their term swings either side of 0, sliding down where the staircase is flat and jumping up at each prime power.</li>
@@ -1588,10 +1600,9 @@
       </ul>
       <p>Next to Li(x) the other three look almost flat. Untick a term to hide it, or press Only to see it alone. The vertical scale adjusts to fit what is showing, so check the numbers on the axis when you compare.</p>
       <div class="slot" data-fig="terms/1"></div>
-      <p>The second figure adds the terms up, to test the formula. The green staircase is J(x), counted directly from the primes; the orange curve is the formula without the zeros; and the blue curve includes as many pairs of zeros as you choose. Add pairs to see the smooth curve bend into the staircase.</p>
+      <p>The last figure adds the terms up, to test the formula. The green staircase is J(x), counted directly from the primes; the orange curve is the formula without the zeros; and the blue curve includes as many pairs of zeros as you choose. Add pairs to see the smooth curve bend into the staircase.</p>
       <div class="slot" data-fig="explicit" data-watch></div>
       <p>The table shows each piece at the chosen x. The sum over zeros converges, but only just. The waves shrink so slowly that their sizes alone add up without limit, and the total settles only because the waves partly cancel. That makes the order matter: take the pairs in order of increasing γ. In another order the sum could settle on a different value, or not settle at all.</p>
-      <a class="detour" href="#step-13-waves-1"><span class="tag">Side journey · 3 parts</span><b>Why each zero makes a wave</b><span>How x^ρ spirals, why a pair of zeros gives a real wave, and what a zero off the critical line would do.</span></a>
       <a class="detour" href="#step-13-fourier-1"><span class="tag">Side journey · 2 parts</span><b>Building steps from waves</b><span>How smooth sine waves add up to a square wave with sudden jumps, and why the sum always overshoots at a jump.</span></a>
     </section>
 
@@ -1651,7 +1662,7 @@
       <div class="tex display">\begin{aligned} J(y) = {} &amp; \operatorname{Li}(y) - \sum_\rho \operatorname{Li}(y^\rho) \\ &amp; - \log 2 + \int_y^\infty \frac{dt}{t(t^2-1)\log t}, \end{aligned}</div>
       <p>keeping only the terms with <span class="tex">x^{1/n} \ge 2</span>. Without the zeros (the orange curve) this is very close to Riemann's smooth approximation <span class="tex">R(x) = \sum_n \frac{\mu(n)}{n}\operatorname{Li}(x^{1/n})</span>, already better than Gauss's Li(x). All the irregularity of the primes, every individual step, is carried by the zeros. Each pair adds one wave, with frequency γ in <span class="tex">\log x</span>; together they interfere to build the staircase. With <span class="tex">K</span> pairs the picture resolves detail down to a width of about <span class="tex">x / \gamma_K</span>.</p>
       <p>The figure is where the whole page has been heading. The white staircase is π(x), the orange curve is the formula with no zeros, and the blue curve appears as you add pairs. Press play to add the zeros automatically.</p>
-      <p>Below it are two smaller pictures. On the left is the critical strip of step 8, with the zeros at their places in the plane: filled dots for those added so far, rings for those still to come. (Only the upper zero of each pair is drawn. Its partner is as far below the real axis.) On the right is the wave that one of the pairs adds to the count. They are there to show that each zero has a wave of its own, and that the higher the zero, the faster its wave swings. The newest pair is shown unless you press another dot. Choose <b>Error</b> to see instead how far the formula is from π(x).</p>
+      <p>Below it are two smaller pictures. On the left is the critical strip of step 8, with the zeros at their places in the plane: filled dots for those added so far, rings for those still to come. (Only the upper zero of each pair is drawn. Its partner is as far below the real axis.) On the right is the wave that one of the pairs adds to the count. They are there to show that each zero has a wave of its own, and that the higher the zero, the faster its wave swings. (Step 13 shows how a zero makes a wave.) The newest pair is shown unless you press another dot. Choose <b>Error</b> to see instead how far the formula is from π(x).</p>
       <div class="slot" data-fig="zeros" data-watch></div>
       <a class="detour" href="#step-15-waves-1"><span class="tag">Side journey · 3 parts</span><b>Why each zero makes a wave</b><span>How x^ρ spirals, why a pair of zeros gives a real wave, and what a zero off the critical line would do.</span></a>
       <a class="detour" href="#step-15-fourier-1"><span class="tag">Side journey · 2 parts</span><b>Building steps from waves</b><span>How smooth sine waves add up to a square wave with sudden jumps, and why the sum always overshoots at a jump.</span></a>
@@ -1681,11 +1692,11 @@
         <li class="proved"><b>Proved.</b> The prime number theorem, π(x) ~ Li(x) (Hadamard and de la Vallée Poussin, 1896). It needs only that no zero lies on the edge Re s = 1, so that every wave grows more slowly than x.</li>
         <li class="proved"><b>Proved.</b> Infinitely many zeros lie on the critical line (Hardy 1914), and more than five twelfths of them do, about 41.7% (Pratt, Robles, Zaharescu and Zeindler 2020). Two preprints from 2026 raise that to more than two thirds, without assuming the Riemann Hypothesis: one with a proof found by Claude (Alpöge and Furman, August), then a simpler proof by Youness Lamzouri (September).</li>
         <li class="checked"><b>Checked by computer.</b> The first 12 trillion zeros, up to height <span class="tex">3\times10^{12}</span>, all lie on the line (Platt and Trudgian 2021). The 1000 used here are on the line by construction: each is a sign change of the real function Z(t), and the count matches the formula for the number of zeros up to height 1419, so none is missing.</li>
-        <li class="open"><b>The Riemann Hypothesis: open for 167 years.</b> Every non-trivial zero has real part ½. Then the wave from each pair of zeros has size about <span class="tex">2\sqrt{x}/(|\rho| \log x)</span>, as in step 13, and the error in Gauss's guess is as small as it could be, <span class="tex">|\pi(x) - \operatorname{Li}(x)| \le C\sqrt{x}\,\log x</span> (von Koch 1901). A single zero with real part <span class="tex">\beta &gt; \tfrac12</span> would add a wave growing like <span class="tex">x^\beta</span>, and the primes would be correspondingly less regular.</li>
-        <li class="news"><b>News, late 2026: perhaps proved.</b> On 20 November 2026 Levent Alpöge, a mathematician at Anthropic, released a proof of the Riemann Hypothesis developed with Anthropic's AI model Claude. On 12 December OpenAI released a proof of its own, which covers a wider family of zeta functions, with the Riemann Hypothesis as a special case. Being accepted takes three things, and so far there is only the first:
+        <li class="open"><b>The Riemann Hypothesis: open for 167 years.</b> Every non-trivial zero has real part ½. Then the wave from each pair of zeros has size about <span class="tex">2\sqrt{x}/(|\rho| \log x)</span>, as in step 13, and the error in Gauss's guess is as small as it could be, <span class="tex">|\pi(x) - \operatorname{Li}(x)| \le C\sqrt{x}\,\log x</span> (von Koch 1901). That bound is larger than any one wave, by a factor that grows like <span class="tex">(\log x)^2</span>, because it has to cover all the waves together. A single zero with real part <span class="tex">\beta &gt; \tfrac12</span> would add a wave growing like <span class="tex">x^\beta</span>, and the primes would be correspondingly less regular.</li>
+        <li class="news"><b>News, late 2026: perhaps proved.</b> On 20 November 2026 Levent Alpöge, a mathematician at Anthropic, <a href="https://alpo.ge/remark.pdf">released a proof</a> of the Riemann Hypothesis developed with Anthropic's AI model Claude. A much shorter version of its computer-checked proof, <a href="https://github.com/lsernau/grh-lean">by Luke Sernau and others</a>, followed on 25 November. On 12 December OpenAI released <a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">a proof of its own</a>, which covers a wider family of zeta functions, with the Riemann Hypothesis as a special case. Being accepted takes three things, and so far there is only the first:
           <ul>
-            <li><strong>Checked by computer: yes.</strong> Both proofs are written in Lean, a language in which a computer checks every step. The teams behind Lean and its library of checked mathematics (Mathlib) have said that the check of the November proof passes. Andrew Sutherland, a mathematician at MIT, has rerun the checks of both proofs independently, and both pass. As he points out, the check covers the statements as they are written in Lean. Whether those say what OpenAI's papers claim is a separate question.</li>
-            <li><strong>Reviewed by mathematicians: not yet.</strong> What is missing is a human-readable proof that mathematicians have studied and agreed on. Long written accounts of the November proof have appeared. One, by Baiying Liu (27 November), is offered as complete, but we know of none that has been through peer review. OpenAI's proof is also waiting for review.</li>
+            <li><strong>Checked by computer: yes.</strong> Both proofs are written in Lean, a language in which a computer checks every step. The teams behind Lean and its library of checked mathematics (Mathlib) have said that the check of the November proof passes. Andrew Sutherland, a mathematician at MIT, has rerun the checks independently, and they pass: for <a href="https://math.mit.edu/~drew/grh/">the November proof</a>, <a href="https://math.mit.edu/~drew/shortgrh/">its shorter version</a> and <a href="https://math.mit.edu/~drew/erh/">OpenAI's proof</a>. As he points out, the check covers the statements as they are written in Lean. Whether those say what OpenAI's papers claim is a separate question.</li>
+            <li><strong>Reviewed by mathematicians: not yet.</strong> What is missing is a human-readable proof that mathematicians have studied and agreed on. Long written accounts of the November proof have appeared. One, <a href="https://arxiv.org/abs/2611.38136">by Baiying Liu</a> (27 November), is offered as complete, but we know of none that has been through peer review. OpenAI's proof is also waiting for review.</li>
             <li><strong>Officially recognised: not yet.</strong> The Clay Mathematics Institute called the November announcement "a moment of enormous historic significance", but has not declared the problem solved. Its rules for the million-dollar prize ask for a published proof, at least two years from publication, and general acceptance by mathematicians.</li>
           </ul>
           If either proof stands, what this page says follows from the Riemann Hypothesis becomes a theorem. (As of 29 December 2026.)</li>
@@ -2318,10 +2329,11 @@
     <!-- Side journey: why a zero makes a wave -->
     <section class="stop" data-stop="waves/1">
       <h2>1 · x<sup>ρ</sup> goes round in circles</h2>
-      <p>Take a zero on the critical line, <span class="tex">\rho = \tfrac12 + i\gamma</span>, like all those used on this page. (Part 3 of this journey asks what a zero off the line would do.) Use <span class="tex">x^\rho = e^{\rho\log x}</span> and Euler's formula:</p>
+      <p>Take a zero on the critical line, <span class="tex">\rho = \tfrac12 + i\gamma</span>, like all those used on this page. (The slider for β in the figure moves it off the line. Part 3 of this journey asks what such a zero would do to the count of primes.) Use <span class="tex">x^\rho = e^{\rho\log x}</span> and Euler's formula:</p>
       <a class="detour" href="#step-13-waves-1-eitheta-1" data-into="eitheta-1"><span class="tag">Side journey · 2 parts</span><b>Euler’s formula: e<sup>iθ</sup> = cos θ + i sin θ</b><span>Why raising e to an imaginary power turns a point round a circle, and how that makes waves.</span></a>
       <div class="tex display">x^\rho = x^{1/2}\, e^{i\gamma\log x} = \sqrt{x}\,\big(\cos(\gamma\log x) + i\sin(\gamma\log x)\big).</div>
       <p>As <span class="tex">x</span> grows, <span class="tex">x^\rho</span> spirals out around 0. Its distance from 0 is <span class="tex">\sqrt x</span>, set by the real part ½, and its angle is <span class="tex">\gamma\log x</span>, set by the height γ. Its real part therefore swings between <span class="tex">-\sqrt x</span> and <span class="tex">\sqrt x</span>, faster for higher zeros and evenly spaced in <span class="tex">\log x</span>.</p>
+      <div class="slot" data-fig="waves/1"></div>
     </section>
     <section class="stop" data-stop="waves/2">
       <h2>2 · A pair of zeros makes a real wave</h2>
@@ -2337,7 +2349,7 @@
       <div class="tex display">\frac{2x^\beta}{|\rho|\log x},</div>
       <p>which eventually outgrows every wave from the zeros on the line, all of size about <span class="tex">\sqrt x</span>. The count of primes would then stray from Li(x) by roughly <span class="tex">x^\beta</span>, much more than it does if every zero is on the line.</p>
       <p>That is what the Riemann Hypothesis is about. It is equivalent to the statement that <span class="tex">|\pi(x) - \operatorname{Li}(x)|</span> is at most a constant times <span class="tex">\sqrt x \log x</span>. In other words, the primes are as regular as they could possibly be.</p>
-      <p class="status">The off-line zero here is imaginary. No zero off the line exists up to height <span class="tex">3\times10^{12}</span> (Platt and Trudgian 2021), and the picture uses γ = 14.13 only to show the shape.</p>
+      <p class="status">The off-line zero here is made up. No zero off the line exists up to height <span class="tex">3\times10^{12}</span> (Platt and Trudgian 2021), and the picture uses γ = 14.13 only to show the shape.</p>
     </section>
 
     <!-- Side journey: the product over zeros -->
