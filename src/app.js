@@ -100,6 +100,20 @@
   }
   addEventListener('resize', () => { settleBar(); centreStep(); });
   const nameTab = (page) => { document.title = page ? `${page} – Riemann Prime Formula` : 'Riemann Prime Formula'; };
+  // The step last looked at is kept in the reader's own browser, by name in case the numbers change, so that
+  // the overview can offer to carry on from there. Some browsers and hosts allow no storage: then nothing is offered.
+  const LAST_STEP = 'riemann-last-step';
+  function rememberStep() {
+    try {
+      if (state.step > 0) localStorage.setItem(LAST_STEP, stepId());
+      const n = STEP_IDS.indexOf(localStorage.getItem(LAST_STEP));
+      $('carryOn').hidden = n < 1;
+      if (n < 1) return;
+      const button = $('carryOn').querySelector('button');
+      button.dataset.goto = n;
+      button.textContent = `Carry on from step ${n}: ${document.querySelector(`#steps [data-step="${n}"] span`).textContent} →`;
+    } catch { $('carryOn').hidden = true; }
+  }
   function setStep(n, push = true) {
     n = Math.max(0, Math.min(STEPS, n));
     if (STEP_IDS[n] !== 'zeros') setPlaying(false);
@@ -109,6 +123,7 @@
     state.step = n;
     state.journey = null;
     state.hover = null;
+    rememberStep();
     showPanels();
     markStep(n);
     $('prev').disabled = n === 0;
@@ -194,6 +209,7 @@
     state.step = from;
     state.journey = { id, stop, chain };
     state.hover = null;
+    rememberStep();
     markStep(from);
     showPanels();
     // Where "back" goes: the stop this journey was opened from, or the step.
@@ -1077,7 +1093,7 @@
   $('zeros0').addEventListener('input', (e) => { state.zeros0 = Number(e.target.value); redraw(); });
   $('less0').addEventListener('click', () => setZeros0(state.zeros0 - 1));
   $('more0').addEventListener('click', () => setZeros0(state.zeros0 + 1));
-  all('.road button[data-goto], .route button[data-goto]').forEach((b) => b.addEventListener('click', () => {
+  all('.road button[data-goto], .route button[data-goto], #carryOn button').forEach((b) => b.addEventListener('click', () => {
     setStep(Number(b.dataset.goto));
     scrollTo(0, 0);
   }));

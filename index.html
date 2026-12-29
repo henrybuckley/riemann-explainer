@@ -989,6 +989,7 @@
     <!-- Step 0: overview -->
     <section class="note" data-note="0">
       <h2>0 · The big picture</h2>
+      <p id="carryOn" hidden><button type="button"></button></p>
       <p>How many prime numbers are there up to a given number <span class="tex">x</span>? The primes 2, 3, 5, 7, 11, 13, … never run out, but they thin out as they go, and they arrive irregularly: no simple rule says where the next one will be. Their <em>count</em>, though, follows a law. As a teenager, around 1792, Gauss guessed that near <span class="tex">x</span> about one number in <span class="tex">\log x</span> is prime (log is the natural logarithm).</p>
       <p>In November 1859 Bernhard Riemann sent the Berlin Academy an eight-page paper, his only one on prime numbers: <em>On the Number of Primes Less Than a Given Magnitude</em>. It gives an exact formula for the count. The formula has a smooth main part, close to Gauss's guess, plus one wave for each pair of zeros of a function now called the Riemann zeta function, <span class="tex">\zeta(s)</span>. This page builds that formula one step at a time, then lets you watch it work.</p>
       <h3>Where we are going</h3>
@@ -1769,6 +1770,13 @@
         <li><b>For the mathematics in full:</b> H. M. Edwards, <a href="https://store.doverpublications.com/products/9780486417400"><em>Riemann's Zeta Function</em></a>. It goes through the paper in detail, then follows what others made of it. It needs university mathematics.</li>
         <li><b>With pictures and little calculus:</b> Barry Mazur and William Stein, <a href="https://wstein.org/rh/"><em>Prime Numbers and the Riemann Hypothesis</em></a>.</li>
         <li><b>For the history and the people:</b> John Derbyshire, <em>Prime Obsession</em>. Its chapters alternate between the story and the mathematics.</li>
+      </ul>
+      <h3>How the numbers are computed</h3>
+      <p>Riemann's formula is exact, but only with all the zeros included, and there are infinitely many. The graphs in this page use 1000 pairs at most, so every curve built from zeros is an approximation. All the numbers are worked out in your browser, except for the list of zeros.</p>
+      <ul>
+        <li><b>ζ(s).</b> Where <span class="tex">\operatorname{Re} s \ge 0</span>, the page adds up the first terms of the series <span class="tex">\sum 1/n^s</span>, then adds a correction that stands in for all the rest. (This is called Euler–Maclaurin summation, and with the correction it works even where the series itself never settles.) Further left, it uses step 7's functional equation.</li>
+        <li><b>Li(x) and Li(x<sup>ρ</sup>).</b> These integrals cannot be written with everyday functions, so the page adds up series for them, or uses a continued fraction. Which one it uses depends on the size of the number.</li>
+        <li><b>The zeros.</b> The heights of the first 1000 were computed beforehand, by looking for changes of sign as in step 8. A sample of them was compared with Andrew Odlyzko's published tables.</li>
       </ul>
     </section>
 
