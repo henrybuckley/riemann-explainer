@@ -116,7 +116,7 @@
   }
   function setStep(n, push = true) {
     n = Math.max(0, Math.min(STEPS, n));
-    if (STEP_IDS[n] !== 'zeros') setPlaying(false);
+    if (n !== state.step) setPlaying(false);
     // Only a journey off this same step counts as coming back to it.
     const from = state.step === n ? state.journey : null;
     const leftAt = scrollY;
@@ -423,7 +423,8 @@
     }
     const f = fine.s, end = performance.now() + 20;
     while (f.ready() < count && performance.now() < end) f.sum(Math.min(count, f.ready() + 5));
-    if (f.ready() >= Math.min(count, ZEROS.length)) return f;
+    // The overview's full range is too coarse to stand in for a close-up, so there the waves come in as they are ready.
+    if (id === 'c0' || f.ready() >= Math.min(count, ZEROS.length)) return f;
     dirty = true;
     return full;
   }
@@ -1086,9 +1087,9 @@
   }
 
   // ------------------------------------------------------------ step 0: the overview
-  // Where the page is going, at a glance: π(x) up to 100 rebuilt from the zeros,
-  // the same sum as step 15 (they share its cached waves).
-  const OVERVIEW_X = 100;
+  // Where the page is going, at a glance: π(x) rebuilt from the zeros, the same
+  // sum as step 15. It opens on x up to 25 (OPENING) and goes up to this.
+  const OVERVIEW_X = 1000;
   function setZeros0(k) {
     state.zeros0 = Math.max(0, Math.min(Number($('zeros0').max), k));
     $('zeros0').value = state.zeros0;
@@ -1097,6 +1098,7 @@
   $('zeros0').addEventListener('input', (e) => { state.zeros0 = Number(e.target.value); redraw(); });
   $('less0').addEventListener('click', () => setZeros0(state.zeros0 - 1));
   $('more0').addEventListener('click', () => setZeros0(state.zeros0 + 1));
+  $('play0').addEventListener('click', () => setPlaying(!state.playing));
   all('.road button[data-goto], .route button[data-goto], #carryOn .go').forEach((b) => b.addEventListener('click', () => {
     setStep(Number(b.dataset.goto));
     scrollTo(0, 0);
@@ -1237,13 +1239,20 @@
     redraw();
   }
   let playClock = 0;
+  // The two graphs that can add their zeros automatically: the overview's and step 15's.
+  const PLAYERS = {
+    overview: { button: 'play0', count: () => state.zeros0, set: setZeros0, series: () => viewSeries('pi', OVERVIEW_X, 'c0', state.zeros0) },
+    zeros: { button: 'play5', count: () => state.zeros5, set: setZeros5, series: () => series('pi', state.range5) },
+  };
   function setPlaying(on) {
-    if (on && state.zeros5 >= ZEROS.length) setZeros5(0);
+    const player = PLAYERS[stepId()];
+    if (!player) { state.playing = false; return; }
+    if (on && player.count() >= ZEROS.length) player.set(0);
     if (on) state.pick5 = null; // follow the newest
     state.playing = on;
     playClock = performance.now();
-    $('play5').setAttribute('aria-pressed', String(on));
-    $('play5Icon').setAttribute('d', on ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4l14 8-14 8z');
+    $(player.button).setAttribute('aria-pressed', String(on));
+    $(`${player.button}Icon`).setAttribute('d', on ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4l14 8-14 8z');
     redraw();
   }
   // Playback speeds up as zeros are added: slow at first, so that each early wave can be seen.
@@ -1506,10 +1515,12 @@
     switch (stepId()) {
       case 'overview': {
         const K = state.zeros0;
-        if (K === 0) return 'With no zeros the orange curve has no steps at the primes. It follows the staircase on average, as Gauss\'s guess does, but it knows nothing about where each prime is. Add pairs of zeros with the slider or +.';
+        if (K === 0) return 'With no zeros the orange curve has no steps at the primes. It follows the staircase on average, as Gauss\'s guess does, but it knows nothing about where each prime is. Add pairs of zeros with the slider, + or the play button.';
         if (K < 10) return `${K === 1 ? 'One pair' : K + ' pairs'} of zeros: the first waves make the curve swing above and below the orange one, with bumps near the first primes.`;
-        if (K < 100) return `${K} pairs: the curve climbs in steps near the first primes. Each climb gets wider further along, so towards 100 (“Show all”) the steps are still blurred. More pairs sharpen them.`;
-        return `With ${K} pairs the curve climbs by one at almost every prime and passes through the middle of each jump: the count of primes, rebuilt from the zeros of ζ. Step 15 goes up to 1000, with 1000 pairs.`;
+        if (K < 100) return `${K} pairs: the curve climbs in steps near the first primes. Each climb gets wider further along, so up to 1000 (“Show all”) the steps are still blurred. More pairs sharpen them.`;
+        const end = zoom.c0 ? zoom.c0.b : OVERVIEW_X, width = 2.8 * end / ZEROS[K - 1];
+        if (width > 2) return `With ${K} pairs each climb takes a width of about ${fmt(width, 1)} at x = ${fmt(end, 0)}, and less further left. Primes closer together than that still blur into one step.`;
+        return `With ${K} pairs the curve climbs by one at each prime in view and passes through the middle of each jump: the count of primes, rebuilt from the zeros of ζ.`;
       }
       case 'primes': {
         const k = state.sieve;
@@ -1697,14 +1708,13 @@
   function frame(now) {
     if (state.playing) {
       const dt = (now - playClock) / 1000;
-      const add = Math.floor(dt * playRate(state.zeros5));
+      const player = PLAYERS[stepId()], count = player.count();
+      const add = Math.floor(dt * playRate(count));
       if (add > 0) {
         playClock = now;
-        const s = series('pi', state.range5);
         // Don't run ahead of the computation.
-        const next = Math.min(state.zeros5 + add, Math.max(state.zeros5, s.ready() + 1));
-        setZeros5(next);
-        if (state.zeros5 >= ZEROS.length) setPlaying(false);
+        player.set(Math.min(count + add, Math.max(count, player.series().ready() + 1)));
+        if (player.count() >= ZEROS.length) setPlaying(false);
       }
       dirty = true;
     }
@@ -1724,7 +1734,9 @@
       if ($('watchText').textContent !== text) $('watchText').textContent = text;
     } else if (!state.journey && (stepId() === 'overview' || stepId() === 'explicit' || stepId() === 'zeros')) {
       // Work ahead on the waves while nothing else is happening.
-      const s = stepId() === 'explicit' ? series('J', state.range4) : series('pi', stepId() === 'overview' ? OVERVIEW_X : state.range5);
+      let s = stepId() === 'explicit' ? series('J', state.range4) : series('pi', stepId() === 'overview' ? OVERVIEW_X : state.range5);
+      // On the overview, first the stretch in view, then the whole range.
+      if (stepId() === 'overview' && zoomed('c0') && fine && fine.s.ready() < ZEROS.length) s = fine.s;
       if (s.precompute(8) && s.ready() % 50 === 0) dirty = true;
     }
     requestAnimationFrame(frame);
