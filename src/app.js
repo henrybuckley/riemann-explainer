@@ -442,6 +442,7 @@
     const hint = bar.querySelector('.zhint');
     if (hint.textContent !== text) hint.textContent = text;
     bar.querySelector('.zbtns').hidden = !on;
+    if (k === 'c0') $('reset0').disabled = z.a === OPENING.c0[0] && z.b === OPENING.c0[1] && state.zeros0 === Number($('zeros0').defaultValue);
   }
   function zoomable(id) {
     const el = $(id), pts = new Map();
@@ -1099,6 +1100,16 @@
   $('less0').addEventListener('click', () => setZeros0(state.zeros0 - 1));
   $('more0').addEventListener('click', () => setZeros0(state.zeros0 + 1));
   $('play0').addEventListener('click', () => setPlaying(!state.playing));
+  // Reset: the graph as the page opened, both the stretch in view and the number of pairs.
+  const reset0 = document.createElement('button');
+  Object.assign(reset0, { type: 'button', id: 'reset0', textContent: 'Reset', title: 'Back to the graph as it was at first' });
+  $('zb-c0').append(reset0);
+  reset0.addEventListener('click', () => {
+    setPlaying(false);
+    setZeros0(Number($('zeros0').defaultValue));
+    setZoom('c0', ...OPENING.c0);
+    zoomMoved = -Infinity; // no wait: draw the close-up at once
+  });
   all('.road button[data-goto], .route button[data-goto], #carryOn .go').forEach((b) => b.addEventListener('click', () => {
     setStep(Number(b.dataset.goto));
     scrollTo(0, 0);
