@@ -948,20 +948,33 @@
       <p>The white staircase is the count of primes up to 100: it climbs by one at each prime. The orange curve is the smooth part of Riemann's formula. Each pair of zeros of ζ adds a wave to it, and the blue curve is the result. Drag the slider to add more pairs and watch the waves bend the curve into the staircase.</p>
       <div class="slot" data-fig="overview" data-watch></div>
       <h3>The steps</h3>
+      <h4 class="part">The primes <span>steps 1 to 3</span></h4>
       <ol class="road">
         <li><button type="button" data-goto="1"><b>1</b><span><strong>Prime numbers.</strong> What primes are, the sieve that finds them, and Euclid's proof that they never run out.</span></button></li>
         <li><button type="button" data-goto="2"><b>2</b><span><strong>Counting primes.</strong> The staircase π(x), and how closely Gauss's guess Li(x) follows it.</span></button></li>
         <li><button type="button" data-goto="3"><b>3</b><span><strong>Euler's product.</strong> How a sum over all whole numbers equals a product over the primes. That sum is ζ(s).</span></button></li>
+      </ol>
+      <h4 class="part">The zeta function <span>steps 4 to 8</span></h4>
+      <ol class="road">
         <li><button type="button" data-goto="4"><b>4</b><span><strong>Complex s.</strong> What happens to ζ(s) when s is a complex number, where its series stops working, and how ζ carries on beyond it.</span></button></li>
         <li><button type="button" data-goto="5"><b>5</b><span><strong>Going round 0.</strong> An integral for ζ(s) that fails near 0, and Riemann's plan for going round the trouble.</span></button></li>
         <li><button type="button" data-goto="6"><b>6</b><span><strong>Riemann's loop.</strong> How adding up round a loop gives ζ(s) a value at every complex s except 1.</span></button></li>
         <li><button type="button" data-goto="7"><b>7</b><span><strong>The mirror.</strong> Pushing the loop outwards ties ζ(s) to ζ(1 − s): a mirror symmetry, called the functional equation.</span></button></li>
         <li><button type="button" data-goto="8"><b>8</b><span><strong>ζ in the plane.</strong> ζ(s) over the whole plane: where the mirror symmetry lets its zeros be, and a colour picture that shows them.</span></button></li>
+      </ol>
+      <h4 class="part">From the primes to ζ, and back <span>steps 9 and 10</span></h4>
+      <ol class="road">
         <li><button type="button" data-goto="9"><b>9</b><span><strong>Riemann's J(x).</strong> A staircase that also counts prime powers, and a formula that gives log ζ(s) from it.</span></button></li>
         <li><button type="button" data-goto="10"><b>10</b><span><strong>Back from ζ to J(x).</strong> The other direction: an integral that gets J(x) out of ζ, without knowing any primes.</span></button></li>
+      </ol>
+      <h4 class="part">Riemann's formula <span>steps 11 to 13</span></h4>
+      <ol class="road">
         <li><button type="button" data-goto="11"><b>11</b><span><strong>ζ from its zeros.</strong> The same function that step 9 builds from the primes, written with one term for each zero.</span></button></li>
         <li><button type="button" data-goto="12"><b>12</b><span><strong>The pole gives Li(x).</strong> The first piece of J(x): bending a line in the plane turns the pole of ζ at 1 into Gauss's guess.</span></button></li>
         <li><button type="button" data-goto="13"><b>13</b><span><strong>The explicit formula.</strong> J(x) as a smooth part plus one wave for each pair of zeros.</span></button></li>
+      </ol>
+      <h4 class="part">The primes again <span>steps 14 to 16</span></h4>
+      <ol class="road">
         <li><button type="button" data-goto="14"><b>14</b><span><strong>From J(x) to π(x).</strong> How to take the prime powers out of J(x), so that only the primes are left.</span></button></li>
         <li><button type="button" data-goto="15"><b>15</b><span><strong>Zeros make primes.</strong> The waves added together rebuild π(x), one pair of zeros at a time.</span></button></li>
         <li><button type="button" data-goto="16"><b>16</b><span><strong>Looking back.</strong> The whole route on one screen, what is proved, and what grew out of it.</span></button></li>
@@ -975,16 +988,20 @@
         <li><strong>Steps 15 and 16</strong> put the results together. You can enjoy the pictures in them without having followed all the working.</li>
       </ul>
       <p>Green <b>Side journey</b> cards next to the text explain the tools, such as logarithms, complex numbers, integrals and the Γ function, in up to four short parts, most with their own pictures. They start from the beginning, but they are quick introductions, not a full course. A few theorems are quoted without proof.</p>
-      <p>You don't have to follow everything to reach the end. In a hard step, read the opening, try the picture, take the result on trust and go on. If you skip steps 5 to 7, come back to step 5 before step 10, because steps 10, 12 and 13 use its rule about loops.</p>
+      <p>You don't have to follow everything to reach the end. Each step has a box at the top that says in brief what the step does and, in most steps, which result to carry forward and where to go if you are happy to accept it. In a hard step, read the box, try the picture and go on. If you skip steps 5 to 7, come back to step 5 before step 10, because steps 10, 12 and 13 use its rule about loops.</p>
       <p>Every picture is live. Drag the sliders, press + and − to nudge the main control, and point at a curve (or tap it) to read off its values. The box under each picture says what to watch for. The number keys jump to a step (1 then 0 for step 10, and so on up to 1 then 6 for step 16), ← and → move between steps, and ? lists all the controls.</p>
       <h3>What is proved</h3>
-      <p>Each step opens with a line saying what in it is proved, and by whom. Riemann's formula itself is proved. What is not settled is where the zeros of ζ lie. The Riemann Hypothesis says they all lie on one line; it has been open since 1859. A computer-checked proof was released in November 2026 and is still being examined. Step 16 says what follows from it and where things stand.</p>
+      <p>The boxes at the top of steps 1 to 15 say what is proved in each step, and by whom. Riemann's formula itself is proved. What is not settled is where the zeros of ζ lie. The Riemann Hypothesis says they all lie on one line; it has been open since 1859. A computer-checked proof was released in November 2026 and is still being examined. Step 16 says what follows from it and where things stand.</p>
     </section>
 
     <!-- Step 1 -->
     <section class="note" data-note="1">
       <h2>1 · Prime numbers</h2>
-      <p class="status proved">Proved: that there are infinitely many primes, and that factorisation into primes is unique (Euclid, about 300 BC).</p>
+      <div class="brief">
+        <p><b>In brief.</b> This step says what primes are, how to find them, and why they never run out.</p>
+        <p><b class="proved">Proved:</b> that there are infinitely many primes, and that factorisation into primes is unique (Euclid, about 300 BC).</p>
+        <p><b>Carry forward:</b> every whole number above 1 is a product of primes in exactly one way. Step 3 depends on it.</p>
+      </div>
       <p>A <em>prime number</em> is a whole number greater than 1 whose only divisors are 1 and itself: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, … Every other whole number above 1 is <em>composite</em>: it splits into smaller factors, like <span class="tex">12 = 2 \times 2 \times 3</span>.</p>
       <h3>The building blocks of multiplication</h3>
       <p>Every whole number greater than 1 is a product of primes in exactly one way, apart from the order of the factors. This is the <em>fundamental theorem of arithmetic</em>. Primes are to multiplication what atoms are to chemistry, and the whole of this page rests on that fact.</p>
@@ -1010,9 +1027,15 @@
     <!-- Step 2 -->
     <section class="note" data-note="2">
       <h2>2 · Counting primes</h2>
-      <p class="status proved">Proved: that Gauss's guess below is right in the long run, in percentage terms. This is the prime number theorem (Hadamard and de la Vallée Poussin, 1896, using Riemann's ideas).</p>
-      <p><span class="tex">\pi(x)</span> counts the primes up to <span class="tex">x</span>. As a graph it is a staircase that climbs by one at each prime. Close up the steps look irregular; from far away it is smooth. As a teenager Gauss guessed that primes near <span class="tex">x</span> have density about <span class="tex">1/\log x</span> (one number in <span class="tex">\log x</span> is prime), so that the count up to <span class="tex">x</span> is about the area under the curve <span class="tex">1/\log t</span>:</p>
+      <div class="brief">
+        <p><b>In brief.</b> The number of primes up to <span class="tex">x</span> is written <span class="tex">\pi(x)</span>. It climbs irregularly, but this step shows how closely it follows a smooth curve that Gauss guessed.</p>
+        <p><b class="proved">Proved:</b> that Gauss's guess is right in the long run, in percentage terms. This is the prime number theorem (Hadamard and de la Vallée Poussin, 1896, using Riemann's ideas).</p>
+        <p><b>Carry forward:</b> the names <span class="tex">\pi(x)</span>, for the count of primes, and <span class="tex">\operatorname{Li}(x)</span>, for Gauss's guess, which is the area under the curve <span class="tex">1/\log t</span> up to <span class="tex">x</span>.</p>
+        <p><b>If you accept that:</b> go on to step 3.</p>
+      </div>
+      <p>As a graph, <span class="tex">\pi(x)</span> is a staircase that climbs by one at each prime. Close up the steps look irregular; from far away it is smooth. As a teenager Gauss guessed that primes near <span class="tex">x</span> have density about <span class="tex">1/\log x</span> (one number in <span class="tex">\log x</span> is prime), so that the count up to <span class="tex">x</span> is about the area under the curve <span class="tex">1/\log t</span>:</p>
       <div class="tex display">\pi(x) \approx \operatorname{Li}(x) = \int_0^x \frac{dt}{\log t}.</div>
+      <p>One point needs care. At <span class="tex">t = 1</span> the logarithm is 0, so <span class="tex">1/\log t</span> shoots off to infinity, downwards just before 1 and upwards just after it. The infinite parts on the two sides cancel, and the area that is left is finite. The side journey on Li(x) as an area says how.</p>
       <a class="detour" href="#step-2-logs-1"><span class="tag">Side journey · 3 parts</span><b>Logarithms and e</b><span>What log x means, why mathematicians use the natural log and the number e, and why primes near x have density about 1/log x.</span></a>
       <a class="detour" href="#step-2-area-1"><span class="tag">Side journey · 2 parts</span><b>Li(x) as an area</b><span>What an integral means, the area under a curve, and why the area under 1/log t counts the primes.</span></a>
       <a class="detour" href="#step-2-sizes-1"><span class="tag">Side journey · 3 parts</span><b>What “right in the long run” means</b><span>The exact meaning, written with the sign ~; how far off Gauss’s guess can be (which step 16 returns to); and how log x, √x and x compare on a log chart.</span></a>
@@ -1024,10 +1047,15 @@
     <!-- Step 3 -->
     <section class="note" data-note="3">
       <h2>3 · Euler's product</h2>
-      <p class="status proved">Proved: Euler (1737).</p>
-      <p>Riemann's starting point is Euler's discovery that, for <span class="tex">s &gt; 1</span>,</p>
+      <div class="brief">
+        <p><b>In brief.</b> Riemann's starting point is a discovery of Euler's: a certain sum over all the whole numbers equals a product with one factor for each prime. This step shows why, building up the product one prime at a time.</p>
+        <p><b class="proved">Proved:</b> by Euler (1737).</p>
+        <p><b>Carry forward:</b> the sum is called <span class="tex">\zeta(s)</span>. For <span class="tex">s &gt; 1</span> it is also a product over the primes, and at <span class="tex">s = 1</span> it becomes infinite, which is called a <em>pole</em>.</p>
+        <p><b>If you accept that:</b> read the formula just below, which the later steps use, and go on to step 4.</p>
+      </div>
+      <p>Euler's discovery is that, for <span class="tex">s &gt; 1</span>,</p>
       <div class="tex display">\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s} = \prod_{p\ \text{prime}} \frac{1}{1 - p^{-s}}.</div>
-      <p>The left side, a sum over all whole numbers, knows nothing about primes; the right side, a product with one factor for each prime, knows nothing else. This step shows why they are equal, building up one prime at a time.</p>
+      <p>The left side, a sum over all whole numbers, knows nothing about primes; the right side, a product with one factor for each prime, knows nothing else.</p>
       <h3>One prime: a geometric series</h3>
       <p>Each factor of Euler's product belongs to one prime, and each is a <em>geometric series</em>. For a number <span class="tex">r</span> between 0 and 1,</p>
       <div class="tex display">1 + r + r^2 + r^3 + \cdots = \frac{1}{1 - r}.</div>
@@ -1070,8 +1098,13 @@
     <!-- Step 4 -->
     <section class="note" data-note="4">
       <h2>4 · Letting s be complex</h2>
-      <p class="status proved">Proved: everything in this step. It is standard complex analysis: the alternating series goes back to Euler, and the uniqueness of analytic continuation was known by Riemann's time.</p>
-      <p>Step 3 uses ζ(s) only for real numbers <span class="tex">s</span> greater than 1. Riemann's first new move is to let <span class="tex">s</span> be a complex number, <span class="tex">s = \sigma + it</span>: a point in a plane, with real part σ across and imaginary part <span class="tex">t</span> up. This step shows what that does to the series, where the series stops working, and why ζ still makes sense beyond it. Steps 5 and 6 then carry ζ over the whole plane, step 7 finds a mirror symmetry in it, and step 8 shows where its zeros are.</p>
+      <div class="brief">
+        <p><b>In brief.</b> Riemann lets <span class="tex">s</span> be a complex number, a point in a plane. This step shows what that does to the series for <span class="tex">\zeta(s)</span>, where the series stops working, and why ζ still makes sense beyond it.</p>
+        <p><b class="proved">Proved:</b> everything in this step. It is standard complex analysis: the alternating series goes back to Euler, and the uniqueness of analytic continuation was known by Riemann's time.</p>
+        <p><b>Carry forward:</b> ζ has values beyond the reach of its series, and there is only one way to give it them. Also, an imaginary part in a power is a turn. That is where the waves of steps 13 and 15 come from.</p>
+        <p><b>If you accept that:</b> read “So what is ζ?” at the end of this step, which says what the name means from here on, and go on to step 5.</p>
+      </div>
+      <p>Step 3 uses ζ(s) only for real numbers <span class="tex">s</span> greater than 1. Riemann's first new move is to let <span class="tex">s</span> be a complex number, <span class="tex">s = \sigma + it</span>: a point in a plane, with real part σ across and imaginary part <span class="tex">t</span> up.</p>
       <a class="detour" href="#step-4-complex-1"><span class="tag">Side journey · 3 parts</span><b>Complex numbers and the plane</b><span>What i is, a + bi as a point, adding as moving, multiplying as turning and stretching, and how to read the colour pictures.</span></a>
       <p>Why go to the trouble? There are two reasons, and this step shows both. Complex powers <em>turn</em>, and these turns are what become the waves of steps 13 and 15. And functions of a complex number are <em>rigid</em>: once ζ is known in one region, there is only one way to carry it on.</p>
       <h3>Each term is a turning arrow</h3>
@@ -1122,9 +1155,13 @@
     <!-- Step 5 -->
     <section class="note" data-note="5">
       <h2>5 · Going round 0</h2>
-      <p class="status proved">Proved: everything in this step. The integral and the plan are from Riemann's paper (1859), and the rule about loops is Cauchy's (1825 to 1831).</p>
-      <p>Step 4 carries ζ as far as the right half of the plane, <span class="tex">\sigma &gt; 0</span>, apart from the pole at 1. In 1859 Riemann reached the rest of the plane too, with an integral round a loop. This step starts from an ordinary integral that, like ζ's series, works only for <span class="tex">\sigma &gt; 1</span>. It explains why he bends the path of that integral round 0, and covers the two things he needs to do it: adding up round a loop, and powers of complex numbers. Step 6 then uses the loop to give ζ a value at every <span class="tex">s</span> except 1, and step 7 gets a symmetry between <span class="tex">s</span> and <span class="tex">1 - s</span> from the same loop.</p>
-      <p>These three steps are a level harder than the ones before. The side journeys fill in the working, and step 8 needs only the results.</p>
+      <div class="brief">
+        <p><b>In brief.</b> Riemann turns ζ's series into an integral. Like the series, it works only for <span class="tex">\sigma &gt; 1</span>, because of trouble near 0. So he plans to go round 0 in the complex plane. This step sets out the plan, and the two things it needs: adding up round a loop, and powers of complex numbers.</p>
+        <p><b class="proved">Proved:</b> everything in this step. The integral and the plan are from Riemann's paper (1859), and the rule about loops is Cauchy's (1825 to 1831).</p>
+        <p><b>Carry forward:</b> the rule about loops. The total round a loop does not change when the loop is moved, as long as it does not cross a point where the function blows up (a <em>pole</em>) or a line where its value jumps (a <em>cut</em>). Each pole inside adds a fixed amount to the total.</p>
+        <p><b>If you would rather move on:</b> Steps 5 to 7 are a level harder than the ones before. To take all three steps on trust, read the boxes at the top of steps 6 and 7 and go on to step 8. Come back to this step before step 10, where the rule about loops is needed again.</p>
+      </div>
+      <p>Step 4 carries ζ as far as the right half of the plane, <span class="tex">\sigma &gt; 0</span>, apart from the pole at 1. In 1859 Riemann reached the rest of the plane too, with an integral round a loop. Steps 5 to 7 follow him, and the side journeys fill in the working.</p>
       <h3>Riemann's integral</h3>
       <p>Riemann did not use alternating signs. He began by rewriting the series as an area under a curve, using Euler's Γ function, which stretches the factorial to all numbers: <span class="tex">\Gamma(n) = (n-1)!</span> for whole numbers <span class="tex">n</span>, and it fills in smoothly between them. For <span class="tex">s &gt; 1</span>,</p>
       <div class="tex display">\Gamma(s)\,\zeta(s) = \int_0^\infty \frac{x^{s-1}}{e^x - 1}\,dx.</div>
@@ -1179,10 +1216,15 @@
     <!-- Step 6 -->
     <section class="note" data-note="6">
       <h2>6 · Riemann's loop</h2>
-      <p class="status proved">Proved: everything in this step, by Riemann (1859). It uses one fact about the Γ function, Euler's reflection formula, which a side journey proves.</p>
+      <div class="brief">
+        <p><b>In brief.</b> Added up along its path, Riemann's loop turns out to be step 5's integral times a known factor. Dividing by that factor gives a formula for <span class="tex">\zeta(s)</span> that works far beyond the series.</p>
+        <p><b class="proved">Proved:</b> everything in this step, by Riemann (1859). It uses one fact about the Γ function, Euler's reflection formula, which a side journey proves.</p>
+        <p><b>Carry forward:</b> <span class="tex">\zeta(s)</span> has a value at every complex <span class="tex">s</span> except 1.</p>
+        <p><b>If you accept that:</b> go on to step 7, which begins with the formula for the loop and uses it again. If you are taking step 7 on trust too, read the box at the top of it and go on to step 8.</p>
+      </div>
       <p>Step 5 leaves us with an integral and a plan. The integral is</p>
       <div class="tex display">I(s) = \int_0^\infty \frac{x^{s-1}}{e^x - 1}\,dx = \Gamma(s)\,\zeta(s).</div>
-      <p>It works only for <span class="tex">s &gt; 1</span>, because of what happens near <span class="tex">x = 0</span>. The plan is to go round 0 instead of up to it. This step adds up along that path and finds <span class="tex">I(s)</span> again, times a known factor. To tell the two integrals apart, <span class="tex">I(s)</span> is called the <em>first integral</em>, and the new one the loop. Dividing by the factor gives a formula for ζ that works over the whole plane.</p>
+      <p>It works only for <span class="tex">s &gt; 1</span>, because of what happens near <span class="tex">x = 0</span>. The plan is to go round 0 instead of up to it. To tell the two integrals apart, <span class="tex">I(s)</span> is called the <em>first integral</em>, and the new one the loop.</p>
       <h3>The path</h3>
       <p>Both ends of the path are out at <span class="tex">+\infty</span>, where nothing can go wrong: far out, <span class="tex">1/(e^x - 1)</span> dies away like <span class="tex">e^{-x}</span>, faster than any power of <span class="tex">x</span> can grow. It comes in from far out just above the cut, as far as <span class="tex">x = \delta</span>, a small distance from 0. There the way in ends. It goes round 0 anticlockwise on a circle of radius <span class="tex">\delta</span>, which brings it back to <span class="tex">x = \delta</span>, now just below the cut. There the way out begins, and it runs just below the cut back out to infinity. Along this path Riemann integrates nearly the same thing as before, with <span class="tex">(-x)^{s-1}</span> in place of <span class="tex">x^{s-1}</span>. Call the result <span class="tex">I_{\text{loop}}(s)</span>:</p>
       <div class="tex display">I_{\text{loop}}(s) = \oint \frac{(-x)^{s-1}}{e^x - 1}\,dx.</div>
@@ -1232,10 +1274,15 @@
     <!-- Step 7 -->
     <section class="note" data-note="7">
       <h2>7 · The mirror</h2>
-      <p class="status proved">Proved: everything in this step, by Riemann (1859). One fact about the Γ function, Legendre's duplication formula, is quoted rather than proved.</p>
+      <div class="brief">
+        <p><b>In brief.</b> This step works out step 6's loop a second way, by making the circle round 0 bigger and bigger. The second answer contains <span class="tex">\zeta(1-s)</span> instead of <span class="tex">\zeta(s)</span>, and setting the two answers equal ties them together.</p>
+        <p><b class="proved">Proved:</b> everything in this step, by Riemann (1859). One fact about the Γ function, Legendre's duplication formula, is quoted rather than proved.</p>
+        <p><b>Carry forward:</b> the <em>functional equation</em>, a mirror symmetry between <span class="tex">s</span> and <span class="tex">1 - s</span>. It gives the values of ζ on the left of the plane from its values on the right.</p>
+        <p><b>If you accept that:</b> skip to “A mirror at Re s = ½” near the end of this step, which says what the symmetry means, and go on to step 8.</p>
+      </div>
       <p>Step 6 finds an integral round a loop that gives ζ everywhere:</p>
       <div class="tex display">\begin{aligned} I_{\text{loop}}(s) &amp;= \oint \frac{(-x)^{s-1}}{e^x - 1}\,dx \\ &amp;= -2i\sin(\pi s)\,\Gamma(s)\,\zeta(s). \end{aligned}</div>
-      <p>The path comes in from infinity just above the positive real axis, goes round 0, and goes back out just below. This step works out the same loop integral a second way, by making the circle round 0 bigger and bigger. The second answer contains <span class="tex">\zeta(1-s)</span> instead of <span class="tex">\zeta(s)</span>. Setting the two answers equal gives the <em>functional equation</em>, a symmetry between <span class="tex">s</span> and <span class="tex">1 - s</span>. If you would rather take that on trust, skip to "A mirror at Re s = ½" below, which says what it means.</p>
+      <p>The path comes in from infinity just above the positive real axis, goes round 0, and goes back out just below.</p>
       <h3>Pushing the loop out</h3>
       <p>The integrand has more poles. <span class="tex">1/(e^x - 1)</span> blows up wherever <span class="tex">e^x = 1</span>, and for complex <span class="tex">x</span> that happens at <span class="tex">x = 2\pi i n</span> for every whole number <span class="tex">n</span>, because <span class="tex">e^{2\pi i n}</span> is a turn by a whole number of full circles. So there are poles at <span class="tex">\pm 2\pi i, \pm 4\pi i, \pm 6\pi i, \dots</span> up and down the imaginary axis, as well as the one at 0 that the loop already goes round.</p>
       <p>Now stretch the loop outwards: the legs still come in along the cut, but the circle grows. Each time it passes a pair of poles <span class="tex">\pm 2\pi i n</span>, the rule about loops in step 5 says the loop's total changes by that pair.</p>
@@ -1269,8 +1316,12 @@
     <!-- Step 8 -->
     <section class="note" data-note="8">
       <h2>8 · ζ(s) in the whole plane</h2>
-      <p class="status proved">Proved: everything in this step except Riemann's remark near the end about where the zeros lie. Riemann proved the main results (1859); von Mangoldt completed the count of zeros (1905). The remark is the <strong>Riemann Hypothesis</strong>, unproved from 1859 until a claimed proof in November 2026 that is still being checked (see step 16).</p>
-      <p>Steps 5 and 6 carry ζ to the whole plane, apart from the pole at 1, and step 7 finds its mirror symmetry, <span class="tex">\Lambda(s) = \Lambda(1-s)</span>. This step uses the symmetry to say where the zeros of ζ can lie, then draws ζ over the plane in colour to show them.</p>
+      <div class="brief">
+        <p><b>In brief.</b> This step uses step 7's mirror symmetry to say where <span class="tex">\zeta(s)</span> can be 0, then draws ζ over the plane in colour to show those places.</p>
+        <p><b class="proved">Proved:</b> everything in this step except the <strong>Riemann Hypothesis</strong>. Riemann proved the main results (1859), and von Mangoldt completed the count of zeros (1905). The Hypothesis was only a remark of Riemann's, unproved from 1859 until a claimed proof in November 2026 that is still being checked (see step 16).</p>
+        <p><b>Carry forward:</b> ζ is 0 at −2, −4, −6, …, called the <em>trivial zeros</em>. All its other zeros, the <em>non-trivial</em> ones, lie in the strip <span class="tex">0 \le \operatorname{Re} s \le 1</span>. Each is written ρ. The Riemann Hypothesis says that they are all on the line down the middle, <span class="tex">\operatorname{Re} s = \tfrac12</span>.</p>
+        <p><b>If you accept that:</b> try the colour picture in this step, and go on to step 9.</p>
+      </div>
       <h3>Where the zeros are</h3>
       <p>Euler's product and the functional equation between them decide where ζ can be 0. Take the plane in three parts.</p>
       <ul>
@@ -1299,8 +1350,13 @@
     <!-- Step 9 -->
     <section class="note" data-note="9">
       <h2>9 · Riemann's J(x): from the primes to ζ</h2>
-      <p class="status proved">Proved: everything in this step (Riemann 1859, building on Euler).</p>
-      <p>Steps 4 to 8 follow ζ over the whole plane and find its zeros. Now back to the primes. Euler's product ties ζ to the primes one at a time; this step turns that into a link between ζ and the <em>count</em> of primes. It goes by way of a second staircase, <span class="tex">J(x)</span>, which fits ζ better than <span class="tex">\pi(x)</span> does. There are three stages: what J counts, why its steps have the heights they do, and a formula that gives ζ from J.</p>
+      <div class="brief">
+        <p><b>In brief.</b> Steps 4 to 8 find the zeros of ζ. This step goes back to the primes, and turns Euler's product into a link between ζ and a count. The count is a second staircase, <span class="tex">J(x)</span>, which includes the powers of primes and fits ζ better than <span class="tex">\pi(x)</span> does.</p>
+        <p><b class="proved">Proved:</b> everything in this step (Riemann 1859, building on Euler).</p>
+        <p><b>Carry forward:</b> <span class="tex">J(x)</span> climbs by 1 at each prime, ½ at the square of a prime, ⅓ at a cube, and so on. And <span class="tex">\log\zeta(s)</span> is a sum with one term for each of those steps.</p>
+        <p><b>If you accept that:</b> read the first section, on what <span class="tex">J(x)</span> counts, and go on to step 10.</p>
+      </div>
+      <p>The link takes three stages: what J counts, why its steps have the heights they do, and a formula that gives ζ from J.</p>
       <h3>A staircase that counts prime powers</h3>
       <p>π(x) climbs by 1 at each prime. J(x) does too, but it also climbs at the powers of primes, by less: ½ at the square of a prime (4, 9, 25, …), ⅓ at a cube (8, 27, …), ¼ at a fourth power (16, 81, …) and so on. For example, up to 10 there are four primes (2, 3, 5, 7), two squares of primes (4, 9) and one cube (8), so <span class="tex">J(10) = 4 + 2 \times \tfrac12 + \tfrac13 = 5\tfrac13</span>.</p>
       <p>The squares of primes up to <span class="tex">x</span> come from the primes up to <span class="tex">\sqrt x</span>, so there are <span class="tex">\pi(x^{1/2})</span> of them; likewise there are <span class="tex">\pi(x^{1/3})</span> cubes, and so on. In symbols,</p>
@@ -1337,8 +1393,13 @@
     <!-- Step 10 -->
     <section class="note" data-note="10">
       <h2>10 · Back from ζ to J(x)</h2>
-      <p class="status proved">Proved: everything in this step (Riemann 1859).</p>
-      <p>Step 9 finds <span class="tex">\log\zeta(s)</span> from <span class="tex">J(x)</span>, the staircase that climbs by <span class="tex">1/k</span> at every prime power <span class="tex">p^k</span> it passes. Riemann needs the other direction: he knows ζ and wants the primes. This step gets <span class="tex">J(x)</span> from ζ. Getting the count of primes, <span class="tex">\pi(x)</span>, from <span class="tex">J(x)</span> is a separate job, left to step 14.</p>
+      <div class="brief">
+        <p><b>In brief.</b> Step 9 gets <span class="tex">\log\zeta(s)</span> from <span class="tex">J(x)</span>. This step goes the other way, with an integral that acts as a switch: on for the prime powers below <span class="tex">x</span>, and off for those above.</p>
+        <p><b class="proved">Proved:</b> everything in this step (Riemann 1859).</p>
+        <p><b>Carry forward:</b> <span class="tex">J(x)</span> is an integral of <span class="tex">\log\zeta(s)</span> up a vertical line in the plane. It needs only the values of ζ, not a list of primes.</p>
+        <p><b>If you accept that:</b> go on to step 11. Step 12 writes the integral out again where it is used.</p>
+      </div>
+      <p>Riemann knows ζ and wants the primes, so he needs to get from ζ to <span class="tex">J(x)</span>, the staircase that climbs by <span class="tex">1/k</span> at every prime power <span class="tex">p^k</span> it passes. Getting the count of primes, <span class="tex">\pi(x)</span>, from <span class="tex">J(x)</span> is a separate job, left to step 14.</p>
       <h3>An integral that acts as a switch</h3>
       <p>In step 9, <span class="tex">\log\zeta(s)</span> is a sum with one term, <span class="tex">\tfrac1k \cdot 1/q^s</span>, for every prime power <span class="tex">q = p^k</span>. But <span class="tex">J(x)</span> counts only the prime powers up to <span class="tex">x</span>. What Riemann needs is a switch that picks those out and ignores the rest. A contour integral provides one. Take a line straight up the plane at <span class="tex">\operatorname{Re} s = a</span>, with <span class="tex">a &gt; 0</span>. For a positive number <span class="tex">y</span>,</p>
       <div class="tex display">\frac{1}{2\pi i}\int_{a-i\infty}^{a+i\infty} y^s\,\frac{ds}{s} = \begin{cases} 1 &amp; y &gt; 1, \\ \tfrac12 &amp; y = 1, \\ 0 &amp; y &lt; 1. \end{cases}</div>
@@ -1372,7 +1433,7 @@
       <p>The sum in brackets is step 9's sum for <span class="tex">\log\zeta(s)</span>. That sum needs <span class="tex">\operatorname{Re} s &gt; 1</span>, so the line must now have <span class="tex">a &gt; 1</span>. (Moving an endless sum inside an endless integral needs care. It can be justified by cutting the line off at a finite height first, then letting the height grow.) Put <span class="tex">\log\zeta(s)</span> in place of the sum, and the prime powers are no longer mentioned at all:</p>
       <div class="tex display">J(x) = \frac{1}{2\pi i}\int_{a - i\infty}^{a + i\infty} \log\zeta(s)\, x^s\, \frac{ds}{s}.</div>
       <p>This is what Riemann was after. On this line <span class="tex">\zeta(s)</span> can be calculated from the whole numbers alone, as <span class="tex">1 + 1/2^s + 1/3^s + \cdots</span>, without knowing which of them are prime. The integral then gives <span class="tex">J(x)</span>, and the places where it steps up are the prime powers.</p>
-      <p>When <span class="tex">x</span> is itself a prime power, the switch gives ½, so the formula takes the value halfway up the step. That is why Riemann counts every jump at its halfway value.</p>
+      <p>When <span class="tex">x</span> is itself a prime power, the switch gives ½, so the formula takes the value halfway up the step. Step 9 counts the whole step as soon as <span class="tex">x</span> reaches it. At <span class="tex">x = 8</span>, for example, <span class="tex">J(x)</span> climbs from <span class="tex">4\tfrac12</span> to <span class="tex">4\tfrac56</span>. Step 9's rule gives <span class="tex">J(8) = 4\tfrac56</span>, and the integral gives <span class="tex">4\tfrac23</span>. The two differ only when <span class="tex">x</span> is exactly a prime power. Riemann counts every jump at its halfway value, so that his formula is right there too.</p>
       <p>The figure works this integral out numerically, using nothing but values of ζ on the line <span class="tex">\operatorname{Re} s = 1.25</span>. The blue curve is the integral with the line cut off at height <span class="tex">T</span> above and below the real axis, and the green staircase is J(x), counted from the primes. Raise <span class="tex">T</span> to see the steps appear.</p>
       <div class="slot" data-fig="rebuild/1" data-watch></div>
       <p>So the staircase <span class="tex">J(x)</span> can be recovered from ζ alone. Three things are left to do. Step 11 writes ζ in terms of its zeros. Steps 12 and 13 use that to work this integral out exactly. Step 14 gets from <span class="tex">J(x)</span> to the primes themselves.</p>
@@ -1381,8 +1442,12 @@
     <!-- Step 11 -->
     <section class="note" data-note="11">
       <h2>11 · ζ from its zeros</h2>
-      <p class="status proved">Proved. The product over zeros is Riemann's (1859), and Hadamard proved it (1893). It does <strong>not</strong> depend on the Riemann Hypothesis.</p>
-      <p>Step 10 gets <span class="tex">J(x)</span> from <span class="tex">\log\zeta(s)</span> by an integral. To work that integral out exactly, we need to write <span class="tex">\log\zeta(s)</span> in a form it can handle. This step finds one: a sum with one term for each zero of ζ. Steps 12 and 13 then put it into the integral.</p>
+      <div class="brief">
+        <p><b>In brief.</b> To work out step 10's integral exactly, <span class="tex">\log\zeta(s)</span> has to be written in a form that the integral can handle. This step finds one, by rebuilding ζ from its zeros, much as a polynomial can be rebuilt from its roots.</p>
+        <p><b class="proved">Proved:</b> everything in this step. The product over zeros is Riemann's (1859), and Hadamard proved it (1893). It does <strong>not</strong> depend on the Riemann Hypothesis.</p>
+        <p><b>Carry forward:</b> <span class="tex">\log\zeta(s)</span> is a sum of separate pieces: one from the pole at 1, one for each non-trivial zero, and three others.</p>
+        <p><b>If you accept that:</b> go on to step 12, which begins with that sum.</p>
+      </div>
       <h3>ξ(s), a function made of its zeros</h3>
       <p>Riemann combines ζ with its Γ factor into the function</p>
       <div class="tex display">\xi(s) = \tfrac12\, s(s-1)\,\pi^{-s/2}\,\Gamma\!\left(\tfrac{s}{2}\right)\zeta(s),</div>
@@ -1403,12 +1468,17 @@
     <!-- Step 12 -->
     <section class="note" data-note="12">
       <h2>12 · The pole of ζ gives Li(x)</h2>
-      <p class="status proved">Proved: everything in this step (Riemann 1859, by a different route).</p>
+      <div class="brief">
+        <p><b>In brief.</b> This step puts the first piece of <span class="tex">\log\zeta(s)</span>, from the pole at 1, through step 10's integral, by bending the line until it is wrapped round a cut.</p>
+        <p><b class="proved">Proved:</b> everything in this step (Riemann 1859, by a different route).</p>
+        <p><b>Carry forward:</b> the pole of ζ at 1 contributes <span class="tex">\operatorname{Li}(x)</span>, Gauss's guess, to <span class="tex">J(x)</span>.</p>
+        <p><b>If you accept that:</b> go on to step 13. It bends the line in the same way for each zero, so look at the figure here first if you want to follow that.</p>
+      </div>
       <p>Step 11 splits <span class="tex">\log\zeta(s)</span> into pieces, with one for each zero ρ:</p>
       <div class="tex display">\begin{aligned} \log\zeta(s) = {} &amp; -\log(s-1) + \sum_\rho \log\left(1 - \frac{s}{\rho}\right) \\ &amp; - \log 2 - \log\Gamma\!\left(\tfrac s2 + 1\right) + \tfrac s2 \log\pi. \end{aligned}</div>
       <p>Step 10 turns <span class="tex">\log\zeta(s)</span> into <span class="tex">J(x)</span>, with an integral up a vertical line with <span class="tex">a &gt; 1</span>:</p>
       <div class="tex display">J(x) = \frac{1}{2\pi i}\int_{a-i\infty}^{a+i\infty} \log\zeta(s)\,x^s\,\frac{ds}{s}.</div>
-      <p>The integral of a sum is the sum of the integrals. So each piece of <span class="tex">\log\zeta(s)</span> can be put through on its own, and the results added up. This step does the first piece, <span class="tex">-\log(s-1)</span>, which comes from the pole of ζ at 1. Step 13 does the others. Take <span class="tex">x &gt; 1</span> throughout.</p>
+      <p>The integral of a sum is the sum of the integrals. So each piece of <span class="tex">\log\zeta(s)</span> can be put through on its own, and the results added up. The first piece is <span class="tex">-\log(s-1)</span>, from the pole of ζ at 1. Step 13 does the others. Take <span class="tex">x &gt; 1</span> throughout.</p>
       <h3>Bending the line to the left</h3>
       <p>Here is the piece from the pole, put into the integral:</p>
       <div class="tex display">\frac{1}{2\pi i}\int_{a-i\infty}^{a+i\infty} -\log(s-1)\,x^s\,\frac{ds}{s}.</div>
@@ -1459,8 +1529,13 @@
     <!-- Step 13 -->
     <section class="note" data-note="13">
       <h2>13 · The explicit formula for J(x)</h2>
-      <p class="status proved">Sketched by Riemann (1859), and proved by von Mangoldt (1895). It does <strong>not</strong> depend on the Riemann Hypothesis.</p>
-      <p>Step 12 takes the first piece of <span class="tex">\log\zeta(s)</span>, from the pole at 1, and puts it through step 10's integral. The line is bent until it is wrapped round a cut, and what is left is the sum of <span class="tex">x^\sigma/\sigma</span> along the cut, which is <span class="tex">\operatorname{Li}(x)</span>. This step does the same for the other pieces, then adds everything up. Here again are all the pieces:</p>
+      <div class="brief">
+        <p><b>In brief.</b> This step does for the zeros what step 12 does for the pole, then adds up all the pieces.</p>
+        <p><b class="proved">Proved:</b> the formula, by von Mangoldt (1895). Riemann sketched it (1859). It does <strong>not</strong> depend on the Riemann Hypothesis.</p>
+        <p><b>Carry forward:</b> the <em>explicit formula</em>. <span class="tex">J(x)</span> is <span class="tex">\operatorname{Li}(x)</span>, minus one term for each non-trivial zero, minus <span class="tex">\log 2</span>, plus a small integral. Each pair of zeros gives a wave, and the waves make the steps of the staircase.</p>
+        <p><b>If you accept that:</b> skip to “The formula at work”, where the figures show the formula, and go on to step 14.</p>
+      </div>
+      <p>Step 12 takes the first piece of <span class="tex">\log\zeta(s)</span>, from the pole at 1, and puts it through step 10's integral. The line is bent until it is wrapped round a cut, and what is left is the sum of <span class="tex">x^\sigma/\sigma</span> along the cut, which is <span class="tex">\operatorname{Li}(x)</span>. Here again are all the pieces:</p>
       <div class="tex display">\begin{aligned} \log\zeta(s) = {} &amp; -\log(s-1) + \sum_\rho \log\left(1 - \frac{s}{\rho}\right) \\ &amp; - \log 2 - \log\Gamma\!\left(\tfrac s2 + 1\right) + \tfrac s2 \log\pi. \end{aligned}</div>
       <h3>Each zero gives −Li(x<sup>ρ</sup>)</h3>
       <p>The piece for a zero, <span class="tex">\log(1 - s/\rho)</span>, works in the same way as the pole's. It has a cut of its own, running left from ρ, and the line folds round that. This cut does not go through 0, so the line is bent past 0, where we divide by <span class="tex">s</span>. That adds nothing, because at <span class="tex">s = 0</span> the piece is <span class="tex">\log 1 = 0</span>. Its sign is opposite to the pole's, because ζ is 0 at ρ and infinite at 1. So it gives <em>minus</em> the sum of <span class="tex">x^\sigma/\sigma</span> along the cut that ends at ρ.</p>
@@ -1487,6 +1562,7 @@
       </table>
       <p>Adding up the last column gives the <strong>explicit formula</strong>:</p>
       <div class="tex display">\begin{aligned} J(x) = {} &amp; \operatorname{Li}(x) - \sum_\rho \operatorname{Li}(x^\rho) \\ &amp; - \log 2 + \int_x^\infty \frac{dt}{t\,(t^2 - 1)\log t}. \end{aligned}</div>
+      <p>When <span class="tex">x</span> is exactly a prime power, <span class="tex">J(x)</span> here means the value halfway up the step, as in step 10.</p>
       <p>Adding up infinitely many zeros one at a time needs justifying. Riemann passed over that point; von Mangoldt supplied the proof.</p>
       <a class="detour" href="#step-13-pieces-1"><span class="tag">Side journey · 2 parts</span><b>The explicit formula: the details</b><span>How the trivial zeros add up to the small integral, and a constant that each zero leaves, which cancels.</span></a>
       <h3>The formula at work</h3>
@@ -1510,8 +1586,12 @@
     <!-- Step 14 -->
     <section class="note" data-note="14">
       <h2>14 · From J(x) to π(x)</h2>
-      <p class="status proved">Proved: everything in this step (Möbius 1832; Riemann used it in 1859).</p>
-      <p>Step 13 gives a formula for <span class="tex">J(x)</span>. But <span class="tex">J(x)</span> counts prime powers as well as primes, and what Riemann wants is <span class="tex">\pi(x)</span>, which counts the primes alone. This step takes the prime powers out. It needs no complex numbers, only careful bookkeeping.</p>
+      <div class="brief">
+        <p><b>In brief.</b> Step 13 gives a formula for <span class="tex">J(x)</span>, which counts prime powers as well as primes. Riemann wants <span class="tex">\pi(x)</span>, which counts the primes alone. This step takes the prime powers out. It needs no complex numbers, only careful bookkeeping.</p>
+        <p><b class="proved">Proved:</b> everything in this step (Möbius 1832; Riemann used it in 1859).</p>
+        <p><b>Carry forward:</b> <span class="tex">\pi(x)</span> comes from <span class="tex">J</span> by adding and subtracting its values at <span class="tex">x</span>, <span class="tex">\sqrt x</span>, <span class="tex">\sqrt[3]{x}</span> and so on, each divided by a whole number.</p>
+        <p><b>If you accept that:</b> go on to step 15, which begins with that rule and with step 13's formula.</p>
+      </div>
       <h3>What has to go</h3>
       <p>Step 9 wrote <span class="tex">J(x)</span> in terms of <span class="tex">\pi(x)</span>:</p>
       <div class="tex display">\begin{aligned} J(x) = {} &amp; \pi(x) + \tfrac12\pi(x^{1/2}) + \tfrac13\pi(x^{1/3}) \\ &amp; + \tfrac14\pi(x^{1/4}) + \tfrac15\pi(x^{1/5}) \\ &amp; + \tfrac16\pi(x^{1/6}) + \cdots \end{aligned}</div>
@@ -1540,7 +1620,7 @@
       </ul>
       <p>The number <span class="tex">\mu(n)</span>, the <em>Möbius function</em>, records this. It is −1 for subtract, +1 for add and 0 for leave out, and <span class="tex">\mu(1) = 1</span> for <span class="tex">J(x)</span> itself. With it, the whole calculation is one formula, called <em>Möbius inversion</em>:</p>
       <div class="tex display">\pi(x) = \sum_{n \ge 1} \frac{\mu(n)}{n}\, J\!\left(x^{1/n}\right).</div>
-      <p>The sum is finite. There are no prime powers below 2, so <span class="tex">J(x^{1/n})</span> is 0 once <span class="tex">x^{1/n}</span> is below 2.</p>
+      <p>The sum is finite. There are no prime powers below 2, so <span class="tex">J(x^{1/n})</span> is 0 once <span class="tex">x^{1/n}</span> is below 2. It works with either way of counting a jump, as long as <span class="tex">J</span> and π use the same one. The example and the figure in this step count the whole step at once, as step 9 does. With step 10's halfway values, <span class="tex">\pi(x)</span> at a prime is halfway up its step too: <span class="tex">\pi(97)</span> is <span class="tex">24\tfrac12</span>, not 25.</p>
       <a class="detour" href="#step-14-mobius-1"><span class="tag">Side journey · 2 parts</span><b>Why Möbius inversion works</b><span>Why the rule leaves exactly the primes for every x: how μ(n) cancels over divisors, and how that strips J(x) back to π(x).</span></a>
       <p>The figure shows the inversion for every <span class="tex">x</span> at once. J(x) is the green staircase and π(x) the white one, and the blue staircase is the sum so far. With one term it is J itself. Add terms, and it drops onto π(x). The table lists the terms at one <span class="tex">x</span>, starting with the <span class="tex">x = 100</span> of the example.</p>
       <div class="slot" data-fig="jfun" data-watch></div>
@@ -1550,7 +1630,10 @@
     <!-- Step 15 -->
     <section class="note" data-note="15">
       <h2>15 · Zeros make primes</h2>
-      <p class="status proved">The formula is proved. Where the zeros are is the Riemann Hypothesis: open for 167 years, and perhaps now proved (see step 16).</p>
+      <div class="brief">
+        <p><b>In brief.</b> This step puts step 13's formula for <span class="tex">J(x)</span> into step 14's rule for <span class="tex">\pi(x)</span>. The count of primes becomes a smooth curve plus one wave for each pair of zeros, and you can add the waves one pair at a time.</p>
+        <p><b class="proved">Proved:</b> the formula. Where the zeros are is the Riemann Hypothesis: open for 167 years, and perhaps now proved (see step 16).</p>
+      </div>
       <p>Put step 13's explicit formula for J into step 14's Möbius inversion:</p>
       <div class="tex display">\pi(x) = \sum_{n \ge 1} \frac{\mu(n)}{n}\, J\!\left(x^{1/n}\right),</div>
       <div class="tex display">\begin{aligned} J(y) = {} &amp; \operatorname{Li}(y) - \sum_\rho \operatorname{Li}(y^\rho) \\ &amp; - \log 2 + \int_y^\infty \frac{dt}{t(t^2-1)\log t}, \end{aligned}</div>
@@ -1565,7 +1648,9 @@
     <!-- Step 16 -->
     <section class="note" data-note="16">
       <h2>16 · Looking back, and looking on</h2>
-      <p class="status">This step looks back, so most of it is not new. Each result says whether it is proved.</p>
+      <div class="brief">
+        <p><b>In brief.</b> This step looks back, so most of it is not new. It shows the whole route in one picture. Then it says what is proved and what depends on the Riemann Hypothesis, and looks at what grew out of Riemann's paper and what it does not settle.</p>
+      </div>
       <h3>The whole route</h3>
       <p>The page set out from the primes and has come back to them. The left side of the picture goes out, from the primes to a function on the whole complex plane. The right side comes back, from the zeros of that function to the count of primes. Press a label to return to its step.</p>
       <div class="route" role="group" aria-label="The route from the primes to the zeros of zeta and back">
@@ -1584,7 +1669,13 @@
         <li class="proved"><b>Proved.</b> Infinitely many zeros lie on the critical line (Hardy 1914), and more than five twelfths of them do, about 41.7% (Pratt, Robles, Zaharescu and Zeindler 2020). Two preprints from 2026 raise that to more than two thirds, without assuming the Riemann Hypothesis: one with a proof found by Claude (Alpöge and Furman, August), then a simpler proof by Youness Lamzouri (September).</li>
         <li class="checked"><b>Checked by computer.</b> The first 12 trillion zeros, up to height <span class="tex">3\times10^{12}</span>, all lie on the line (Platt and Trudgian 2021). The 1000 used here are on the line by construction: each is a sign change of the real function Z(t), and the count matches the formula for the number of zeros up to height 1419, so none is missing.</li>
         <li class="open"><b>The Riemann Hypothesis: open for 167 years.</b> Every non-trivial zero has real part ½. Then the wave from each pair of zeros has size about <span class="tex">2\sqrt{x}/(|\rho| \log x)</span>, as in step 13, and the error in Gauss's guess is as small as it could be, <span class="tex">|\pi(x) - \operatorname{Li}(x)| \le C\sqrt{x}\,\log x</span> (von Koch 1901). A single zero with real part <span class="tex">\beta &gt; \tfrac12</span> would add a wave growing like <span class="tex">x^\beta</span>, and the primes would be correspondingly less regular.</li>
-        <li class="news"><b>News, late 2026: perhaps proved.</b> On 20 November 2026 Levent Alpöge, a mathematician at Anthropic, released a proof of the Riemann Hypothesis developed with Anthropic's AI model Claude. It is written in Lean, a language in which a computer checks every step, and the teams behind Lean and its library of checked mathematics (Mathlib) have said the check passes. What is still missing is a complete human-readable proof that mathematicians have studied and agreed on: written accounts have begun to appear, but the fullest are still drafts with steps left to fill in. The Clay Mathematics Institute called the announcement "a moment of enormous historic significance", but has not declared the problem solved. Its rules for the million-dollar prize ask for a published proof, at least two years from publication, and general acceptance by mathematicians. On 12 December OpenAI released a proof of its own, also checked in Lean and also awaiting review by mathematicians. It covers a wider family of zeta functions, with the Riemann Hypothesis as a special case. If either proof stands, what this page says follows from the Riemann Hypothesis becomes a theorem. (As of 27 December 2026.)</li>
+        <li class="news"><b>News, late 2026: perhaps proved.</b> On 20 November 2026 Levent Alpöge, a mathematician at Anthropic, released a proof of the Riemann Hypothesis developed with Anthropic's AI model Claude. On 12 December OpenAI released a proof of its own, which covers a wider family of zeta functions, with the Riemann Hypothesis as a special case. Being accepted takes three things, and so far there is only the first:
+          <ul>
+            <li><strong>Checked by computer: yes.</strong> Both proofs are written in Lean, a language in which a computer checks every step. The teams behind Lean and its library of checked mathematics (Mathlib) have said that the check of the November proof passes. OpenAI's has been checked in Lean too.</li>
+            <li><strong>Reviewed by mathematicians: not yet.</strong> What is missing is a complete human-readable proof that mathematicians have studied and agreed on. Written accounts of the November proof have begun to appear, but the fullest are still drafts with steps left to fill in. OpenAI's proof is also waiting for review.</li>
+            <li><strong>Officially recognised: not yet.</strong> The Clay Mathematics Institute called the November announcement "a moment of enormous historic significance", but has not declared the problem solved. Its rules for the million-dollar prize ask for a published proof, at least two years from publication, and general acceptance by mathematicians.</li>
+          </ul>
+          If either proof stands, what this page says follows from the Riemann Hypothesis becomes a theorem. (As of 27 December 2026.)</li>
       </ul>
       <a class="detour" href="#step-16-sizes-1"><span class="tag">Side journey · 3 parts</span><b>“~” and error bounds</b><span>What f ~ g means, what “at most a constant times √x log x” promises, and how log x, √x and x compare on a log chart.</span></a>
 
@@ -1866,7 +1957,7 @@
       <p>The logarithms journey showed that a number near <span class="tex">t</span> is prime with chance about <span class="tex">1/\log t</span>. So among the numbers from 2 to <span class="tex">x</span>, the number of primes should be roughly the sum of these chances,</p>
       <div class="tex display">\frac{1}{\log 2} + \frac{1}{\log 3} + \frac{1}{\log 4} + \cdots + \frac{1}{\log x}.</div>
       <p>Each term is the area of a rectangle of width 1 and height <span class="tex">1/\log t</span>, so this sum is a rectangle-by-rectangle estimate of the area under the curve <span class="tex">1/\log t</span>, as in part 1 of this journey. For this gently falling curve even width-1 rectangles are close: the sum and the exact area from 2 to <span class="tex">x</span>, the integral <span class="tex">\int_2^x dt/\log t</span>, never differ by more than 1.5, however large <span class="tex">x</span> is. So the number of primes up to <span class="tex">x</span> should also be roughly this exact area.</p>
-      <p>Step 2 writes Gauss's estimate as the logarithmic integral <span class="tex">\operatorname{Li}(x) = \int_0^x dt/\log t</span>: the same exact area, but measured from 0 instead of from 2. The extra piece, from 0 to 2, is a fixed 1.045, so <span class="tex">\operatorname{Li}(x)</span> is the exact area from 2 plus 1.045. That makes little difference, since both are off from the true count by far more than 1.</p>
+      <p>Step 2 writes Gauss's estimate as the logarithmic integral <span class="tex">\operatorname{Li}(x) = \int_0^x dt/\log t</span>: the same exact area, but measured from 0 instead of from 2. The extra piece, from 0 to 2, is a fixed 1.045, so <span class="tex">\operatorname{Li}(x)</span> is the exact area from 2 plus 1.045. That makes little difference when <span class="tex">x</span> is large, because both are then off from the true count by far more than 1. (Books differ here. Some start at 2 and call that area <span class="tex">\operatorname{Li}(x)</span>, and write <span class="tex">\operatorname{li}(x)</span> for the one that starts at 0. This page always starts at 0.)</p>
       <p>In the picture each prime is a block of width 1 and height 1, so the total area of the blocks is the number of primes. Gauss's guess is that the blocks and the exact area under the curve keep pace.</p>
       <div class="slot" data-fig="area/2"></div>
       <p>(The piece from 0 to 2 needs care: at <span class="tex">t = 1</span>, <span class="tex">\log t = 0</span> and the curve shoots off to infinity, upwards on one side and downwards on the other. Each spike on its own has infinite area. But leave out the same tiny gap on each side of 1, and the infinite parts cancel as the gap shrinks, leaving a finite total. Making that precise, as a "principal value", is beyond school maths, but it only fixes the constant 1.045.)</p>
