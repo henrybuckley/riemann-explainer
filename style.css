@@ -114,6 +114,9 @@ fieldset.seg input:focus-visible + span { outline: 2px solid var(--accent); outl
 canvas.plot { width: 100%; height: clamp(260px, 52vh, 440px); display: block; }
 canvas.plot.short { height: clamp(180px, 30vh, 260px); }
 canvas.plot.sieve { height: clamp(300px, 56vh, 470px); }
+/* step 15: the zeros beside the wave of one of them */
+.zeroside { display: grid; grid-template-columns: clamp(84px, 20%, 150px) minmax(0, 1fr); gap: 8px; }
+#c5z { cursor: pointer; touch-action: manipulation; }
 #plane2 { height: clamp(420px, 78vh, 640px); display: grid; grid-template-columns: 3fr 2fr; gap: 10px; }
 #plane2 canvas { width: 100%; height: 100%; display: block; min-height: 0; }
 #c2a { cursor: crosshair; image-rendering: auto; }

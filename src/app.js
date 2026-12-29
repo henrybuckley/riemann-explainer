@@ -35,6 +35,7 @@
     range3: 100, terms3: 1, pick3: 100,
     range4: 100, zeros4: 10, pick4: null,
     range5: 100, zeros5: 0, smooth5: true, li5: false, playing: false,
+    pick5: null, lower5: 'wave', // the pair of zeros whose wave is shown (null: the newest), and what the lower graph shows
     gapsN: 1000,
     hover: null, // { id, px, py } in CSS pixels
     journey: null, // { id, stop } while on a side journey
@@ -1148,7 +1149,7 @@
 
   // ------------------------------------------------------------ step 15: zeros make primes
   radios('range5', () => { state.range5 = Number(checkedValue('range5')); redraw(); });
-  $('zeros5').addEventListener('input', (e) => { state.zeros5 = Number(e.target.value); redraw(); });
+  $('zeros5').addEventListener('input', (e) => setZeros5(Number(e.target.value)));
   $('smooth5').addEventListener('change', (e) => { state.smooth5 = e.target.checked; redraw(); });
   $('li5').addEventListener('change', (e) => { state.li5 = e.target.checked; redraw(); });
   $('less5').addEventListener('click', () => setZeros5(state.zeros5 - 1));
@@ -1156,14 +1157,43 @@
   $('play5').addEventListener('click', () => setPlaying(!state.playing));
   track('c5a');
   track('c5b');
+  radios('lower5', () => { state.lower5 = checkedValue('lower5'); redraw(); });
+  // Choose the pair whose wave is shown, counting from 0; the newest one is followed as more are added.
+  function setPick5(k) {
+    if (!state.zeros5) return;
+    k = Math.max(0, Math.min(state.zeros5 - 1, k));
+    state.pick5 = k === state.zeros5 - 1 ? null : k;
+    state.lower5 = 'wave';
+    document.querySelector('input[name=lower5][value=wave]').checked = true;
+    redraw();
+  }
+  $('newest5').addEventListener('click', () => { state.pick5 = null; redraw(); });
+  // The zero nearest in height to the pointer, among the first count.
+  function zeroAt(p, count) {
+    const m = maps.c5z;
+    if (!m || !count) return null;
+    const t = m.y0 + (m.box.bottom - p.py) / (m.box.bottom - m.box.top) * (m.y1 - m.y0);
+    let best = 0;
+    for (let k = 1; k < count; k++) if (Math.abs(ZEROS[k] - t) < Math.abs(ZEROS[best] - t)) best = k;
+    return best;
+  }
+  track('c5z', (p) => { const k = zeroAt(p, state.zeros5); if (k != null) setPick5(k); });
+  $('c5z').addEventListener('keydown', (e) => {
+    const d = { ArrowUp: 1, ArrowDown: -1 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    setPick5((state.pick5 ?? state.zeros5 - 1) + d);
+  });
   function setZeros5(k) {
     state.zeros5 = Math.max(0, Math.min(ZEROS.length, k));
+    if (state.pick5 != null && state.pick5 >= state.zeros5 - 1) state.pick5 = null;
     $('zeros5').value = state.zeros5;
     redraw();
   }
   let playClock = 0;
   function setPlaying(on) {
     if (on && state.zeros5 >= ZEROS.length) setZeros5(0);
+    if (on) state.pick5 = null; // follow the newest
     state.playing = on;
     playClock = performance.now();
     $('play5').setAttribute('aria-pressed', String(on));
@@ -1172,6 +1202,50 @@
   }
   // Playback speeds up as zeros are added: slow at first, so that each early wave can be seen.
   function playRate(k) { return k < 10 ? 2 : k < 40 ? 6 : k < 150 ? 25 : 80; } // pairs per second
+
+  // The critical strip, with the zeros up to a little above the last one used. sel is the pair whose wave is shown.
+  function drawZeroStrip(used, sel) {
+    const { ctx, w, h } = G.prepare($('c5z'));
+    const box = { left: 38, top: 20, right: w - 8, bottom: h - 24 };
+    const top = Math.max(30, (used ? ZEROS[used - 1] : 0) * 1.08);
+    const map = maps.c5z = G.axes(ctx, box, 0, 1, 0, top, { xTicks: [0, 0.5, 1], xFormat: (v) => (v === 0.5 ? '½' : String(v)) });
+    ctx.save();
+    ctx.fillStyle = INK.muted;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText(w < 110 ? 'Zeros' : 'Zeros, height γ', 4, 2);
+    G.clip(ctx, box);
+    ctx.fillStyle = '#ffffff0a';
+    ctx.fillRect(box.left, box.top, box.right - box.left, box.bottom - box.top);
+    const cx = map.X(0.5), r = used < 25 ? 3.2 : used < 100 ? 2.2 : 1.5;
+    const dot = (k, size, colour, fill) => {
+      ctx.beginPath();
+      ctx.arc(cx, map.Y(ZEROS[k]), size, 0, 2 * Math.PI);
+      if (fill) { ctx.fillStyle = colour; ctx.fill(); } else { ctx.strokeStyle = colour; ctx.lineWidth = 1.2; ctx.stroke(); }
+    };
+    for (let k = 0; k < ZEROS.length && ZEROS[k] <= top; k++) dot(k, r, k < used ? INK.text : INK.muted, k < used);
+    const over = state.hover && state.hover.id === 'c5z' ? zeroAt(state.hover, used) : null;
+    if (over != null) dot(over, 7, INK.text, false);
+    if (sel != null) {
+      ctx.strokeStyle = INK.wave;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(box.left, map.Y(ZEROS[sel])); ctx.lineTo(box.right, map.Y(ZEROS[sel])); ctx.stroke();
+      dot(sel, 4.5, INK.wave, true);
+    }
+    ctx.restore();
+    const el = $('c5z');
+    el.setAttribute('aria-valuemin', used ? 1 : 0);
+    el.setAttribute('aria-valuemax', used);
+    el.setAttribute('aria-valuenow', sel == null ? used : sel + 1);
+    el.setAttribute('aria-valuetext', sel == null ? `${used} pairs of zeros added` : `Pair ${sel + 1}, one half plus or minus ${fmt(ZEROS[sel], 2)} i`);
+    return over;
+  }
+  // Root mean square of π(x) − ys over the part of the graph in view.
+  function rmsError(xs, ys, a, b) {
+    let t = 0, n = 0;
+    for (let i = 0; i < xs.length; i++) if (xs[i] >= a && xs[i] <= b) { t += (primes.pi(xs[i]) - ys[i]) ** 2; n++; }
+    return n ? Math.sqrt(t / n) : 0;
+  }
 
   function drawStep5() {
     const X = state.range5, K = state.zeros5;
@@ -1216,6 +1290,37 @@
           : 'No zeros yet: the smooth part alone. Press + or Space to add them.';
       }
     }
+    const showError = state.lower5 === 'error';
+    const k = showError || !used ? null : Math.min(state.pick5 ?? used - 1, used - 1);
+    const over = drawZeroStrip(used, k);
+    $('newest5').hidden = showError || state.pick5 == null;
+    if (showError) {
+      const { ctx, w, h } = G.prepare($('c5b'));
+      const box = BOX(w, h);
+      const err = (ys) => Array.from(s.xs, (x, i) => primes.pi(x) - ys[i]);
+      const e0 = err(s.smooth), e = err(values);
+      let big = 0.6;
+      e0.forEach((v, i) => { if (s.xs[i] >= a && s.xs[i] <= b) big = Math.max(big, Math.abs(v)); });
+      const map = zAxes('c5b', ctx, box, a, b, -big * 1.4, big * 1.4, { xLabel: 'x' });
+      ctx.save();
+      G.clip(ctx, box);
+      G.curve(ctx, map, s.xs, e0, used ? INK.smooth + '88' : INK.smooth, 1.2);
+      if (used) G.curve(ctx, map, s.xs, e, INK.approx, 1.5);
+      const hx = hoverX('c5b');
+      cursor(ctx, map, hx);
+      ctx.restore();
+      legend(ctx, box, [[INK.smooth, 'π(x) − formula, no zeros'], ...(used ? [[INK.approx, `with ${used} pair${used === 1 ? '' : 's'}`]] : [])]);
+      const r0 = rmsError(s.xs, s.smooth, a, b);
+      if (hx != null && hx >= 2) {
+        const i = nearest(s.xs, hx);
+        $('r5b').innerHTML = `At x = <b>${fmt(s.xs[i], 2)}</b>: π(x) − formula = <b>${signed(e[i], 3)}</b>${used ? `, and ${signed(e0[i], 3)} without zeros` : ''}`;
+      } else if (!used) $('r5b').innerHTML = `Typical error across the graph: <b>${fmt(r0, 3)}</b> with no zeros (the root mean square).`;
+      else {
+        const r = rmsError(s.xs, values, a, b), before = rmsError(s.xs, s.sum(used - 1), a, b);
+        $('r5b').innerHTML = `Typical error across the graph (the root mean square): <b>${fmt(r, 3)}</b>, against ${fmt(r0, 3)} with no zeros. The newest pair made it ${r <= before ? 'smaller' : 'larger'}.`;
+      }
+      return;
+    }
     {
       const { ctx, w, h } = G.prepare($('c5b'));
       const box = BOX(w, h);
@@ -1229,7 +1334,7 @@
         $('r5b').textContent = '';
         return;
       }
-      const k = used - 1, g = ZEROS[k];
+      const g = ZEROS[k];
       const wave = s.wave(k);
       let big = 0;
       for (let i = 0; i < wave.length; i++) if (s.xs[i] >= a && s.xs[i] <= b) big = Math.max(big, Math.abs(wave[i]));
@@ -1247,17 +1352,19 @@
       ctx.restore();
       ctx.save();
       ctx.font = G.FONT;
-      const note = k > 0 ? `faint: pair ${k}; dashed: ± 2√x / (|ρ| log x)` : 'dashed: ± 2√x / (|ρ| log x)';
+      const slim = box.right - box.left < 330;
+      const note = slim ? (k > 0 ? `faint: pair ${k}` : '') : k > 0 ? `faint: pair ${k}; dashed: ± 2√x / (|ρ| log x)` : 'dashed: ± 2√x / (|ρ| log x)';
       ctx.fillStyle = '#0b0e14cc'; // a backdrop, so that the labels stay readable over a dense wave
-      ctx.fillRect(box.left + 4, box.top + 1, Math.max(ctx.measureText(note).width, 230) + 10, 38);
+      ctx.fillRect(box.left + 4, box.top + 1, Math.max(ctx.measureText(note).width, slim ? 130 : 230) + 10, note ? 38 : 20);
       ctx.fillStyle = INK.text;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
-      ctx.fillText(`Wave of pair ${used}: ρ = ½ ± ${fmt(g, 3)}i`, box.left + 8, box.top + 4);
+      ctx.fillText(`${slim ? 'Pair' : 'Wave of pair'} ${k + 1}: ${slim ? '' : 'ρ = '}½ ± ${fmt(g, 3)}i`, box.left + 8, box.top + 4);
       ctx.fillStyle = INK.muted;
       ctx.fillText(note, box.left + 8, box.top + 22);
       ctx.restore();
-      if (hx != null && hx >= 2) {
+      if (over != null && over !== k) $('r5b').innerHTML = `Pair <b>${over + 1}</b>: ½ ± ${fmt(ZEROS[over], 2)}i. Press to see its wave.`;
+      else if (hx != null && hx >= 2) {
         const i = nearest(s.xs, hx);
         $('r5b').innerHTML = `At x = <b>${fmt(s.xs[i], 2)}</b> the pair ½ ± ${fmt(g, 2)}i adds <b>${signed(wave[i], 4)}</b> to the count`;
       } else {
@@ -1408,6 +1515,8 @@
       }
       case 'zeros': {
         const K = state.zeros5;
+        if (state.lower5 === 'error' && K > 0) return 'The error jumps up by 1 at each prime and slides back between primes, because the blue curve cannot jump. More pairs of zeros squeeze the slides towards the primes, so the error stays near 0 for longer. It does not fall with every single pair: watch the number under the graph as you add them.';
+        if (state.pick5 != null) return `The lower graph shows the wave of pair ${state.pick5 + 1}, the pink dot. Try dots higher and lower in the strip: the higher the zero, the faster and the smaller its wave. In every wave the swings get wider as x grows, because they are evenly spaced in log x.`;
         if (K === 0) return 'With no zeros the orange curve is smooth and already close to the staircase, much closer than Gauss\'s Li(x) (tick it to compare). Press Space or + to add the zeros, one pair at a time.';
         if (K === 1) return 'One pair of zeros, ½ ± 14.13i, adds a single wave (below), rising and falling evenly in log x. Already the curve bulges up where the first primes are.';
         if (K < 30) return `${K} pairs: the waves are adding up to rough steps at the first primes, while further right the curve is still a blur. Each new wave is faster and slightly smaller.`;
@@ -1603,7 +1712,7 @@
   state.terms3 = Number($('terms3').value); state.zeros4 = Number($('zeros4').value); state.zeros5 = Number($('zeros5').value); state.zeros0 = Number($('zeros0').value);
   state.showLi1 = $('showLi1').checked; state.showXlog1 = $('showXlog1').checked;
   state.marks2 = $('marks2').checked; state.hardy2 = $('hardy2').checked;
-  state.smooth5 = $('smooth5').checked; state.li5 = $('li5').checked;
+  state.smooth5 = $('smooth5').checked; state.li5 = $('li5').checked; state.lower5 = checkedValue('lower5');
   // Move each figure into the slot below the text that introduces it. A journey
   // stop without a slot of its own gets one at its end.
   for (const fig of all('#figures .view')) {
