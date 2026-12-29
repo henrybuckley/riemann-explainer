@@ -25,3 +25,13 @@ Everything is computed in the page, in plain JavaScript with double-precision nu
 
 This repository holds finished versions of the page. It was made with
 [Claude Code](https://claude.com/claude-code).
+
+## Author and licence
+
+By Henry Buckley. Copyright 2026 Henry Buckley.
+
+The text and figures are under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/),
+and the code under the
+[PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0).
+You may share and adapt them, but not commercially without permission. To ask for permission,
+or to report a mistake, open an issue. [LICENSE.md](LICENSE.md) has the full terms.

@@ -154,6 +154,19 @@
     return hsl(hue, 0.8, light);
   }
 
-  const api = { FONT, INK, prepare, ticks, fmt, axes, staircase, curve, fn, clip, hsl, phaseColour };
+  // Text that may hold a power such as x^ρ, drawn with the power raised. Left-aligned text only.
+  function label(ctx, str, x, y) {
+    const parts = str.split(/\^(ρ\u0304|ρ|β)/);
+    if (parts.length === 1) { ctx.fillText(str, x, y); return; }
+    const font = ctx.font, small = font.replace(/([\d.]+)px/, (_, v) => `${v * 0.8}px`);
+    parts.forEach((t, i) => {
+      ctx.font = i % 2 ? small : font;
+      ctx.fillText(t, x, i % 2 ? y - 5 : y);
+      x += ctx.measureText(t).width + (i % 2 ? 1 : 0);
+    });
+    ctx.font = font;
+  }
+
+  const api = { label, FONT, INK, prepare, ticks, fmt, axes, staircase, curve, fn, clip, hsl, phaseColour };
   root.Plot = api;
 })(globalThis);

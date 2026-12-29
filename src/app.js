@@ -34,7 +34,7 @@
     region2: 'wide', paint2: 'phase', height2: 0, sigma2: 0.5, marks2: true, hardy2: false,
     range3: 100, terms3: 1, pick3: 100,
     range4: 100, zeros4: 10, pick4: null,
-    range5: 100, zeros5: 0, smooth5: true, li5: false, playing: false,
+    range5: 100, zeros5: 1, smooth5: true, li5: false, playing: false,
     pick5: null, lower5: 'wave', // the pair of zeros whose wave is shown (null: the newest), and what the lower graph shows
     gapsN: 1000,
     hover: null, // { id, px, py } in CSS pixels
@@ -104,6 +104,7 @@
     if (STEP_IDS[n] !== 'zeros') setPlaying(false);
     // Only a journey off this same step counts as coming back to it.
     const from = state.step === n ? state.journey : null;
+    const leftAt = scrollY;
     state.step = n;
     state.journey = null;
     state.hover = null;
@@ -112,7 +113,11 @@
     $('prev').disabled = n === 0;
     $('next').disabled = n === STEPS;
     $('next').textContent = n === STEPS ? 'Next →' : `Next: ${document.querySelector(`#steps [data-step="${n + 1}"] span`).textContent} →`;
-    if (push && location.hash !== `#step-${n}`) history.replaceState(null, '', `#step-${n}`);
+    // Each step gets its own place in the browser's history, which also remembers how far down the last one was.
+    if (push && location.hash !== `#step-${n}`) {
+      history.replaceState({ y: leftAt }, '');
+      history.pushState(null, '', `#step-${n}`);
+    }
     // Coming back from a side journey, return to where it was left from;
     // otherwise start the step at the top.
     if (!from || !returnTo(`#step-${n}`, from.chain[0].id, '.note.active')) scrollTo(0, 0);
@@ -233,7 +238,7 @@
   const MOVED = {
     'gamma-4': { id: 'reflect', stop: 1 }, 'gamma-5': { id: 'reflect', stop: 2 },
     'geometric-4': { id: 'logseries', stop: 1 }, 'contour-4': { id: 'bend', stop: 1 },
-    'pieces-3': { id: 'bend', stop: 1 }, 'pieces-4': { id: 'bend', stop: 3 },
+    'pieces-4': { id: 'bend', stop: 3 },
     'contour-1': { id: 'loops', stop: 1 }, 'contour-2': { id: 'perron', stop: 1 },
     'contour-3': { id: '' }, 'product-4': { id: '' },
   };
@@ -262,7 +267,11 @@
   all('#steps button').forEach((b) => b.addEventListener('click', () => setStep(Number(b.dataset.step))));
   $('prev').addEventListener('click', () => setStep(state.step - 1));
   $('next').addEventListener('click', () => setStep(state.step + 1));
-  addEventListener('hashchange', () => route(false));
+  addEventListener('hashchange', () => {
+    const fromJourney = !!state.journey, y = history.state && history.state.y;
+    route(false);
+    if (y && !fromJourney && !state.journey) requestAnimationFrame(() => requestAnimationFrame(() => scrollTo(0, y)));
+  });
 
   // ------------------------------------------------------------ shared drawing
   const BOX = (w, h, left = 46, bottom = 24) => ({ left, top: 10, right: w - 12, bottom: h - bottom });
@@ -312,7 +321,7 @@
       ctx.setLineDash(dash || []);
       ctx.beginPath(); ctx.moveTo(box.left + 12, y); ctx.lineTo(box.left + 30, y); ctx.stroke();
       ctx.fillStyle = INK.text;
-      ctx.fillText(text, box.left + 36, y);
+      G.label(ctx, text, box.left + 36, y);
       y += 18;
     }
     ctx.restore();
@@ -1094,7 +1103,7 @@
     if (hx != null && hx >= 2) {
       const i = nearest(s.xs, hx);
       const xi = s.xs[i];
-      $('r0').innerHTML = `At x = <b>${fmt(xi, 1)}</b>: π(x) = <b>${primes.pi(xi)}</b>, formula with ${used} pairs = <b>${fmt(values[i], 2)}</b>, smooth part alone = ${fmt(s.smooth[i], 2)}`;
+      $('r0').innerHTML = `At x = <b>${fmt(xi, 1)}</b>: π(x) = <b>${primes.pi(xi)}</b>, formula with ${used === 1 ? '1 pair' : `${used} pairs`} = <b>${fmt(values[i], 2)}</b>, with no zeros = ${fmt(s.smooth[i], 2)}`;
     } else {
       $('r0').textContent = 'Point at the picture (or tap it) to read off the values.';
     }
@@ -1142,7 +1151,7 @@
     $('t4').caption.textContent = `The pieces of the formula at x = ${fmt(x, 2)} (tap the graph to choose x)`;
     const rows = [
       ['Li(x)', fmt(li, 4), 'smooth'],
-      [`−Σ Li(x^ρ), ${K} pair${K === 1 ? '' : 's'} of zeros`, signed(zsum, 4), 'approx'],
+      [`−Σ Li(x<sup>ρ</sup>), ${K} pair${K === 1 ? '' : 's'} of zeros`, signed(zsum, 4), 'approx'],
       ...first.map((c, k) => [`&nbsp;&nbsp;of which ρ = ½ ± ${fmt(ZEROS[k], 2)}i`, signed(c, 4), 'dim']),
       ['−log 2', signed(-Math.LN2, 4), ''],
       ['∫ₓ^∞ dt / (t(t² − 1) log t)', signed(tail, 6), ''],
@@ -1242,7 +1251,7 @@
     el.setAttribute('aria-valuemin', used ? 1 : 0);
     el.setAttribute('aria-valuemax', used);
     el.setAttribute('aria-valuenow', sel == null ? used : sel + 1);
-    el.setAttribute('aria-valuetext', sel == null ? `${used} pairs of zeros added` : `Pair ${sel + 1}, one half plus or minus ${fmt(ZEROS[sel], 2)} i`);
+    el.setAttribute('aria-valuetext', sel == null ? `${used === 1 ? '1 pair' : `${used} pairs`} of zeros added` : `Pair ${sel + 1}, one half plus or minus ${fmt(ZEROS[sel], 2)} i`);
     return over;
   }
   // Root mean square of π(x) − ys over the part of the graph in view.
@@ -1279,7 +1288,7 @@
       cursor(ctx, map, hx);
       ctx.restore();
       const items = [[INK.exact, 'π(x)']];
-      if (state.smooth5 || used === 0) items.push([INK.smooth, 'No zeros (smooth part)']);
+      if (state.smooth5 || used === 0) items.push([INK.smooth, 'No zeros']);
       if (used > 0) items.push([INK.approx, `With ${used} pair${used === 1 ? '' : 's'} of zeros`]);
       if (state.li5) items.push([INK.xlog, 'Li(x)']);
       legend(ctx, box, items);
@@ -1287,12 +1296,14 @@
       if (x != null) {
         const i = nearest(s.xs, x);
         const xi = s.xs[i];
-        $('r5a').innerHTML = `At x = <b>${fmt(xi, 2)}</b>: π(x) = <b>${primes.pi(xi)}</b>, formula with ${used} pairs = <b>${fmt(values[i], 3)}</b>, without zeros = ${fmt(s.smooth[i], 3)}, Li(x) = ${fmt(P.li(xi), 2)}`;
+        $('r5a').innerHTML = `At x = <b>${fmt(xi, 2)}</b>: π(x) = <b>${primes.pi(xi)}</b>, formula with ${used === 1 ? '1 pair' : `${used} pairs`} = <b>${fmt(values[i], 3)}</b>, without zeros = ${fmt(s.smooth[i], 3)}, Li(x) = ${fmt(P.li(xi), 2)}`;
       } else {
         const res = used ? X / ZEROS[used - 1] : Infinity;
-        $('r5a').innerHTML = used
+        $('r5a').innerHTML = used && used < 10
+          ? `With ${used === 1 ? '1 pair' : `${used} pairs`} of zeros the curve is still too coarse to show steps near x = ${X}. Press + or Space to add more.`
+          : used
           ? `With ${used} pairs, up to γ = ${fmt(ZEROS[used - 1], 2)}: at x = ${X} each step takes a width of about 2.8 x / γ = ${fmt(2.8 * res, 2)} to climb.`
-          : 'No zeros yet: the smooth part alone. Press + or Space to add them.';
+          : 'No zeros yet, only the orange curve. Press + or Space to add them.';
       }
     }
     const showError = state.lower5 === 'error';
@@ -1463,8 +1474,8 @@
     switch (stepId()) {
       case 'overview': {
         const K = state.zeros0;
-        if (K === 0) return 'With no zeros the orange curve is smooth. It follows the staircase on average, as Gauss\'s guess does, but it knows nothing about where each prime is. Add pairs of zeros with the slider or +.';
-        if (K < 10) return `${K === 1 ? 'One pair' : K + ' pairs'} of zeros: the first waves make the curve swing above and below the smooth part, with bumps near the first primes.`;
+        if (K === 0) return 'With no zeros the orange curve has no steps at the primes. It follows the staircase on average, as Gauss\'s guess does, but it knows nothing about where each prime is. Add pairs of zeros with the slider or +.';
+        if (K < 10) return `${K === 1 ? 'One pair' : K + ' pairs'} of zeros: the first waves make the curve swing above and below the orange one, with bumps near the first primes.`;
         if (K < 100) return `${K} pairs: the curve is forming steps at the small primes. Further right, where primes are closer together, it is still blurred; more pairs bring finer detail.`;
         return `With ${K} pairs the curve climbs by one at almost every prime and passes through the middle of each jump: the count of primes, rebuilt from the zeros of ζ. Step 15 goes up to 1000, with 1000 pairs.`;
       }
@@ -1502,6 +1513,7 @@
       }
       case 'staircase': return globalThis.Journeys.watch('layers', 1);
       case 'back': return globalThis.Journeys.watch('rebuild', 1);
+      case 'logzeta': return globalThis.Journeys.watch('logz', 1);
       case 'pole': return globalThis.Journeys.watch('fold', 1);
       case 'jfun': {
         const N = state.terms3, maxN = Math.floor(Math.log2(state.range3));
@@ -1522,7 +1534,7 @@
         const K = state.zeros5;
         if (state.lower5 === 'error' && K > 0) return 'The error jumps up by 1 at each prime and slides back between primes, because the blue curve cannot jump. More pairs of zeros squeeze the slides towards the primes, so the error stays near 0 for longer. It does not fall with every single pair: watch the number under the graph as you add them.';
         if (state.pick5 != null) return `The lower graph shows the wave of pair ${state.pick5 + 1}, the pink dot. Try dots higher and lower in the strip: the higher the zero, the faster and the smaller its wave. In every wave the swings get wider as x grows, because they are evenly spaced in log x.`;
-        if (K === 0) return 'With no zeros the orange curve is smooth and already close to the staircase, much closer than Gauss\'s Li(x) (tick it to compare). Press Space or + to add the zeros, one pair at a time.';
+        if (K === 0) return 'With no zeros the orange curve has no steps at the primes, but it is already close to the staircase, much closer than Gauss\'s Li(x) (tick it to compare). Press Space or + to add the zeros, one pair at a time.';
         if (K === 1) return 'One pair of zeros, ½ ± 14.13i, adds a single wave (below), rising and falling evenly in log x. Already the curve bulges up where the first primes are.';
         if (K < 30) return `${K} pairs: the waves are adding up to rough steps at the first primes, while further right the curve is still a blur. Each new wave is faster and slightly smaller.`;
         if (K < 300) return `With ${K} pairs each step takes a width of about ${fmt(2.8 * state.range5 / ZEROS[K - 1], 1)} to climb at x = ${state.range5}, and less further left. Primes closer together than that still blur into one step.`;
@@ -1551,6 +1563,7 @@
       case 'plane': setSigma(Math.max(0, Math.min(1, Math.round((state.sigma2 + dir * 0.01 * k) * 100) / 100))); break;
       case 'staircase': globalThis.Journeys.nudge('layers', 1, dir, big); break;
       case 'back': globalThis.Journeys.nudge('rebuild', 1, dir, big); break;
+      case 'logzeta': globalThis.Journeys.nudge('logz', 1, dir, big); break;
       case 'pole': globalThis.Journeys.nudge('fold', 1, dir, big); break;
       case 'jfun': { const v = Math.max(1, Math.min(Math.floor(Math.log2(state.range3)), state.terms3 + dir)); state.terms3 = v; $('terms3').value = v; break; }
       case 'explicit': { const v = Math.max(0, Math.min(ZEROS.length, state.zeros4 + dir * k)); state.zeros4 = v; $('zeros4').value = v; break; }
@@ -1576,14 +1589,14 @@
     if (state.journey) {
       const j = state.journey;
       if (e.key === 'Escape' && !$('help').matches(':popover-open')) { leaveJourney(); e.preventDefault(); return; }
-      if (!onSlider && (e.key === 'ArrowRight' || e.key === 'PageDown')) { moveStop(1); e.preventDefault(); return; }
-      if (!onSlider && (e.key === 'ArrowLeft' || e.key === 'PageUp')) { moveStop(-1); e.preventDefault(); return; }
+      if (!onSlider && e.key === 'ArrowRight') { moveStop(1); e.preventDefault(); return; }
+      if (!onSlider && e.key === 'ArrowLeft') { moveStop(-1); e.preventDefault(); return; }
       const nudges = { '+': [1, false], '=': [1, false], '-': [-1, false], _: [-1, false], ']': [1, true], '[': [-1, true] };
       if (nudges[e.key]) { globalThis.Journeys.nudge(j.id, j.stop, ...nudges[e.key]); e.preventDefault(); }
       return;
     }
-    if (!onSlider && (e.key === 'ArrowRight' || e.key === 'PageDown')) { setStep(state.step + 1); e.preventDefault(); return; }
-    if (!onSlider && (e.key === 'ArrowLeft' || e.key === 'PageUp')) { setStep(state.step - 1); e.preventDefault(); return; }
+    if (!onSlider && e.key === 'ArrowRight') { setStep(state.step + 1); e.preventDefault(); return; }
+    if (!onSlider && e.key === 'ArrowLeft') { setStep(state.step - 1); e.preventDefault(); return; }
     if (e.key === '+' || e.key === '=') { nudge(1, false); e.preventDefault(); return; }
     if (e.key === '-' || e.key === '_') { nudge(-1, false); e.preventDefault(); return; }
     if (e.key === ']') { nudge(1, true); e.preventDefault(); return; }
@@ -1637,6 +1650,7 @@
       if ($('sw1').textContent !== t) $('sw1').textContent = t;
       globalThis.Journeys.draw('rebuild', 1);
     },
+    logzeta: () => globalThis.Journeys.draw('logz', 1),
     pole: () => globalThis.Journeys.draw('fold', 1),
     explicit() {
       globalThis.Journeys.draw('waves', 1);
@@ -1671,7 +1685,7 @@
         globalThis.Journeys.draw(state.journey.id, state.journey.stop);
         text = globalThis.Journeys.watch(state.journey.id, state.journey.stop);
       } else {
-        if (DRAW[stepId()]) DRAW[stepId()](); // step 11 has no figure
+        if (DRAW[stepId()]) DRAW[stepId()]();
         text = watchText();
       }
       text = text || '';

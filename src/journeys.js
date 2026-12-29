@@ -44,7 +44,7 @@
     },
     pieces: {
       title: 'The explicit formula: the details',
-      stops: ['The trivial zeros', 'A constant for each zero'],
+      stops: ['The trivial zeros', 'A constant for each zero', 'Two pieces that need integrating by parts'],
     },
     bend: {
       title: 'From the pole to Li(x): the details',
@@ -113,7 +113,7 @@
     euPrime: 2, euS3: 2,
     arS1: 1.2, arT1: 0, arN1: 20, arS2: 1.2, arT2: 5, arN2: 60, arZ2: 0, arAlt: false,
     inS: 2, inN: 1, inS2: 2, inK: 1,
-    pwX: 10, lyS: 2, lyN: 3, swY: 4, swR: 1, rbT: 10, tmK: 50, tmOn: [true, true, true, true, true],
+    pwX: 10, lyS: 2, lyN: 3, swY: 4, swR: 1, rbT: 10, tmK: 50, lzM: 2, lzK: 3, tmOn: [true, true, true, true, true],
     tuA: 0.5, tuU: 1, cuNeg: true, cuU: 0.2, khS: 1.5, khR: 1, poS: -1.5, poN: 0,
     coShow: 'series', coN: 8, coTerms: 0.6, coScale: 1,
     moPick: 12, moX: 100,
@@ -166,7 +166,7 @@
     });
     num('inS', 'inS'); radio('inN', 'inN'); num('inS2', 'inS2'); num('inK', 'inK');
     // Steps 9 and 10: J(x) and log zeta.
-    num('pwX', 'pwX'); num('lyS', 'lyS'); num('lyN', 'lyN'); num('swY', 'swY'); num('swR', 'swR'); num('rbT', 'rbT'); h.track('crb1'); num('tmK', 'tmK'); h.track('ctm1');
+    num('pwX', 'pwX'); num('lyS', 'lyS'); num('lyN', 'lyN'); num('swY', 'swY'); num('swR', 'swR'); num('rbT', 'rbT'); h.track('crb1'); num('tmK', 'tmK'); h.track('ctm1'); num('lzM', 'lzM'); num('lzK', 'lzK'); h.track('clz1');
     // Which terms to draw: a tick box each, a button for one alone, and one for all.
     const showTerms = (on) => { js.tmOn = on; on.forEach((v, i) => { $(`tmOn${i}`).checked = v; }); h.redraw(); };
     js.tmOn.forEach((_, i) => $(`tmOn${i}`).addEventListener('change', (e) => { js.tmOn[i] = e.target.checked; h.redraw(); }));
@@ -265,7 +265,7 @@
     ctx.fillStyle = color;
     ctx.textAlign = align;
     ctx.textBaseline = base;
-    ctx.fillText(str, x, y);
+    G.label(ctx, str, x, y);
     ctx.restore();
   }
   function setOut(id, value) { const el = h.$(id); if (el.textContent !== value) el.textContent = value; }
@@ -925,7 +925,7 @@
       if (off) text(ctx, 'blue: ±√x, for a zero on the line', box.left + 6, box.top + 30, INK.approx);
     }
     const angle = g * Math.log(x);
-    h.$('rw1').innerHTML = `x = <b>${x.toFixed(1)}</b>, ρ = ${off ? beta.toFixed(2) : '½'} + ${g.toFixed(2)}i: x^ρ = ${h.minus(a.toFixed(3))} ${b < 0 ? '−' : '+'} ${Math.abs(b).toFixed(3)}i. Length ${off ? 'x^β' : '√x'} = ${(x ** beta).toFixed(3)}; angle γ log x = ${angle.toFixed(2)} radians, ${(angle / (2 * Math.PI)).toFixed(2)} turns.`;
+    h.$('rw1').innerHTML = `x = <b>${x.toFixed(1)}</b>, ρ = ${off ? beta.toFixed(2) : '½'} + ${g.toFixed(2)}i: x<sup>ρ</sup> = ${h.minus(a.toFixed(3))} ${b < 0 ? '−' : '+'} ${Math.abs(b).toFixed(3)}i. Length ${off ? 'x<sup>β</sup>' : '√x'} = ${(x ** beta).toFixed(3)}; angle γ log x = ${angle.toFixed(2)} radians, ${(angle / (2 * Math.PI)).toFixed(2)} turns.`;
   }
   // Play: x grows from 1 to 100 evenly in log x, so the arrow turns at a steady rate.
   let waTimer = 0;
@@ -3012,6 +3012,39 @@
     h.$('rrb1').innerHTML = `At x = ${hx != null ? x.toFixed(2) : x}: from ζ alone <b>${h.minus(v.toFixed(3))}</b>; J(x) = <b>${J.toFixed(3)}</b>.${hx != null ? '' : ' Point at the graph to compare other values.'}`;
   }
 
+  // Step 11: log ζ(s) for real s > 1, from the first M prime powers and from the first K pairs of zeros.
+  const LZ = { lo: 1.02, hi: 8 };
+  LZ.xs = Array.from({ length: 300 }, (_, i) => LZ.lo + (LZ.hi - LZ.lo) * (i / 299) ** 2); // closer together near 1
+  function logz1() {
+    const M = js.lzM, K = js.lzK, { xs, lo, hi } = LZ;
+    LZ.powers = LZ.powers || S.primesUpTo(600).flatMap((p) => { const out = []; for (let q = p, k = 1; q <= 600; q *= p, k++) out.push({ q, k }); return out; }).sort((u, v) => u.q - v.q);
+    const last = LZ.powers[M - 1].q;
+    setOut('lzMout', `${M}, up to ${last}`);
+    setOut('lzKout', K === 1 ? '1 pair' : `${K} pairs`);
+    const exact = (s) => Math.log(Zt.zeta([s, 0])[0]);
+    const primes = (s) => { let t = 0; for (let i = 0; i < M; i++) t += LZ.powers[i].q ** -s / LZ.powers[i].k; return t; };
+    // A pair ½ ± iγ gives log(1 + (s² − s)/|ρ|²).
+    const zeros = (s) => {
+      let t = -Math.log(s - 1) - Math.LN2 - Zt.logGamma([s / 2 + 1, 0])[0] + s / 2 * Math.log(Math.PI);
+      for (let k = 0; k < K; k++) t += Math.log1p((s * s - s) / (0.25 + ZEROS[k] ** 2));
+      return t;
+    };
+    const { ctx, w, h: ht } = G.prepare(h.$('clz1')), box = plotBox(w, ht);
+    const map = G.axes(ctx, box, 1, hi, -1.3, 2.5, { xLabel: 's' });
+    h.maps.clz1 = map;
+    LZ.exact = LZ.exact || xs.map(exact);
+    ctx.save(); G.clip(ctx, box);
+    G.curve(ctx, map, xs, xs.map(primes), INK.j, 2);
+    G.curve(ctx, map, xs, xs.map(zeros), INK.approx, 2);
+    ctx.setLineDash([5, 5]); G.curve(ctx, map, xs, LZ.exact, INK.exact, 1.4); ctx.setLineDash([]);
+    const hx = h.hoverX('clz1'), s = hx != null ? Math.max(lo, Math.min(hx, hi)) : 2;
+    h.cursor(ctx, map, s);
+    ctx.restore();
+    h.legend(ctx, { ...box, left: box.right - 210 }, [[INK.exact, 'log ζ(s)', [5, 5]], [INK.j, `from ${M} prime power${M === 1 ? '' : 's'}`], [INK.approx, `from ${K} pair${K === 1 ? '' : 's'} of zeros`]]);
+    h.$('tlz1').caption.textContent = `At s = ${hx != null ? s.toFixed(2) : s} (point at the graph to choose s)`;
+    [primes(s), zeros(s), exact(s)].forEach((v, i) => setOut(`lzV${i}`, h.minus(v.toFixed(4))));
+  }
+
   // The four terms of the explicit formula, each on its own.
   const TM = { X: 30 };
   TM.xs = Array.from({ length: 721 }, (_, i) => 1.2 + (TM.X - 1.2) * i / 720);
@@ -3063,7 +3096,7 @@
 
   const DRAW = {
     'arrows/1': arrows1, 'arrows/2': arrows2, 'mirror/1': mirror1,
-    'powers/1': powers1, 'layers/1': layers1, 'switch/1': switch1, 'rebuild/1': rebuild1, 'terms/1': terms1, 'fold/1': fold1,
+    'powers/1': powers1, 'layers/1': layers1, 'switch/1': switch1, 'rebuild/1': rebuild1, 'terms/1': terms1, 'logz/1': logz1, 'fold/1': fold1,
     'turn/1': turn1, 'cut/1': cut1, 'keyhole/1': keyhole1, 'pushout/1': pushout1,
     'integral/1': integral1, 'integral/2': integral2,
     'loops/1': loops1, 'loops/2': loops2, 'loops/3': loops3, 'loops/4': loops4, 'perron/1': perron1, 'bend/1': bend1,
@@ -3109,6 +3142,11 @@
       }
       case 'powers/1': return js.pwX < 4 ? 'So far J and π agree: no prime power that is not itself a prime has turned up yet. Slide x past 4.'
         : 'J runs above π, but not by much: prime powers are rare, and they count for less. Up to 30 there are only 6 of them, against 10 primes.';
+      case 'logz/1': return js.lzM < 10 && js.lzK < 30
+        ? 'Each sum is good where the other is poor. Near s = 1 every prime counts, so a few are far too low, yet the blue curve is almost exact there with hardly any zeros. For large s the first few primes are enough, and it is the blue curve that falls short. Add more of each.'
+        : js.lzK < 300 ? 'Every pair of zeros lifts the blue curve, most of all for large s. Keep adding: it closes in on the dashed curve from below.'
+          : js.lzM < 60 ? 'With this many zeros the blue curve is on the dashed one, or nearly. Now add prime powers, and watch the green curve climb near s = 1.'
+            : 'Both curves now follow the dashed one, except the green close to s = 1, where ζ has its pole and no finite number of primes is enough. One list is made of primes and the other of zeros, and they give the same function.';
       case 'layers/1': return js.lyN < 12 ? 'Each strip starts at its prime power. Add more: both stacks fill up to their dashed green lines, and the total area below closes in on log ζ(s).'
         : js.lyS < 1.5 ? 'With s near 1 the weighted strips thin out slowly, so a good part of the area belongs to prime powers beyond 20. Raise s.' : 'With 12 strips, every prime power up to 20, both stacks are full as far as they are drawn. What is missing from the total comes from the prime powers beyond 20.';
       case 'switch/1': return js.swY === 0 ? 'At y = 1, yˢ is 1 everywhere, so it dies away on neither side. So all four sides keep a share of the total: as R grows, the line tends to ½, the top and bottom together to ¼, and the far side to ¼.'
@@ -3377,6 +3415,7 @@
       case 'geometric/3': set('geS', 'geS', Math.round((js.geS + dir * 0.05 * k) * 100) / 100, 0.3, 3); break;
       case 'product/2': set('prN', 'prN', js.prN + dir * k, 0, 40); break;
       case 'product/3': set('prK', 'prK', js.prK + dir * k, 0, 1000); break;
+      case 'logz/1': set('lzK', 'lzK', js.lzK + dir * k, 0, 1000); break;
       case 'waves/1': set('waX', 'waX', Math.round((js.waX + dir * k) * 10) / 10, 1, 100); break;
       case 'waves/2': set('waK', 'waK', js.waK + dir * k, 1, 100); break;
       case 'waves/3': set('waBeta', 'waBeta', Math.round((js.waBeta + dir * 0.01 * k) * 100) / 100, 0.5, 0.95); break;
