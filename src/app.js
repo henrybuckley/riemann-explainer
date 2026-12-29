@@ -352,6 +352,7 @@
   // or Ctrl / ⌘ with the scroll wheel); double-click or "Show all" to see it all
   // again. While zoomed, the y range fits what is in view. c5b shares c5a's zoom.
   const ZOOMABLE = ['c0', 'c1a', 'c3', 'c4', 'c5a', 'c5b'];
+  const OPENING = { c0: [0, 25] }; // the stretch a graph shows at first, if not all of it
   const zoom = {}; // id -> {a, b, lo, hi}: the x range in view, and the full one
   const zkey = (id) => (id === 'c5b' ? 'c5a' : id);
   let zoomMoved = 0;
@@ -369,7 +370,10 @@
   function xView(id, lo, hi) {
     const k = zkey(id);
     let z = zoom[k];
-    if (!z || z.lo !== lo || z.hi !== hi) z = zoom[k] = { a: lo, b: hi, lo, hi };
+    if (!z || z.lo !== lo || z.hi !== hi) {
+      const [a, b] = OPENING[k] ?? [lo, hi];
+      z = zoom[k] = { a, b, lo, hi };
+    }
     zoomBar(k);
     return [z.a, z.b];
   }
@@ -1125,7 +1129,7 @@
     const hx = hoverX('c0');
     cursor(ctx, map, hx);
     ctx.restore();
-    const items = [[INK.exact, 'π(x), the count of primes'], [INK.smooth, 'Smooth part, no zeros']];
+    const items = [[INK.exact, 'π(x), the count of primes'], [INK.smooth, 'The formula with no zeros']];
     if (used > 0) items.push([INK.approx, `With ${used} pair${used === 1 ? '' : 's'} of zeros`]);
     legend(ctx, box, items);
     if (hx != null && hx >= 2) {
@@ -1504,7 +1508,7 @@
         const K = state.zeros0;
         if (K === 0) return 'With no zeros the orange curve has no steps at the primes. It follows the staircase on average, as Gauss\'s guess does, but it knows nothing about where each prime is. Add pairs of zeros with the slider or +.';
         if (K < 10) return `${K === 1 ? 'One pair' : K + ' pairs'} of zeros: the first waves make the curve swing above and below the orange one, with bumps near the first primes.`;
-        if (K < 100) return `${K} pairs: the curve is forming steps at the small primes. Further right, where primes are closer together, it is still blurred; more pairs bring finer detail.`;
+        if (K < 100) return `${K} pairs: the curve climbs in steps near the first primes. Each climb gets wider further along, so towards 100 (“Show all”) the steps are still blurred. More pairs sharpen them.`;
         return `With ${K} pairs the curve climbs by one at almost every prime and passes through the middle of each jump: the count of primes, rebuilt from the zeros of ζ. Step 15 goes up to 1000, with 1000 pairs.`;
       }
       case 'primes': {

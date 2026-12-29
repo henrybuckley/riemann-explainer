@@ -31,7 +31,7 @@
 </script>
 <link rel="stylesheet" href="vendor/katex/katex.min.css" onerror="katexFromCdn('link', 'katex.min.css', 'sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV')">
 <script defer src="vendor/katex/katex.min.js" onerror="katexFromCdn('script', 'katex.min.js', 'sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8')"></script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=80">
 </head>
 <body>
 <a id="skip" href="#notes">Skip to the text</a>
@@ -96,7 +96,7 @@
           <output id="zeros0out" for="zeros0"></output>
         </div>
       </div>
-      <canvas id="c0" class="plot" role="img" aria-label="The count of primes up to 100, and Riemann's formula for it with a chosen number of pairs of zeros"></canvas>
+      <canvas id="c0" class="plot" role="img" aria-label="The count of primes, up to 25 at first and up to 100 with Show all, and Riemann's formula for it with a chosen number of pairs of zeros"></canvas>
       <p class="readout" id="r0"></p>
     </div>
     <div class="view" data-fig="sieve">
@@ -1001,9 +1001,9 @@
       <h2>0 · The big picture</h2>
       <p id="carryOn" hidden><button type="button" class="go"></button> <button type="button" class="forget" aria-label="Dismiss, and forget this step" title="Dismiss, and forget this step">×</button></p>
       <p>How many prime numbers are there up to a given number <span class="tex">x</span>? The primes 2, 3, 5, 7, 11, 13, … never run out, but they thin out as they go, and they arrive irregularly: no simple rule says where the next one will be. Their <em>count</em>, though, follows a law. As a teenager, around 1792, Gauss guessed that near <span class="tex">x</span> about one number in <span class="tex">\log x</span> is prime (log is the natural logarithm).</p>
-      <p>In November 1859 Bernhard Riemann sent the Berlin Academy an eight-page paper, his only one on prime numbers: <em>On the Number of Primes Less Than a Given Magnitude</em>. It gives an exact formula for the count. The formula has a smooth main part, close to Gauss's guess, plus one wave for each pair of zeros of a function now called the Riemann zeta function, <span class="tex">\zeta(s)</span>. This page builds that formula one step at a time, then lets you watch it work.</p>
+      <p>In November 1859 Bernhard Riemann sent the Berlin Academy an eight-page paper, his only one on prime numbers: <em>On the Number of Primes Less Than a Given Magnitude</em>. It gives an exact formula for the count. The formula has a main part, close to Gauss's guess, plus one wave for each pair of zeros of a function now called the Riemann zeta function, <span class="tex">\zeta(s)</span>. This page builds that formula one step at a time, then lets you watch it work.</p>
       <h3>Where we are going</h3>
-      <p>The white staircase is the count of primes up to 100: it climbs by one at each prime. The orange curve is Riemann's formula before any zeros are added, which has no steps at the primes. (Step 15 explains the few small jumps it does have.) Each pair of zeros of ζ adds a wave to it, and the blue curve is the result. Drag the slider to add more pairs and watch the waves bend the curve into the staircase.</p>
+      <p>The white staircase is the count of primes, shown here up to 25: it climbs by one at each prime. The orange curve is Riemann's formula before any zeros are added, which has no steps at the primes. (Step 15 explains the few small jumps it does have, such as those at 4 and 8.) Each pair of zeros of ζ adds a wave to it, and the blue curve is the result. Drag the slider to add more pairs and watch the waves bend the curve into the staircase. “Show all”, under the graph, extends it to 100.</p>
       <div class="slot" data-fig="overview" data-watch></div>
       <p>You don't have to follow everything to reach the end. Each step has a box at the top that says in brief what the step does and, in most steps, which result to carry forward and where to go if you are happy to accept it. In a hard step, read the box, try the picture and go on.</p>
       <h3>The steps</h3>
@@ -1774,7 +1774,7 @@
         <li><b>Twin primes and Goldbach's conjecture,</b> both from step 1, would still be open. They ask how primes sit next to each other or add together, and knowing how closely the count follows a curve does not say.</li>
         <li><b>Internet encryption would still be safe from it.</b> The widely used RSA system relies on how hard it is to split a very large number into its two prime factors. Knowing how the primes are spread out does not show how to split any particular number.</li>
       </ul>
-      <p>Riemann wrote one paper on the primes, eight pages long, and left its main guess unproved because he did not need it. He wanted an exact formula for a count that seems to follow no rule. It turned out to have one: a smooth curve, and a wave for each pair of zeros.</p>
+      <p>Riemann wrote one paper on the primes, eight pages long, and left its main guess unproved because he did not need it. He wanted an exact formula for a count that seems to follow no rule. It turned out to have one: a main part close to Gauss's guess, and a wave for each pair of zeros.</p>
       <h3>Further reading</h3>
       <ul>
         <li><b>Riemann's paper.</b> The Clay Mathematics Institute has <a href="https://www.claymath.org/collections/riemanns-1859-manuscript/">his manuscript</a> and <a href="https://www.claymath.org/wp-content/uploads/2023/04/Wilkins-translation.pdf">an English translation</a> by David Wilkins.</li>
@@ -2491,13 +2491,13 @@
   <footer id="credit">By Henry Buckley, made with Claude. © 2026 Henry Buckley. You may share and adapt the text and figures (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>) and the code (<a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial 1.0.0</a>), but not commercially. For permission to do that, or to report a mistake, open an issue on <a href="https://github.com/henrybuckley/riemann-explainer">GitHub</a>.</footer>
 </main>
 <p id="progress" role="status"></p>
-<script src="src/zeta.js"></script>
-<script src="src/primes.js"></script>
-<script src="src/explicit.js"></script>
-<script src="src/side.js"></script>
-<script src="src/zeros.js"></script>
-<script src="src/plot.js"></script>
-<script src="src/journeys.js"></script>
-<script src="src/app.js"></script>
+<script src="src/zeta.js?v=80"></script>
+<script src="src/primes.js?v=80"></script>
+<script src="src/explicit.js?v=80"></script>
+<script src="src/side.js?v=80"></script>
+<script src="src/zeros.js?v=80"></script>
+<script src="src/plot.js?v=80"></script>
+<script src="src/journeys.js?v=80"></script>
+<script src="src/app.js?v=80"></script>
 </body>
 </html>
